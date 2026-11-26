@@ -7,7 +7,9 @@
 //   POST /api/stats.php {"key":"theme:aequalyn","act":"view|heart|unheart|copy"}
 //   POST /api/stats.php {"key":"theme:aequalyn","act":"rate","stars":1..5}   (0 takes the rating back)
 //                                                {"item": {"v":..,"h":..,"c":..,"r":4.5,"n":2,"d":[0,0,0,1,1],"mine":bool,"my":0..5}}
-// One rating per visitor and item, changed at will; "r" is the plain average, "d" the count at 1..5 stars.
+// One rating per IP address and item (it can be changed, it stays one vote); "r" is the plain
+// average, "d" the count at 1..5 stars. A copy counts once a day per item, for a visitor and for
+// an IP address alike. Addresses are kept only as salted hashes.
 
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
@@ -18,7 +20,7 @@ const DATA = __DIR__ . '/data';
 const STORE = DATA . '/stats.json';
 const CATALOG = __DIR__ . '/../data/catalog.json';
 const RATE_PER_MINUTE = 60;      // writes one visitor may make in a minute
-const COPIES_PER_DAY = 5;        // copies of one item counted for one visitor in a day
+const COPIES_PER_DAY = 1;        // copies of one item counted for one visitor, or one address, in a day
 
 function out(int $code, array $body): void {
     http_response_code($code);
@@ -37,6 +39,12 @@ function salt(): string {
 }
 
 // The visitor: a random id in a first-party cookie, stored only as a hash.
+// The address the request came from, as a salted hash: one rating per address and item, and
+// one copy a day, however many cookies a browser throws away.
+function address(): string {
+    return substr(hash('sha256', salt() . '|ip|' . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 24);
+}
+
 function visitor(): string {
     $id = $_COOKIE['aev'] ?? '';
     if (!preg_match('/^[0-9a-f]{32}$/', $id)) {
@@ -122,8 +130,9 @@ if ($act === 'rate' && ($stars < 0 || $stars > 5)) out(400, ['error' => 'stars']
 if (!isset(known_keys()[$key])) out(404, ['error' => 'unknown']);
 
 $who = visitor();
+$ip = address();
 
-$item = with_store(function (array &$db) use ($key, $act, $who, $stars) {
+$item = with_store(function (array &$db) use ($key, $act, $who, $ip, $stars) {
     $today = gmdate('Y-m-d');
     if ($db['day'] !== $today) { $db['day'] = $today; $db['seen'] = []; $db['copies'] = []; }
     $minute = intdiv(time(), 60);
@@ -138,18 +147,23 @@ $item = with_store(function (array &$db) use ($key, $act, $who, $stars) {
     if (!$limited) {
         $tag = substr(hash('sha256', $who . $key), 0, 16);
         if ($act === 'view' && empty($db['seen'][$tag])) { $db['seen'][$tag] = 1; $c['v']++; }
-        if ($act === 'copy' && ($db['copies'][$tag] ?? 0) < COPIES_PER_DAY) { $db['copies'][$tag] = ($db['copies'][$tag] ?? 0) + 1; $c['c']++; }
+        $iptag = substr(hash('sha256', $ip . $key), 0, 16);
+        if ($act === 'copy' && ($db['copies'][$tag] ?? 0) < COPIES_PER_DAY && ($db['copies'][$iptag] ?? 0) < COPIES_PER_DAY) {
+            $db['copies'][$tag] = ($db['copies'][$tag] ?? 0) + 1;
+            $db['copies'][$iptag] = ($db['copies'][$iptag] ?? 0) + 1;
+            $c['c']++;
+        }
         if ($act === 'heart' && !$mine) { $hearts[] = $who; $mine = true; }
         if ($act === 'unheart' && $mine) { $hearts = array_values(array_diff($hearts, [$who])); $mine = false; }
         $c['h'] = count($hearts);
         if ($hearts) $db['hearts'][$key] = $hearts; else unset($db['hearts'][$key]);
         if ($act === 'rate') {
-            if ($stars === 0) unset($db['ratings'][$key][$who]); else $db['ratings'][$key][$who] = $stars;
+            if ($stars === 0) unset($db['ratings'][$key][$ip]); else $db['ratings'][$key][$ip] = $stars;
             if (empty($db['ratings'][$key])) unset($db['ratings'][$key]);
         }
         $db['items'][$key] = ['v' => $c['v'], 'h' => $c['h'], 'c' => $c['c']];
     }
-    return counts($db, $key) + ['mine' => $mine, 'my' => (int) ($db['ratings'][$key][$who] ?? 0)];
+    return counts($db, $key) + ['mine' => $mine, 'my' => (int) ($db['ratings'][$key][$ip] ?? 0)];
 });
 
 out(200, ['item' => $item]);

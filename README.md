@@ -30,7 +30,7 @@ the contact form. No database.
 - Filters for the kind, built in or community, night or day, and a search; sorting by
   featured, best rated, newest, hearts, copies, views or name. The address keeps
   the filters, so a filtered page can be shared.
-- Ratings: one to five stars, one rating per visitor that can be changed or taken back, shown
+- Ratings: one to five stars, one rating per IP address that can be changed or taken back, shown
   as an average with the count and how many gave each number of stars. "Best rated" uses a
   Bayesian average, so one five-star vote does not outrank twenty fours.
 
