@@ -189,6 +189,24 @@
     document.addEventListener("click", () => { picker?.classList.remove("open"); pickBtn?.setAttribute("aria-expanded", "false"); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") { picker?.classList.remove("open"); nav?.classList.remove("open"); } });
     $$("[data-flip]").forEach(b => b.addEventListener("click", () => flip(b)));
+    // T: the next built-in theme (of the same night or day), D: day or night. Not while typing.
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const el = document.activeElement;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      const k = e.key.toLowerCase();
+      if (k === "d") { flip(); return; }
+      if (k !== "t") return;
+      loadThemes().then(all => {
+        const cur = document.documentElement.dataset.theme || "aequalyn";
+        const variant = (all[cur] || {}).variant === "light" ? "light" : "dark";
+        const ids = Object.keys(all).filter(id => ((all[id].variant === "light") ? "light" : "dark") === variant).sort();
+        if (!ids.length) return;
+        const next = ids[(ids.indexOf(cur) + (e.shiftKey ? ids.length - 1 : 1)) % ids.length];
+        wear(next);
+        toast((all[next] || {}).name || next);
+      });
+    });
     syncPicker();
     // a theme chosen before the circles and the blurred wallpaper: give it both once
     const saved = store.get("ae-theme", null);

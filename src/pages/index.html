@@ -1,32 +1,52 @@
 <!--meta {"title": "Aequalyn · an Arch Linux desktop coloured by your wallpaper", "description": "Aequalyn is an Arch Linux ISO and desktop built around a Quickshell shell for Hyprland, with themes, plugins, wallpapers and apps from its Market.", "scripts": ["market"]} -->
 <section class="hero">
   <div class="wrap">
-    <svg class="mark-big" viewBox="100 130 320 200" fill="none" stroke="currentColor" stroke-width="29.7" aria-hidden="true"><g transform="translate(0 20.5)"><circle cx="188.8" cy="204.8" r="64"/><path d="M252.8 204.8v78.8"/><path d="M380.8 204.8A64 64 0 1 0 365.8 245.9" stroke-linecap="round"/><path d="M252.8 204.8h128"/></g></svg>
-    <span class="eyebrow reveal">Arch Linux · Hyprland · Quickshell</span>
-    <h1 class="reveal" style="--d:.08s">A desktop that <span>wears your wallpaper</span>.</h1>
-    <p class="lead reveal" style="--d:.16s">Aequalyn is a Linux Distribution based on Arch Linux packaged into an ISO and shipped with the whole suite and desktop: a shaped bar and up to sixteen docks, a control center, a Store and an Atelier of themes, layouts and wallpapers, coloured across every app by the picture behind them.</p>
+    <h1 class="hero-word reveal"><i class="wordmark-hero" aria-hidden="true"></i><b class="sr-only">aequalyn</b></h1>
+    <span class="eyebrow reveal" style="--d:.08s">Arch Linux · Hyprland · Quickshell</span>
+    <p class="tagline reveal" style="--d:.12s">A desktop that <span>wears your wallpaper</span>.</p>
+    <p class="lead reveal" style="--d:.16s">An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-seven window layouts and a console for games, all coloured by the picture behind them.</p>
     <div class="ctas reveal" style="--d:.24s">
-      <a class="btn primary" href="/docs/build-iso/">{{icon:download}} Get the ISO</a>
+      <a class="btn primary" href="#install">{{icon:download}} Get Aequalyn</a>
       <a class="btn" href="/market/">{{icon:grid}} Browse the Market</a>
-      <a class="btn" href="{{org}}" rel="noopener">{{icon:github}} Source on GitHub</a>
     </div>
-    <div class="terminal reveal" style="--d:.32s">
-      <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="c"># anything in the Market, from a terminal</span>
-<span class="p">$</span> aequalyn-store install-market plugin:dev-stats
-<span class="c"># or wear a built-in theme</span>
-<span class="p">$</span> aequalyn-themes set aequalyn-day</pre>
+    <p class="keys reveal" style="--d:.3s"><kbd>T</kbd> flips through the themes on this page · <kbd>D</kbd> day or night</p>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Install</span><h2>Get it running</h2><p>On a new machine, on the Arch you already have, or in a window first.</p></div>
+      <a class="btn" href="/docs/install/">The install guide {{icon:right}}</a>
     </div>
-    <div class="stats-row reveal" style="--d:.4s">
-      <div><b data-stat="all">{{count:all}}</b><span>in the Market</span></div>
-      <div><b>{{count:theme}}</b><span>themes, night and day</span></div>
-      <div><b data-stat="community">{{count:community}}</b><span>from the community</span></div>
+    <div class="install-grid">
+      <article class="card how reveal">
+        <span class="num">01</span><h3>From the ISO</h3>
+        <p>Boot it, try the live desktop, then install with the guided installer: eight profiles, works offline, encryption if you want it.</p>
+        <pre><span class="c"># on the live desktop</span>
+<span class="p">$</span> sudo aequalyn-install</pre>
+        <a href="/docs/download-iso/">Download the ISO {{icon:right}}</a>
+      </article>
+      <article class="card how reveal" style="--d:.08s">
+        <span class="num">02</span><h3>On Arch already</h3>
+        <p>Put the desktop on an Arch with Hyprland. Your own configuration stays as it is.</p>
+        <pre><span class="p">$</span> git clone {{repo:aequalyn}}
+<span class="p">$</span> cd aequalyn &amp;&amp; ./install.sh</pre>
+        <a href="/docs/existing-system/">On an existing system {{icon:right}}</a>
+      </article>
+      <article class="card how reveal" style="--d:.16s">
+        <span class="num">03</span><h3>Try it first</h3>
+        <p>Run the ISO in a virtual machine, or build your own from the sources.</p>
+        <pre><span class="p">$</span> ./bin/aequalyn-iso-test aequalyn.iso</pre>
+        <a href="/docs/build-iso/">Build the ISO {{icon:right}}</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:8px">
+<section class="section">
   <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Inside</span><h2>Everything a desktop needs, made to match</h2></div></div>
     <div class="bento">
       <div class="card feature wide reveal"><div class="ico">{{icon:palette}}</div><h3>Colours from the wallpaper</h3><p>matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.</p>
         <div class="swatches" aria-hidden="true" title="The colours you are wearing now"><i style="--n:0;background:var(--ae-accentPrimary)"></i><i style="--n:1;background:var(--ae-accentCyan)"></i><i style="--n:2;background:var(--ae-accentGreen)"></i><i style="--n:3;background:var(--ae-accentOrange)"></i><i style="--n:4;background:var(--ae-accentRed)"></i><i style="--n:5;background:var(--ae-textPrimary)"></i></div></div>
@@ -34,7 +54,7 @@
       <div class="card feature reveal" style="--d:.16s"><div class="ico">{{icon:store}}</div><h3>A Store you can trust</h3><p>Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.</p></div>
       <div class="card feature reveal"><div class="ico">{{icon:bar}}</div><h3>A bar shaped your way</h3><p>Twenty-six looks for the bar, sixteen docks, three regions of plugins you drag where you want them.</p></div>
       <div class="card feature reveal" style="--d:.08s"><div class="ico">{{icon:lock}}</div><h3>Lock screens and login</h3><p>A Quickshell lock with face unlock, and SDDM themes to match, drawn in the colours you wear.</p></div>
-      <div class="card feature long reveal" style="--d:.16s"><div class="ico">{{icon:install}}</div><h3>Install in minutes</h3><p>A guided installer with eight profiles, an offline repository on the ISO, and updates that migrate your settings instead of replacing them.</p>
+      <div class="card feature long reveal" style="--d:.16s"><div class="ico">{{icon:install}}</div><h3>Updates that keep your settings</h3><p>Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.</p>
         <div class="chips" aria-hidden="true"><span>8 profiles</span><span>works offline</span><span>settings kept</span></div></div>
     </div>
   </div>
@@ -43,17 +63,18 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">The Market</span><h2>Most loved right now</h2><p>Made by others, checked by a bot and approved by a person at the exact commit you install.</p></div>
-      <a class="btn" href="/market/">See all {{icon:right}}</a>
+      <div><span class="eyebrow">The Market</span><h2>Plugins, themes and more, made by others</h2><p>Checked by a bot and approved by a person at the exact commit you install.</p></div>
+      <a class="btn" href="/market/">All of the Market {{icon:right}}</a>
     </div>
     <div id="shelf"><div class="empty">Loading the Market…</div></div>
+    <p class="more"><a href="/market/">All of the Market {{icon:right}}</a> · <a href="/community/#publish">Publish yours</a></p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">Built in</span><h2>Try a theme on this page</h2><p>Every built-in theme dresses the whole site, and stays on as you move around. Use {{icon:sun}} for its day variant.</p></div>
+      <div><span class="eyebrow">Themes</span><h2>Pick a theme, change everything</h2><p>Every built-in theme dresses this whole site too, and stays on as you move around. <kbd>T</kbd> flips through them.</p></div>
       <a class="btn" href="/market/?kind=theme">Themes in the Market {{icon:right}}</a>
     </div>
     <div class="theme-strip" id="quick-themes">{{quick_themes}}</div>
@@ -62,8 +83,42 @@
 
 <section class="section">
   <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Gaming</span><h2>A console at the login screen</h2><p>Pick Aequalyn Gaming when you log in: a full-screen console made for a controller, in place of the desktop.</p></div></div>
+    <div class="install-grid">
+      <article class="card how reveal"><span class="num">{{icon:grid}}</span><h3>Every game in one place</h3><p>Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.</p></article>
+      <article class="card how reveal" style="--d:.08s"><span class="num">{{icon:layout}}</span><h3>Emulators too</h3><p>PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.</p></article>
+      <article class="card how reveal" style="--d:.16s"><span class="num">{{icon:store}}</span><h3>Two games, your apps</h3><p>Two games at once, a game alone on its screen, the screen you pick or all of them, and up to thirty apps of your own beside the games.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">News</span><h2>Lately</h2><p>What changed in the desktop, its themes and the Market.</p></div><a class="btn" href="/news/">All news {{icon:right}}</a></div>
     <div class="news">{{news:3}}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="figures">
+      <div><b data-stat="all">{{count:all}}</b><span>in the Market</span></div>
+      <div><b>{{count:theme}}</b><span>themes, night and day</span></div>
+      <div><b data-stat="community">{{count:community}}</b><span>from the community</span></div>
+      <div><b>37</b><span>window layouts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Community</span><h2>Come and say hello</h2></div></div>
+    <div class="link-cards">
+      <a class="card reveal" href="{{discord}}" rel="noopener"><h3>{{icon:discord}} Discord</h3><p>Questions, screenshots, and what is coming next.</p></a>
+      <a class="card reveal" style="--d:.06s" href="{{org}}" rel="noopener"><h3>{{icon:github}} GitHub</h3><p>Every repository, issues and pull requests.</p></a>
+      <a class="card reveal" style="--d:.12s" href="/community/#publish"><h3>{{icon:store}} Publish</h3><p>Put your plugin, theme or wallpaper in the Market.</p></a>
+      <a class="card reveal" style="--d:.18s" href="/docs/"><h3>{{icon:layout}} Docs</h3><p>How it all works, from the installer to the shell.</p></a>
+    </div>
   </div>
 </section>
 <script>

@@ -129,6 +129,7 @@
     $$(".kinds a").forEach(a => a.setAttribute("aria-current", String((a.dataset.kind || "") === state.kind)));
     $("#variant-wrap").hidden = !(state.kind === "theme" || state.kind === "");
     document.title = (state.kind ? (KINDS[state.kind] + "s") : "Market") + " · Aequalyn";
+    lanes();
     sync();
   }
   function pager(pages) {
@@ -191,11 +192,30 @@
   }
 
   // The home page shows the most loved, newest community items, three of them.
+  // a teaser row: thumbnail, name, what it is, its kind and maker, its rating
+  const row = it => `<a href="${esc(it.url)}">
+      <span class="thumb">${media(it)}</span>
+      <span><h3>${esc(it.name)}</h3><p>${esc(it.about)}</p>
+        <span class="by">${esc(KINDS[it.kind] || it.kind)} · ${it.source === "built-in" ? "Built in" : esc(it.by)}</span></span>
+      <span class="stars">${it.n ? "\u2605 " + (+it.r).toFixed(1) : ""}</span></a>`;
+  // the Market's lanes, on the registry as it opens (no kind, search or page chosen)
+  function lanes() {
+    const box = $("#lanes"); if (!box) return;
+    box.hidden = !!(state.kind || state.q || state.page > 1);
+    if (box.hidden || box.dataset.built) return;
+    box.dataset.built = "1";
+    const community = catalog.filter(i => i.source === "community");
+    const pool = community.length >= 3 ? community : catalog;
+    $("#lane-new").innerHTML = pool.slice().sort(SORTS.newest).slice(0, 4).map(row).join("");
+    $("#lane-loved").innerHTML = pool.slice().sort(SORTS.featured).slice(0, 4).map(row).join("");
+  }
+
   function initShelf(el) {
     load().then(() => {
-      const pick = catalog.filter(i => i.source === "community").sort(SORTS.featured).slice(0, 3);
-      el.innerHTML = `<div class="view grid">${(pick.length ? pick : catalog.slice(0, 3)).map(card).join("")}</div>`;
-      window.AE.tilt(el);
+      // five, as a list: the most loved of the community's, then the built-in ones
+      const pick = catalog.filter(i => i.source === "community").sort(SORTS.featured)
+        .concat(catalog.filter(i => i.source !== "community").sort(SORTS.featured)).slice(0, 5);
+      el.innerHTML = `<div class="teaser">${pick.map(row).join("")}</div>`;
       const n = {}; catalog.forEach(i => (n[i.source] = (n[i.source] || 0) + 1));
       $$("[data-stat]").forEach(s => (s.textContent = s.dataset.stat === "all" ? catalog.length : (n[s.dataset.stat] || 0)));
     }).catch(() => {});
