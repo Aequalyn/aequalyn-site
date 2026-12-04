@@ -146,6 +146,12 @@ def load_themes(themes_dir, themes_repo):
     return themes, items
 
 
+# what a community entry may link to: https addresses only (no javascript: or data: in an href)
+def https_url(v):
+    v = str(v or "")
+    return v if re.match(r"^https://[^\s\"'<>]+$", v) else ""
+
+
 def load_market(src):
     data = fetch_json(src) if re.match(r"^https?://", src) else json.loads(Path(src).read_text())
     items = []
@@ -155,12 +161,14 @@ def load_market(src):
         iid = str(it.get("id", ""))
         if shown not in KINDS or not re.match(r"^[a-z0-9][a-z0-9._-]{0,79}$", iid):
             continue
-        prev = it.get("preview", "")
+        prev = https_url(it.get("preview"))
+        commit = str(it.get("commit") or "")
+        issue = it.get("issue")
         items.append({
             "key": f"{shown}:{iid}", "kind": shown, "id": iid, "name": it.get("name", iid), "about": it.get("about", ""),
             "by": it.get("by", ""), "license": it.get("license", ""), "source": "community",
-            "repo": it.get("repo", ""), "commit": it.get("commit", ""),
-            "issue": it.get("issue"), "approved": it.get("approved", ""), "approvedBy": it.get("approvedBy", ""),
+            "repo": https_url(it.get("repo")), "commit": commit if re.match(r"^[0-9a-f]{7,40}$", commit) else "",
+            "issue": int(issue) if str(issue or "").isdigit() else None, "approved": it.get("approved", ""), "approvedBy": it.get("approvedBy", ""),
             "preview": prev, "media": "icon" if (shown in ("app", "cursor") or re.search(r"/icon\.[a-z]+$", prev)) else
                        ("video" if prev.endswith(".mp4") else "image"),
             "install": f"aequalyn-store install-market {kind}:{iid}",
@@ -186,7 +194,7 @@ def item_body(it, related, cfg):
         facts.append(("Licence", e(it["license"])))
     if it.get("variant"):
         facts.append(("Variant", "Day" if it["variant"] == "light" else "Night"))
-    if it.get("commit"):
+    if it.get("commit") and it.get("repo"):
         facts.append(("Reviewed at", f'<a href="{e(it["repo"])}/tree/{e(it["commit"])}" rel="noopener"><code>{e(it["commit"][:12])}</code></a>'))
     if it.get("approved"):
         facts.append(("Approved", e(it["approved"]) + (f' by {e(it["approvedBy"])}' if it.get("approvedBy") else "")))
