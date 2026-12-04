@@ -47,7 +47,7 @@
           "slug": "existing-system",
           "title": "On an existing Arch system",
           "parts": [
-            "aequalyn:README.md#Install onto an existing Arch + Hyprland system"
+            "aequalyn:README.md#Install onto an existing Arch system"
           ]
         },
         {
@@ -55,6 +55,49 @@
           "title": "Updating",
           "parts": [
             "aequalyn:README.md#Updating and migrations"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sessions",
+      "icon": "grid",
+      "pages": [
+        {
+          "slug": "sessions",
+          "title": "The sessions",
+          "parts": [
+            "aequalyn:docs/sessions.md#_intro",
+            "aequalyn:docs/sessions.md#What every session shares",
+            "aequalyn:docs/sessions.md#Changing the session"
+          ]
+        },
+        {
+          "slug": "hyprland",
+          "title": "Hyprland",
+          "parts": [
+            "aequalyn:docs/sessions.md#Hyprland"
+          ]
+        },
+        {
+          "slug": "niri",
+          "title": "niri",
+          "parts": [
+            "aequalyn:docs/sessions.md#niri"
+          ]
+        },
+        {
+          "slug": "labwc",
+          "title": "labwc",
+          "parts": [
+            "aequalyn:docs/sessions.md#labwc"
+          ]
+        },
+        {
+          "slug": "gaming",
+          "title": "Aequalyn Gaming",
+          "parts": [
+            "aequalyn:README.md#Aequalyn Gaming"
           ]
         }
       ]
