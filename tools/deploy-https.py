@@ -17,7 +17,7 @@ BATCH = 700 * 1024
 
 
 def main(src):
-    key = os.environ.get("DEPLOY_KEY", "")
+    key = os.environ.get("DEPLOY_KEY", "").strip()   # a pasted key often brings a newline along
     if len(key) < 32:
         sys.exit("::error::DEPLOY_KEY is missing or too short")
     url = os.environ.get("DEPLOY_URL") or (

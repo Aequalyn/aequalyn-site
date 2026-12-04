@@ -41,7 +41,7 @@ function host_only(string $p): bool {
 }
 
 $cfg = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
-$key = is_array($cfg) ? (string) ($cfg['deploy_key'] ?? '') : '';
+$key = is_array($cfg) ? trim((string) ($cfg['deploy_key'] ?? '')) : '';
 if (strlen($key) < 32) done(404, ['error' => 'not found']);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(405, ['error' => 'method']);
 
