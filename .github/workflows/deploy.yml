@@ -1,4 +1,4 @@
-# Build the site and upload it to the host over FTPS.
+# Build the site and upload it to the host over FTP with TLS (tools/deploy-ftp.sh).
 #
 # Runs on every push to main, once a day (the docs follow the repositories), by hand, and when the
 # Market approves something (aequalyn-market sends a "market-updated" repository_dispatch).
@@ -8,6 +8,7 @@
 #   variables SITE_URL     https://your-domain, for links, the sitemap and sharing previews
 #             FTP_DIR      the folder on the host to upload into (default ./public_html/)
 #             SITE_MODE    "coming-soon" uploads only coming-soon/index.html; anything else, the site
+#             FTP_ALLOW_PLAIN  "yes" allows unencrypted FTP when the host has no TLS (not advised)
 # Without the FTP secrets the site is still built and kept as an artifact, nothing is uploaded.
 name: Deploy the site
 on:
@@ -30,9 +31,9 @@ jobs:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
       SITE_MODE: ${{ vars.SITE_MODE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: The built-in themes and wallpapers
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: Aequalyn/aequalyn-themes
           path: .themes
@@ -42,7 +43,7 @@ jobs:
             themes/*/theme.json
             themes/*/preview.jpg
             wallpapers/*
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Build
@@ -53,27 +54,19 @@ jobs:
       - name: Coming soon only
         if: env.SITE_MODE == 'coming-soon'
         run: mkdir -p public && cp coming-soon/index.html public/index.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: site
           path: public
           retention-days: 7
       - name: Upload to the host
         if: env.FTP_SERVER != ''
-        # pinned to the commit of v4.3.5: a tag can be moved, and this step holds the FTP password
-        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65  # v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./public/
-          server-dir: ${{ vars.FTP_DIR || './public_html/' }}
-          # the counters' store, its salt and the contact settings live only on the host
-          exclude: |
-            **/.git*
-            **/.git*/**
-            api/data/stats.json
-            api/data/salt.txt
-            api/data/contact-rate.json
-            api/config.php
+        # FTP with TLS only (explicit, then implicit), the certificate checked; the counters'
+        # store, its salt and the contact settings live only on the host and are left alone
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR || './public_html/' }}
+          FTP_ALLOW_PLAIN: ${{ vars.FTP_ALLOW_PLAIN }}
+        run: bash tools/deploy-ftp.sh public
