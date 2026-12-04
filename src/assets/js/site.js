@@ -233,8 +233,23 @@
     $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy)));
     $$("#quick-themes [data-wear]").forEach(b => b.addEventListener("click", () => wear(b.dataset.wear, b)));
     $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
-    reveal(); tilt(); features();
+    reveal(); tilt(); features(); rotor();
   });
+
+  // A word that changes every five seconds, fading out and in ([data-rotate="a|b|c"]). With
+  // reduced motion it keeps its first word; screen readers read the list beside it instead.
+  function rotor() {
+    if (reduced) return;
+    $$("[data-rotate]").forEach(el => {
+      const words = el.dataset.rotate.split("|").filter(Boolean); if (words.length < 2) return;
+      let i = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        el.classList.add("out");
+        setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 500);
+      }, 5000);
+    });
+  }
 
   window.AE = { $, $$, esc, num, store, stats, hearted, setHeart, toast, burst, copy, tilt, reveal, wear, loadThemes, reduced };
 })();

@@ -1,10 +1,10 @@
-<!--meta {"title": "Aequalyn · an Arch Linux desktop coloured by your wallpaper", "description": "Aequalyn is an Arch Linux ISO and desktop built around a Quickshell shell for Hyprland, with themes, plugins, wallpapers and apps from its Market.", "scripts": ["market"]} -->
+<!--meta {"title": "Aequalyn · an Arch Linux desktop coloured by your wallpaper", "description": "Aequalyn is an Arch Linux ISO and desktop built around a Quickshell shell, on Hyprland, niri or labwc, with a console for games and themes, plugins, wallpapers and apps from its Market.", "scripts": ["market"]} -->
 <section class="hero">
   <div class="wrap">
     <h1 class="hero-word reveal"><i class="wordmark-hero" aria-hidden="true"></i><b class="sr-only">aequalyn</b></h1>
-    <span class="eyebrow reveal" style="--d:.08s">Arch Linux · Hyprland · Quickshell</span>
+    <span class="eyebrow reveal" style="--d:.08s">Arch Linux · <span class="rotor" data-rotate="Hyprland|niri|labwc|Gaming" aria-hidden="true">Hyprland</span><span class="sr-only">Hyprland, niri, labwc or Aequalyn Gaming</span> · Quickshell</span>
     <p class="tagline reveal" style="--d:.12s">A desktop that <span>wears your wallpaper</span>.</p>
-    <p class="lead reveal" style="--d:.16s">An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-seven window layouts and a console for games, all coloured by the picture behind them.</p>
+    <p class="lead reveal" style="--d:.16s">An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.</p>
     <div class="ctas reveal" style="--d:.24s">
       <a class="btn primary" href="#install">{{icon:download}} Get Aequalyn</a>
       <a class="btn" href="/market/">{{icon:grid}} Browse the Market</a>
@@ -29,7 +29,7 @@
       </article>
       <article class="card how reveal" style="--d:.08s">
         <span class="num">02</span><h3>On Arch already</h3>
-        <p>Put the desktop on an Arch with Hyprland. Your own configuration stays as it is.</p>
+        <p>Put the desktop on the Arch you have, with its Hyprland, niri, labwc and gaming sessions. Your own configuration stays as it is.</p>
         <pre><span class="p">$</span> git clone {{repo:aequalyn}}
 <span class="p">$</span> cd aequalyn &amp;&amp; ./install.sh</pre>
         <a href="/docs/existing-system/">On an existing system {{icon:right}}</a>
@@ -50,10 +50,10 @@
     <div class="bento">
       <div class="card feature wide reveal"><div class="ico">{{icon:palette}}</div><h3>Colours from the wallpaper</h3><p>matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.</p>
         <div class="swatches" aria-hidden="true" title="The colours you are wearing now"><i style="--n:0;background:var(--ae-accentPrimary)"></i><i style="--n:1;background:var(--ae-accentCyan)"></i><i style="--n:2;background:var(--ae-accentGreen)"></i><i style="--n:3;background:var(--ae-accentOrange)"></i><i style="--n:4;background:var(--ae-accentRed)"></i><i style="--n:5;background:var(--ae-textPrimary)"></i></div></div>
-      <div class="card feature reveal" style="--d:.08s"><div class="ico">{{icon:layout}}</div><h3>Thirty-seven window layouts</h3><p>Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them.</p></div>
+      <div class="card feature reveal" style="--d:.08s"><div class="ico">{{icon:layout}}</div><h3>Thirty-eight window layouts</h3><p>Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them. On niri they become columns.</p></div>
       <div class="card feature reveal" style="--d:.16s"><div class="ico">{{icon:store}}</div><h3>A Store you can trust</h3><p>Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.</p></div>
-      <div class="card feature reveal"><div class="ico">{{icon:bar}}</div><h3>A bar shaped your way</h3><p>Twenty-six looks for the bar, sixteen docks, three regions of plugins you drag where you want them.</p></div>
-      <div class="card feature reveal" style="--d:.08s"><div class="ico">{{icon:lock}}</div><h3>Lock screens and login</h3><p>A Quickshell lock with face unlock, and SDDM themes to match, drawn in the colours you wear.</p></div>
+      <div class="card feature reveal"><div class="ico">{{icon:bar}}</div><h3>A bar shaped your way</h3><p>Fifty-eight looks for the bar and thirty-two for up to sixteen docks, three regions of widgets you drag where you want them, and a quick panel under each.</p></div>
+      <div class="card feature reveal" style="--d:.08s"><div class="ico">{{icon:lock}}</div><h3>Lock screens and login</h3><p>Thirty lock screen designs, face unlock on Hyprland, and SDDM themes to match, drawn in the colours you wear.</p></div>
       <div class="card feature long reveal" style="--d:.16s"><div class="ico">{{icon:install}}</div><h3>Updates that keep your settings</h3><p>Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.</p>
         <div class="chips" aria-hidden="true"><span>8 profiles</span><span>works offline</span><span>settings kept</span></div></div>
     </div>
@@ -81,13 +81,28 @@
   </div>
 </section>
 
+<section class="section" id="sessions">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Sessions</span><h2>Three desktops and a console</h2><p>One shell and one set of settings on Hyprland, niri or labwc, and Aequalyn Gaming for the controller. Pick one at the login screen, another one next time: all four are always installed.</p></div>
+      <a class="btn" href="/docs/sessions/">How they differ {{icon:right}}</a>
+    </div>
+    <div class="install-grid four">
+      <article class="card how reveal"><span class="num">Hyprland</span><h3>The full desktop</h3><p>Thirty-eight window layouts, floating workspaces with title bars, the compositor's own blur and rounding, and thirty lock screens.</p><a href="/docs/hyprland/">On Hyprland {{icon:right}}</a></article>
+      <article class="card how reveal" style="--d:.06s"><span class="num">niri</span><h3>Windows in columns</h3><p>Every window opens beside the others on a strip that scrolls sideways, never squeezed to fit. Aequalyn's layouts become columns.</p><a href="/docs/niri/">On niri {{icon:right}}</a></article>
+      <article class="card how reveal" style="--d:.12s"><span class="num">labwc</span><h3>Light and stacking</h3><p>Windows float where you put them and snap to the edges, workspaces are a three-finger swipe away. Kind to older machines.</p><a href="/docs/labwc/">On labwc {{icon:right}}</a></article>
+      <article class="card how reveal" style="--d:.18s"><span class="num">Gaming</span><h3>A console for the controller</h3><p>Five games and five apps at once, each on a slot of its own, an on-screen keyboard and the controller as a mouse.</p><a href="/docs/gaming/">Aequalyn Gaming {{icon:right}}</a></article>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">Gaming</span><h2>A console at the login screen</h2><p>Pick Aequalyn Gaming when you log in: a full-screen console made for a controller, in place of the desktop.</p></div></div>
+    <div class="section-head"><div><span class="eyebrow">Gaming</span><h2>A console at the login screen</h2><p>Pick Aequalyn Gaming when you log in: a full-screen console made for a controller, in place of the desktop.</p></div><a class="btn" href="/docs/gaming/">The console {{icon:right}}</a></div>
     <div class="install-grid">
       <article class="card how reveal"><span class="num">{{icon:grid}}</span><h3>Every game in one place</h3><p>Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.</p></article>
       <article class="card how reveal" style="--d:.08s"><span class="num">{{icon:layout}}</span><h3>Emulators too</h3><p>PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.</p></article>
-      <article class="card how reveal" style="--d:.16s"><span class="num">{{icon:store}}</span><h3>Two games, your apps</h3><p>Two games at once, a game alone on its screen, the screen you pick or all of them, and up to thirty apps of your own beside the games.</p></article>
+      <article class="card how reveal" style="--d:.16s"><span class="num">{{icon:store}}</span><h3>Five games, five apps</h3><p>Five games or launchers at once, each on a slot of its own, and five apps beside them, on the other screen when you have two.</p></article>
     </div>
   </div>
 </section>
