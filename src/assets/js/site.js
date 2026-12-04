@@ -231,6 +231,7 @@
       }, { passive: true });
     }
     $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy)));
+    $$("#quick-themes [data-wear]").forEach(b => b.addEventListener("click", () => wear(b.dataset.wear, b)));
     $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
     reveal(); tilt(); features();
   });

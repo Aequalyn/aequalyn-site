@@ -16,15 +16,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Aequalyn-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{version}}">
-<script>
-/* wear the chosen theme before the first paint, on every page */
-(function(){try{var t=JSON.parse(localStorage.getItem("ae-theme")||"null");if(!t||!t.palette)return;var r=document.documentElement;
-for(var k in t.palette)r.style.setProperty("--ae-"+k,t.palette[k]);var e=t.border&&t.border.length?t.border:[t.palette.accentPrimary,t.palette.accentCyan];
-r.style.setProperty("--ae-edgeA",e[0]);r.style.setProperty("--ae-edgeB",e[1]||e[0]);r.dataset.variant=t.variant==="light"?"light":"dark";r.dataset.theme=t.id;
-var c=t.circles||[];for(var i=0;i<3;i++)if(c[i])r.style.setProperty("--ae-c"+(i+1),c[i]);
-if(t.preview)r.style.setProperty("--ae-wall","url("+JSON.stringify(t.preview)+")");
-}catch(_){}})();
-</script>
+<script src="/assets/js/boot.js?v={{version}}"></script>
 <script src="/assets/js/site.js?v={{version}}" defer></script>
 <script src="/assets/js/lightbox.js?v={{version}}" defer></script>
 {{scripts}}
