@@ -169,7 +169,12 @@
   // ----------------------------------------------------------------- wiring
   document.addEventListener("DOMContentLoaded", () => {
     const nav = $(".nav");
-    $(".nav-burger")?.addEventListener("click", e => { const o = nav.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(o)); });
+    const burger = $(".nav-burger");
+    const closeMenu = () => { if (nav?.classList.contains("open")) { nav.classList.remove("open"); burger?.setAttribute("aria-expanded", "false"); } };
+    burger?.addEventListener("click", e => { e.stopPropagation(); const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o)); });
+    // the phone menu closes on a tap outside it, and on a link in it (one to this page, too)
+    document.addEventListener("click", e => { if (!e.target.closest(".nav")) closeMenu(); });
+    $$(".nav-links a").forEach(a => a.addEventListener("click", closeMenu));
     $$(".nav-drop > button").forEach(b => b.addEventListener("click", () => {
       const o = b.parentElement.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); }));
     const here = location.pathname.replace(/index\.html$/, "");
@@ -187,7 +192,7 @@
     picker?.addEventListener("click", e => { e.stopPropagation(); const s = e.target.closest(".swatch"); if (s) wear(s.dataset.id, s); });
     picker && $("input", picker).addEventListener("input", filterPicker);
     document.addEventListener("click", () => { picker?.classList.remove("open"); pickBtn?.setAttribute("aria-expanded", "false"); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { picker?.classList.remove("open"); nav?.classList.remove("open"); } });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { picker?.classList.remove("open"); closeMenu(); } });
     $$("[data-flip]").forEach(b => b.addEventListener("click", () => flip(b)));
     // T: the next built-in theme (of the same night or day), D: day or night. Not while typing.
     document.addEventListener("keydown", e => {
