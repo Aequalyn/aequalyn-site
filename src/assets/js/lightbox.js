@@ -1,4 +1,6 @@
-/* Click any picture to enlarge it; click backdrop, ×, or Esc to close. */
+/* Click a picture to enlarge it; click backdrop, ×, or Esc to close. A picture that is part of
+   a link or a button (a Market card, a theme in the picker) is left to it: a tap on it, which
+   on a phone is most taps, opens or picks that, not the picture. */
 (function () {
   var overlay = null, img = null, caption = null, lastFocus = null, openSrc = "";
 
@@ -78,6 +80,8 @@
     if (!src) return;
     // don't enlarge the tiny brand/icon glyphs; only real pictures
     if (pic.classList.contains("mark")) return;
+    // a picture inside something you click (a card's link, a theme's button) belongs to it
+    if (pic.closest("a[href], button, label, summary, [role=button], [data-no-lightbox]")) return;
     e.preventDefault();
     e.stopPropagation();
     open(src, pic.getAttribute("alt") || "", pic);
