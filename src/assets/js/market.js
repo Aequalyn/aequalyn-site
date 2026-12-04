@@ -30,7 +30,12 @@
     view: store.get("ae-view", "grid"),
   };
 
+  // the Night and day filter is shown, and applies, only where there are themes
+  const hasVariant = () => state.kind === "" || state.kind === "theme";
+  const thumb = it => it.preview ? `<img src="${esc(it.preview)}" alt="" loading="lazy">` : "";
+
   function media(it, big) {
+    if (!it.preview) return `<div class="media icon"><span class="muted">No preview</span></div>`;
     if (it.media === "video") return `<div class="media"><video src="${esc(it.preview)}" muted loop playsinline preload="metadata" ${big ? "autoplay" : ""}></video>${chips(it)}</div>`;
     if (it.media === "icon") return `<div class="media icon"><img src="${esc(it.preview)}" alt="" loading="lazy" decoding="async"></div>`;
     return `<div class="media"><img src="${esc(it.preview)}" alt="" loading="lazy" decoding="async">${chips(it)}</div>`;
@@ -68,7 +73,7 @@
     spotlight: items => `<div class="view spotlight">
         <div class="stage"></div>
         <div class="rail">${items.map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">
-          <img src="${esc(it.preview)}" alt="" loading="lazy"><span>${esc(it.name)}<small>${esc(KINDS[it.kind])} · ${it.source === "built-in" ? "Built in" : esc(it.by)}</small></span></button>`).join("")}</div></div>`,
+          ${thumb(it)}<span>${esc(it.name)}<small>${esc(KINDS[it.kind])} · ${it.source === "built-in" ? "Built in" : esc(it.by)}</small></span></button>`).join("")}</div></div>`,
   };
   const AFTER = {
     carousel(el) {
@@ -109,7 +114,7 @@
     return catalog.filter(it =>
       (!state.kind || it.kind === state.kind) &&
       (state.source === "all" || it.source === state.source) &&
-      (state.variant === "all" || (it.variant || "dark") === state.variant) &&
+      (state.variant === "all" || !hasVariant() || (it.variant || "dark") === state.variant) &&
       (!q || (it.name + " " + it.about + " " + it.by + " " + it.id + " " + (it.tags || []).join(" ")).toLowerCase().includes(q))
     ).sort(SORTS[state.sort] || SORTS.featured);
   }
@@ -127,7 +132,7 @@
     pager(pages);
     $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     $$(".kinds a").forEach(a => a.setAttribute("aria-current", String((a.dataset.kind || "") === state.kind)));
-    $("#variant-wrap").hidden = !(state.kind === "theme" || state.kind === "");
+    $("#variant-wrap").hidden = !hasVariant();
     document.title = (state.kind ? (KINDS[state.kind] + "s") : "Market") + " · Aequalyn";
     lanes();
     sync();
@@ -147,14 +152,15 @@
   function sync() {
     const u = new URLSearchParams();
     if (state.kind) u.set("kind", state.kind); if (state.q) u.set("q", state.q);
-    if (state.source !== "all") u.set("source", state.source); if (state.variant !== "all") u.set("variant", state.variant);
+    if (state.source !== "all") u.set("source", state.source); if (state.variant !== "all" && hasVariant()) u.set("variant", state.variant);
     if (state.sort !== "featured") u.set("sort", state.sort); if (state.page > 1) u.set("page", state.page);
     const s = u.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
   }
   function readUrl() {
     const u = new URLSearchParams(location.search);
     state.kind = KINDS[u.get("kind")] ? u.get("kind") : "";
-    state.q = u.get("q") || ""; state.source = u.get("source") || "all"; state.variant = u.get("variant") || "all";
+    const one = (v, ok) => ok.includes(v) ? v : "all";
+    state.q = u.get("q") || ""; state.source = one(u.get("source"), ["built-in", "community"]); state.variant = one(u.get("variant"), ["dark", "light"]);
     state.sort = SORTS[u.get("sort")] ? u.get("sort") : "featured"; state.page = +u.get("page") || 1;
     if (VIEWS[u.get("view")]) state.view = u.get("view");
   }
