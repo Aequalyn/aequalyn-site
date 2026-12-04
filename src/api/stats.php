@@ -14,6 +14,7 @@
 // as salted hashes.
 
 declare(strict_types=1);
+ini_set('display_errors', '0');   // a warning never ends up in the JSON, or shows a path
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -45,8 +46,19 @@ function salt(): string {
 // The address the request came from, as a salted hash: one rating per address and item, and
 // one copy a day, however many cookies a browser throws away.
 function address(): string {
-    return substr(hash('sha256', salt() . '|ip|' . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 24);
+    return substr(hash('sha256', salt() . '|ip|' . client_net()), 0, 24);
 }
+
+// The client's network: an IPv4 address as it is, an IPv6 one by its /64 (one household or
+// machine is given a whole /64, so a single address there means nothing). REMOTE_ADDR only:
+// X-Forwarded-For is whatever the client wants it to be.
+function client_net(): string {
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    $bin = @inet_pton($ip);
+    if ($bin !== false && strlen($bin) === 16) return bin2hex(substr($bin, 0, 8)) . '::/64';
+    return $ip;
+}
+
 
 function visitor(): string {
     $id = $_COOKIE['aev'] ?? '';
