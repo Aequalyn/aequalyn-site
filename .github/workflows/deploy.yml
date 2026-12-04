@@ -60,7 +60,8 @@ jobs:
           retention-days: 7
       - name: Upload to the host
         if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        # pinned to the commit of v4.3.5: a tag can be moved, and this step holds the FTP password
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65  # v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
