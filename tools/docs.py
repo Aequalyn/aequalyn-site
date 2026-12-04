@@ -8,6 +8,7 @@ flavour, as far as these files use it) and wrapped in the docs layout by build.p
 import html
 import json
 import re
+from html.parser import HTMLParser
 import urllib.request
 from pathlib import Path
 
@@ -91,7 +92,7 @@ def inline(text, link):
     text = e(text, quote=False)
     text = re.sub(rf"&lt;(/?)({SAFE_TAGS})\s*/?&gt;", r"<\1\2>", text)
     text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)",
-                  lambda m: f'<img src="{e(link(m.group(2), True))}" alt="{m.group(1)}" loading="lazy">', text)
+                  lambda m: f'<img src="{e(link(m.group(2), True))}" alt="{m.group(1).replace(chr(34), "&quot;")}" loading="lazy">', text)
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)",
                   lambda m: f'<a href="{e(link(m.group(2), False))}">{m.group(1)}</a>', text)
     text = re.sub(r"&lt;(https?://[^\s&]+)&gt;", r'<a href="\1">\1</a>', text)
@@ -102,7 +103,82 @@ def inline(text, link):
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
 
 
+# ------------------------------------------------------------------ safety
+def safe_url(u):
+    """a link or picture address the site may show: web, mail, the page itself, or relative;
+    javascript:, data: and every other scheme become "#" (tabs and newlines inside a scheme
+    are ignored by browsers, so they are ignored here too)"""
+    u = str(u or "").strip()
+    bare = re.sub(r"[\x00-\x20]", "", u)
+    if re.match(r"^[a-z][a-z0-9+.-]*:", bare, re.I) and not re.match(r"^(https?|mailto):", bare, re.I):
+        return "#"
+    return u
+
+
+ALLOWED_TAGS = {"p", "div", "details", "summary", "img", "picture", "source", "table", "thead", "tbody",
+                "tr", "td", "th", "br", "h1", "h2", "h3", "h4", "h5", "h6", "center", "a", "b", "i", "em",
+                "strong", "small", "sub", "sup", "kbd", "code", "pre", "ul", "ol", "li", "span", "hr"}
+VOID_TAGS = {"img", "source", "br", "hr"}
+ALLOWED_ATTRS = {"src", "srcset", "href", "alt", "title", "width", "height", "align", "media",
+                 "open", "colspan", "rowspan", "id", "class"}
+DROP_WITH_CONTENT = {"script", "style", "iframe", "object", "embed", "svg", "math", "template", "noscript",
+                     "textarea", "select", "form"}
+
+
+class _Clean(HTMLParser):
+    """rebuilds raw HTML from a Markdown file with only the tags and attributes above; every
+    address goes through link() and safe_url(); entities are decoded before the check"""
+
+    def __init__(self, link):
+        super().__init__(convert_charrefs=True)
+        self.link, self.out, self.skip = link, [], 0
+
+    def _attrs(self, tag, attrs):
+        keep = []
+        for k, v in attrs:
+            k = k.lower()
+            if k not in ALLOWED_ATTRS or v is None and k != "open":
+                continue
+            if k in ("src", "href"):
+                v = safe_url(self.link(v, k == "src"))
+            elif k == "srcset":
+                v = ", ".join(" ".join([safe_url(self.link(p.split()[0], True))] + p.split()[1:])
+                              for p in v.split(",") if p.split())
+            keep.append(f' {k}' if v is None else f' {k}="{e(v)}"')
+        if tag == "a":
+            keep.append(' rel="noopener"')
+        return "".join(keep)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in DROP_WITH_CONTENT:
+            self.skip += 1
+        elif not self.skip and tag in ALLOWED_TAGS:
+            self.out.append(f"<{tag}{self._attrs(tag, attrs)}>")
+
+    def handle_startendtag(self, tag, attrs):
+        if not self.skip and tag in ALLOWED_TAGS:
+            self.out.append(f"<{tag}{self._attrs(tag, attrs)}>")
+
+    def handle_endtag(self, tag):
+        if tag in DROP_WITH_CONTENT:
+            self.skip = max(0, self.skip - 1)
+        elif not self.skip and tag in ALLOWED_TAGS and tag not in VOID_TAGS:
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(e(data, quote=False))
+
+
+def clean_html(raw, link):
+    p = _Clean(link)
+    p.feed(raw)
+    p.close()
+    return "".join(p.out)
+
+
 def render(md, link):
+    link = (lambda inner: lambda href, image: safe_url(inner(href, image)))(link)
     """Markdown to HTML; returns (html, [(level, id, text)]) for the table of contents"""
     lines = md.splitlines()
     out, toc, ids = [], [], {}
@@ -231,10 +307,9 @@ def render(md, link):
             block = []
             while i < len(lines) and lines[i].strip():
                 block.append(lines[i]); i += 1
-            raw = "\n".join(block)
-            # images and links inside raw HTML get the same treatment as Markdown ones
-            raw = re.sub(r'(src|href)="([^"]+)"', lambda m: f'{m.group(1)}="{e(link(m.group(2), m.group(1) == "src"))}"', raw)
-            out.append(re.sub(r"<(script|style|iframe)[^>]*>.*?</\1>", "", raw, flags=re.S | re.I))
+            # raw HTML is rebuilt from an allow-list; its images and links get the same
+            # treatment as Markdown ones
+            out.append(clean_html("\n".join(block), link))
             continue
         if not ln.strip():
             para(buf); buf = []
