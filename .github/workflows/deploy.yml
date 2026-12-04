@@ -1,15 +1,19 @@
-# Build the site and upload it to the host over FTP with TLS (tools/deploy-ftp.sh).
+# Build the site and upload it to the host: signed over HTTPS to the site's own receiver
+# (tools/deploy-https.py, src/api/deploy.php) when DEPLOY_KEY is set, otherwise over FTP with TLS
+# (tools/deploy-ftp.sh).
 #
 # Runs on every push to main, once a day (the docs follow the repositories), by hand, and when the
 # Market approves something (aequalyn-market sends a "market-updated" repository_dispatch).
 #
 # Repository settings (Settings, Secrets and variables, Actions):
-#   secrets   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   the host's FTP account
+#   secrets   DEPLOY_KEY   the deploy_key in the host's api/config.php (signed HTTPS upload)
+#             FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   or the host's FTP account (FTP with TLS)
 #   variables SITE_URL     https://your-domain, for links, the sitemap and sharing previews
 #             FTP_DIR      the folder on the host to upload into (default ./public_html/)
 #             SITE_MODE    "coming-soon" uploads only coming-soon/index.html; anything else, the site
+#             DEPLOY_URL   the receiver's address (default: site.json's url + /api/deploy.php)
 #             FTP_ALLOW_PLAIN  "yes" allows unencrypted FTP when the host has no TLS (not advised)
-# Without the FTP secrets the site is still built and kept as an artifact, nothing is uploaded.
+# Without either, the site is still built and kept as an artifact, nothing is uploaded.
 name: Deploy the site
 on:
   push:
@@ -29,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
       SITE_MODE: ${{ vars.SITE_MODE }}
     steps:
       - uses: actions/checkout@v5
@@ -59,8 +64,13 @@ jobs:
           name: site
           path: public
           retention-days: 7
-      - name: Upload to the host
-        if: env.FTP_SERVER != ''
+      - name: Upload to the host (signed, over HTTPS)
+        if: env.DEPLOY_KEY != ''
+        env:
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+        run: python3 tools/deploy-https.py public
+      - name: Upload to the host (FTP with TLS)
+        if: env.DEPLOY_KEY == '' && env.FTP_SERVER != ''
         # FTP with TLS only (explicit, then implicit), the certificate checked; the counters'
         # store, its salt and the contact settings live only on the host and are left alone
         env:
