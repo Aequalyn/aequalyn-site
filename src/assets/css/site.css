@@ -425,7 +425,8 @@ select { appearance: none; padding-right: 32px; cursor: pointer;
 .view.list .item .meta { margin: 0; padding: 0; }
 @media (max-width: 640px) { .view.list .item { flex-direction: column; } .view.list .item .media { width: 100%; aspect-ratio: 16/10; } .view.list .item .body { flex-direction: column; align-items: stretch; } }
 
-.view.carousel { position: relative; height: 470px; perspective: 1400px; display: grid; place-items: center; overflow: hidden; }
+.view.carousel { position: relative; height: 470px; perspective: 1400px; display: grid; place-items: center; overflow: hidden;
+  touch-action: pan-y; /* a sideways swipe is the carousel's; up and down still scroll the page */ }
 .view.carousel .item { position: absolute; width: min(420px, 78vw); transition: transform .6s var(--ease), opacity .6s, filter .6s; animation: none; }
 .view.carousel .item:not(.center) { filter: saturate(.6) brightness(.75); }
 .view.carousel .nav-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 20; }

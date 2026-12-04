@@ -89,8 +89,19 @@
       $(".prev", el).onclick = () => go(-1); $(".next", el).onclick = () => go(1);
       el.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
       cards.forEach((c, i) => c.addEventListener("click", e => { if (i !== at) { e.preventDefault(); at = i; place(); } }));
-      let x0 = null; el.addEventListener("pointerdown", e => (x0 = e.clientX));
-      el.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(e.clientX < x0 ? 1 : -1); x0 = null; });
+      // a sideways swipe turns it (the page keeps vertical scrolling: touch-action in the CSS);
+      // a touch the browser takes over for scrolling ends in pointercancel, not pointerup
+      let x0 = null, y0 = null, swiped = false;
+      el.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; swiped = false; });
+      el.addEventListener("pointerup", e => {
+        if (x0 !== null && Math.abs(e.clientX - x0) > 40 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0)) {
+          swiped = true; go(e.clientX < x0 ? 1 : -1);
+        }
+        x0 = null;
+      });
+      el.addEventListener("pointercancel", () => { x0 = null; });
+      // the click that ends a swipe is not a tap on the card under the finger
+      el.addEventListener("click", e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
       place();
     },
     spotlight(el, items) {
