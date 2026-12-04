@@ -58,44 +58,42 @@ reads the documentation from a folder of Aequalyn checkouts instead of GitHub, `
 sets the address used in links and the sitemap, and `THEMES_CDN` replaces jsDelivr for the
 theme pictures. Only Python's standard library is needed.
 
-## Put it online (EasyHost, or any cPanel host)
+## Put it online
 
-The site needs Apache or LiteSpeed (for `.htaccess`) and PHP 8.0 or newer (for the counters
-and the contact form). Nothing else: no database, no Node.
+The site needs Apache or LiteSpeed (for `.htaccess`) and PHP 8.0 or newer with the `zip`
+extension. No database, no Node. aequalyn.com is on EasyHost (easyhost.be, Combell's panel),
+in the folder `/aequalyn/www` of a Webhosting Small package that is shared with another site.
 
-1. **The domain.** In EasyHost's client area, attach `aequalyn.com` to the hosting package.
-   If the domain was bought elsewhere, point its nameservers to the ones in EasyHost's welcome
-   email (or its `A` record, and `www`'s, to the server's IP address). DNS can take a few hours.
-2. **https first.** cPanel, *SSL/TLS Status*: run AutoSSL for `aequalyn.com` and
-   `www.aequalyn.com` and wait until both have a certificate. `.htaccess` sends every visit to
-   https and `www` to the bare domain, and tells browsers to keep to https for a year (HSTS).
-3. **PHP.** cPanel, *MultiPHP Manager*: PHP 8.1 or newer for the domain (`mbstring` and `json`
-   are on by default).
-4. **An FTP account.** cPanel, *FTP Accounts*: one for the deploy, with a strong password. The
-   upload uses FTPS (FTP over TLS) on port 21.
-5. **GitHub.** In this repository, *Settings, Secrets and variables, Actions*:
-   - secrets `FTP_SERVER` (the FTP host cPanel shows, e.g. `ftp.aequalyn.com`), `FTP_USERNAME`,
-     `FTP_PASSWORD`;
-   - variable `FTP_DIR`: `./public_html/` when the account opens at the home folder (the
-     default), `./` when the FTP account itself is rooted in `public_html`;
-   - variable `SITE_URL` only to build for another address than `site.json`'s `https://aequalyn.com`;
-   - variable `SITE_MODE` = `coming-soon` to put up only the coming-soon page for now.
+**How it gets there.** EasyHost's FTP has no encryption, so GitHub Actions does not use it: it
+sends the built site over HTTPS to the site's own receiver, `api/deploy.php`, in batches under
+1 MB, each signed with a secret key (HMAC-SHA256), only good for ten minutes and never twice.
+The receiver writes nothing outside the site's folder and never touches what lives only on
+the host. A host with FTP over TLS can use that instead (`tools/deploy-ftp.sh`; it refuses
+unencrypted FTP unless the variable `FTP_ALLOW_PLAIN` is `yes`).
 
-   Then *Actions, Deploy the site, Run workflow*. Every push to `main` deploys again, and so
-   does each night (the docs follow the repositories) and each Market approval.
-6. **The contact form.** In cPanel's *File Manager*, copy `public_html/api/config.example.php`
-   to `config.php` in the same folder and fill in where messages go and the sender
-   (`no-reply@aequalyn.com`). Under *Email Deliverability*, repair SPF and DKIM for the domain
-   so the messages are not marked as spam. `config.php` is never deployed from git.
-7. **Check it.**
+**Setting it up once**
+
+1. **https.** In the panel, *Websites & SSL*: aequalyn.com with its Let's Encrypt certificate.
+   `.htaccess` sends every visit to https and `www.` to the bare domain.
+2. **PHP.** *PHP-instellingen*: 8.4 (8.0 or newer).
+3. **The key.** Make one (`openssl rand -hex 32`) and put it in two places:
+   - on GitHub, *Settings, Secrets and variables, Actions*: the secret `DEPLOY_KEY`;
+   - on the host, in `/aequalyn/www/api/config.php` (from `src/api/config.example.php`), with
+     the contact form's addresses.
+4. **The first upload, by hand.** In the panel's *File Manager*, put `api/config.php`,
+   `api/deploy.php` and `api/data/.htaccess` into `/aequalyn/www/`. From then on every deploy
+   brings `deploy.php` up to date itself; `config.php` is never uploaded or changed by one.
+5. **Deploy.** *Actions, Deploy the site, Run workflow*. Every push to `main` deploys again, and
+   so does each night (the docs follow the repositories) and each Market approval.
+6. **Check it.**
    - `https://aequalyn.com/` and `/market/` load, `http://` and `www.` end up there;
    - `https://aequalyn.com/api/stats.php` answers `{"items":{}}` (then the counters work);
-   - `https://aequalyn.com/api/data/stats.json` and `/.htaccess` are refused (403, shown as the
-     site's "not found" page);
+   - `https://aequalyn.com/api/data/stats.json` and `/.htaccess` are refused;
    - <https://securityheaders.com> rates the site A or A+.
 
-Without Actions: `python3 tools/build.py --themes ../aequalyn-themes`, then upload what is in
-`public/` (its hidden `.htaccess` files too) into `public_html/` with cPanel's File Manager.
+To change the key: a new one in both places, `config.php` first. Without Actions, build with
+`python3 tools/build.py --themes ../aequalyn-themes` and upload `public/` (its hidden `.htaccess`
+files too) into the site's folder with the File Manager.
 
 ## Security
 
@@ -108,4 +106,5 @@ Without Actions: `python3 tools/build.py --themes ../aequalyn-themes`, then uplo
 - The PHP never shows errors, keeps addresses and cookies only as salted hashes, counts an IPv6
   client by its /64, limits writes per visitor and per address, and lets the contact form send
   one message a minute per address and fifty a day in all. Its data folder is never served.
-- The deploy keeps the FTP password in GitHub's secrets and its upload action pinned to a commit.
+- Deploys are signed (HMAC-SHA256, a ten-minute window, never accepted twice) and go over
+  HTTPS; the key lives only in GitHub's secrets and the host's `config.php`.
