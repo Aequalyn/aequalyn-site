@@ -358,6 +358,9 @@ select { appearance: none; padding-right: 32px; cursor: pointer;
 .kinds a[aria-current="true"] { background: var(--ae-bgSelected); color: var(--ae-textPrimary); border-color: var(--ae-accentPrimary); }
 .kinds a small { color: var(--ae-textMuted); margin-left: 4px; }
 .toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(130px, 170px)) max-content; gap: 10px; align-items: center; margin-bottom: 22px; }
+/* the views always in the last track: with the Night and day filter hidden (not themes), it
+   would fall into a select's narrow track and clip its last button */
+.toolbar .segments { grid-column: -2 / -1; justify-self: end; }
 @media (max-width: 1000px) { .toolbar { grid-template-columns: 1fr 1fr; } .toolbar .search { grid-column: 1 / -1; } .toolbar .segments { grid-column: 1 / -1; justify-self: start; overflow-x: auto; max-width: 100%; } }
 .result-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--ae-textMuted); }
 
