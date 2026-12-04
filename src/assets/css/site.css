@@ -145,10 +145,15 @@ code, kbd, pre { font-family: var(--mono); font-size: .9em; }
     position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
     padding: 10px var(--gutter) 18px; background: var(--ae-bgSurface); border-bottom: 1px solid var(--line);
     max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
-    opacity: 0; translate: 0 -10px; pointer-events: none; transition: opacity .2s, translate .2s var(--ease);
+    opacity: 0; translate: 0 -10px; pointer-events: none; visibility: hidden;
+    transition: opacity .2s, translate .2s var(--ease), visibility 0s linear .2s;
   }
-  .nav.open .nav-links { opacity: 1; translate: 0 0; pointer-events: auto; }
-  .nav-drop .menu { position: static; opacity: 1; translate: 0; pointer-events: auto; box-shadow: none; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav.open .nav-links { opacity: 1; translate: 0 0; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+  /* the Market's list inside the open menu: it follows the menu, so while the menu is closed
+     its links are not there to catch a tap meant for the page under them */
+  .nav-drop .menu, .nav-drop:hover .menu, .nav-drop:focus-within .menu, .nav-drop.open .menu {
+    position: static; opacity: 1; translate: 0; pointer-events: inherit; visibility: inherit;
+    box-shadow: none; border: 0; padding: 0 0 0 12px; background: none; }
   .nav-links a[aria-current="page"]::after, .nav-drop.on > button::after { display: none; }
   .wordmark { display: none; }
 }
