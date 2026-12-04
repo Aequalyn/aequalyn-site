@@ -104,6 +104,9 @@ def load_themes(themes_dir, themes_repo):
                 "install": f"aequalyn-themes install {CLONE}/themes/{tid} && aequalyn-themes set {tid}",
             })
             continue
+        # the border gradient may sit in the palette or beside it (the palette's own wins)
+        if "borderColors" not in pal and isinstance(t.get("borderColors"), list):
+            pal["borderColors"] = t["borderColors"]
         rings = circles(t, pal)  # before borderColors leaves the palette
         border = pal.pop("borderColors", None) or t.get("colors", [])[1:3]
         themes[tid] = {"name": t.get("name", tid), "family": t.get("family", t.get("name", tid)),
