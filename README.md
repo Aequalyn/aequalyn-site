@@ -33,6 +33,9 @@ the contact form. No database.
 - Ratings: one to five stars, one rating per IP address that can be changed or taken back, shown
   as an average with the count and how many gave each number of stars. "Best rated" uses a
   Bayesian average, so one five-star vote does not outrank twenty fours.
+- Counters: a view and a copy count once a day per item, a heart once per item, for a visitor
+  (a cookie) and an address alike, and writes are limited per minute for both, so throwing the
+  cookie away does not count again. Addresses and cookies are kept only as salted hashes.
 
 ## News
 
