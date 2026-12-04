@@ -8,8 +8,10 @@
 //   POST /api/stats.php {"key":"theme:aequalyn","act":"rate","stars":1..5}   (0 takes the rating back)
 //                                                {"item": {"v":..,"h":..,"c":..,"r":4.5,"n":2,"d":[0,0,0,1,1],"mine":bool,"my":0..5}}
 // One rating per IP address and item (it can be changed, it stays one vote); "r" is the plain
-// average, "d" the count at 1..5 stars. A copy counts once a day per item, for a visitor and for
-// an IP address alike. Addresses are kept only as salted hashes.
+// average, "d" the count at 1..5 stars. A view and a copy count once a day per item, and a heart
+// once per item, for a visitor and for an IP address alike, and the writes a minute are limited
+// for both: a client that throws its cookie away is still one address. Addresses are kept only
+// as salted hashes.
 
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
@@ -20,6 +22,7 @@ const DATA = __DIR__ . '/data';
 const STORE = DATA . '/stats.json';
 const CATALOG = __DIR__ . '/../data/catalog.json';
 const RATE_PER_MINUTE = 60;      // writes one visitor may make in a minute
+const RATE_PER_ADDRESS = 120;    // and one address (several people can share one)
 const COPIES_PER_DAY = 1;        // copies of one item counted for one visitor, or one address, in a day
 
 function out(int $code, array $body): void {
@@ -74,7 +77,7 @@ function with_store(callable $fn): mixed {
     $raw = stream_get_contents($fh);
     $db = $raw ? json_decode($raw, true) : null;
     if (!is_array($db)) $db = [];
-    $db += ['items' => [], 'hearts' => [], 'ratings' => [], 'day' => '', 'seen' => [], 'copies' => [], 'minute' => 0, 'rate' => []];
+    $db += ['items' => [], 'hearts' => [], 'heartIps' => [], 'ratings' => [], 'day' => '', 'seen' => [], 'copies' => [], 'minute' => 0, 'rate' => []];
     $result = $fn($db);
     ftruncate($fh, 0);
     rewind($fh);
@@ -101,7 +104,9 @@ function rating(array $db, string $key): array {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
-    $raw = @file_get_contents(STORE);
+    // under a shared lock: a write truncates the file before it fills it again
+    $raw = '';
+    if ($fh = @fopen(STORE, 'r')) { flock($fh, LOCK_SH); $raw = (string) stream_get_contents($fh); flock($fh, LOCK_UN); fclose($fh); }
     $db = $raw ? json_decode($raw, true) : [];
     $items = [];
     $db = is_array($db) ? $db : [];
@@ -138,25 +143,32 @@ $item = with_store(function (array &$db) use ($key, $act, $who, $ip, $stars) {
     $minute = intdiv(time(), 60);
     if ($db['minute'] !== $minute) { $db['minute'] = $minute; $db['rate'] = []; }
     $db['rate'][$who] = ($db['rate'][$who] ?? 0) + 1;
-    $limited = $db['rate'][$who] > RATE_PER_MINUTE;
+    $db['rate']['ip:' . $ip] = ($db['rate']['ip:' . $ip] ?? 0) + 1;
+    $limited = $db['rate'][$who] > RATE_PER_MINUTE || $db['rate']['ip:' . $ip] > RATE_PER_ADDRESS;
 
     $c = counts($db, $key);
     $hearts = $db['hearts'][$key] ?? [];
     $mine = in_array($who, $hearts, true);
+    $heartIps = $db['heartIps'][$key] ?? [];
 
     if (!$limited) {
         $tag = substr(hash('sha256', $who . $key), 0, 16);
-        if ($act === 'view' && empty($db['seen'][$tag])) { $db['seen'][$tag] = 1; $c['v']++; }
         $iptag = substr(hash('sha256', $ip . $key), 0, 16);
+        if ($act === 'view' && empty($db['seen'][$tag]) && empty($db['seen'][$iptag])) {
+            $db['seen'][$tag] = 1; $db['seen'][$iptag] = 1; $c['v']++;
+        }
         if ($act === 'copy' && ($db['copies'][$tag] ?? 0) < COPIES_PER_DAY && ($db['copies'][$iptag] ?? 0) < COPIES_PER_DAY) {
             $db['copies'][$tag] = ($db['copies'][$tag] ?? 0) + 1;
             $db['copies'][$iptag] = ($db['copies'][$iptag] ?? 0) + 1;
             $c['c']++;
         }
-        if ($act === 'heart' && !$mine) { $hearts[] = $who; $mine = true; }
-        if ($act === 'unheart' && $mine) { $hearts = array_values(array_diff($hearts, [$who])); $mine = false; }
+        if ($act === 'heart' && !$mine && !in_array($ip, $heartIps, true)) { $hearts[] = $who; $heartIps[] = $ip; $mine = true; }
+        if ($act === 'unheart' && $mine) {
+            $hearts = array_values(array_diff($hearts, [$who])); $heartIps = array_values(array_diff($heartIps, [$ip])); $mine = false;
+        }
         $c['h'] = count($hearts);
         if ($hearts) $db['hearts'][$key] = $hearts; else unset($db['hearts'][$key]);
+        if ($heartIps) $db['heartIps'][$key] = $heartIps; else unset($db['heartIps'][$key]);
         if ($act === 'rate') {
             if ($stars === 0) unset($db['ratings'][$key][$ip]); else $db['ratings'][$key][$ip] = $stars;
             if (empty($db['ratings'][$key])) unset($db['ratings'][$key]);
