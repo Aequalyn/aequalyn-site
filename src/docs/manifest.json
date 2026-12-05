@@ -37,6 +37,13 @@
           ]
         },
         {
+          "slug": "virtual-machines",
+          "title": "Virtual machines",
+          "parts": [
+            "aequalyn:docs/virtual-machines.md"
+          ]
+        },
+        {
           "slug": "live-session",
           "title": "The live session",
           "parts": [
