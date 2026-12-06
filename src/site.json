@@ -30,6 +30,14 @@
         "installer",
         "core desktop"
       ]
+    },
+    {
+      "login": "Trefty",
+      "role": "Member",
+      "areas": [
+        "virtual machines",
+        "core desktop"
+      ]
     }
   ],
   "discord": "https://discord.gg/VwfceB5JbZ"
