@@ -1,22 +1,112 @@
 {
+  "author": "The Aequalyn team",
+  "tags": {
+    "release": "Releases",
+    "installer": "Installer",
+    "iso": "ISO",
+    "shell": "Shell",
+    "sessions": "Sessions",
+    "gaming": "Gaming",
+    "market": "Market",
+    "themes": "Themes",
+    "website": "Website",
+    "security": "Security",
+    "community": "Community",
+    "vm": "Virtual machines"
+  },
   "items": [
+    {
+      "date": "2026-12-06",
+      "slug": "virtual-machines",
+      "title": "Run Aequalyn in a virtual machine, for testing",
+      "body": "GNOME Boxes, Oracle VirtualBox and VMware Workstation can now run the live ISO, the installer and the installed desktop, with each program's guest tools set up by themselves.",
+      "tags": ["vm", "iso", "installer"],
+      "link": "/docs/virtual-machines/"
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "legacy-bios-installs",
+      "title": "Legacy BIOS installs work, GNOME Boxes included",
+      "body": "A machine started in legacy BIOS mode now gets the small partition the Limine boot loader needs, so a whole-disk install finishes and boots.",
+      "tags": ["installer", "vm"],
+      "link": "/docs/install/"
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "a-faster-installer",
+      "title": "A faster installer: no NVIDIA compiling, one boot image",
+      "body": "The installer stopped compiling the NVIDIA driver, builds the boot image once instead of three times and takes no snapshots of a half-installed system.",
+      "tags": ["installer", "release"],
+      "link": "/docs/install/"
+    },
+    {
+      "date": "2026-12-04",
+      "slug": "aequalyn-0-0-23",
+      "title": "0.0.23: a notification bell, a faster install, the site on aequalyn.com",
+      "body": "The bar gets a bell with its own quick panel in every session, web apps open from the dock again, and the website moves to aequalyn.com.",
+      "tags": ["release", "shell", "website"],
+      "link": "/docs/updating/"
+    },
+    {
+      "date": "2026-12-04",
+      "slug": "aequalyn-com-goes-live",
+      "title": "aequalyn.com goes live, hardened",
+      "body": "The website now lives at aequalyn.com, with a strict script policy, HTTPS everywhere and a deploy that only accepts signed uploads.",
+      "tags": ["website", "security"],
+      "link": "/"
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "aequalyn-0-0-22",
+      "title": "0.0.22: five games and five apps at once in Aequalyn Gaming",
+      "body": "The console session runs five games or launchers and five apps side by side, drives apps with the controller as a pointer and brings up its on-screen keyboard by itself.",
+      "tags": ["release", "gaming", "sessions"],
+      "link": "/docs/gaming/"
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "niri-and-labwc-catch-up",
+      "title": "niri and labwc catch up: Alt + Tab, Screens and Plume",
+      "body": "The full window switcher, the Super + O screen manager and the Plume cursor effects now work in the niri and labwc sessions as they do on Hyprland.",
+      "tags": ["sessions", "shell"],
+      "link": "/docs/sessions/"
+    },
+    {
+      "date": "2026-11-30",
+      "slug": "local-llm",
+      "title": "Local LLM joins the Market",
+      "body": "nightdevil00's Local LLM plugin is in the Market: a chat window for the models you already run on your own machine with Ollama, llama.cpp or OpenCode.",
+      "tags": ["market", "community"],
+      "link": "/market/plugin/localllm/"
+    },
     {
       "date": "2026-11-26",
       "title": "The website is on its way",
       "body": "The Market now has a home on the web: every plugin, theme, wallpaper, app, cursor and look, with a page of its own as soon as it is approved.",
+      "tags": ["website", "market"],
       "link": "/market/"
     },
     {
       "date": "2026-11-25",
       "title": "Thirty gradient themes, six metals and stones",
       "body": "Thirty gradient themes and gold, silver, bronze, ruby, emerald and platinum, each with a day variant, are built in and ready in the Store.",
+      "tags": ["themes"],
       "link": "/market/?kind=theme"
     },
     {
       "date": "2026-11-24",
       "title": "The Market opens",
       "body": "Publish a plugin, theme, cursor, wallpaper pack, look or app with an issue form; the bot checks it and a reviewer approves it at the commit that was checked.",
+      "tags": ["market", "community"],
       "link": "https://github.com/Aequalyn/aequalyn-market#publish"
+    },
+    {
+      "date": "2026-11-12",
+      "slug": "aequalyn-0-0-1",
+      "title": "0.0.1: where Aequalyn starts counting",
+      "body": "The first numbered day of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.",
+      "tags": ["release", "themes", "shell"],
+      "link": "/docs/updating/"
     }
   ]
 }
