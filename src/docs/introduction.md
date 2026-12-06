@@ -7,7 +7,7 @@ as the Aequalyn ISO installs them, or one by one:
   gaming sessions, the installer of the desktop into a home, and the migrations that carry
   every install along with each update;
 - **the shell** (`aequalyn-shell`): the Quickshell desktop itself, its bar, docks, control
-  center, Store and Atelier;
+  center, Store and the themes and wallpapers picker;
 - **the themes** (`aequalyn-themes`) and **the Market** (`aequalyn-market`), where everything
   else that you can install comes from;
 - **the ISO** (`aequalyn-iso`), **the installer** (`aequalyn-installer`) and **the packages**

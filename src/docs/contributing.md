@@ -8,7 +8,8 @@ repository; [The repositories](/docs/repositories/) says which does what.
 
 Open an issue on the repository the problem belongs to: the desktop's commands and
 Hyprland setup in `aequalyn`, the bar, docks, control center and Store in
-`aequalyn-shell`, the installer in `aequalyn-installer`, the live ISO in `aequalyn-iso`.
+`aequalyn-shell`, the installer in `aequalyn-installer`, the live ISO in `aequalyn-iso`, the
+package lists in `aequalyn-pkgs`, the built-in themes in `aequalyn-themes`.
 Say what you did, what you expected and what happened, and when you installed or
 last updated.
 
