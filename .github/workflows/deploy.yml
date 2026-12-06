@@ -3,7 +3,8 @@
 # (tools/deploy-ftp.sh).
 #
 # Runs on every push to main, once a day (the docs follow the repositories), by hand, and when the
-# Market approves something (aequalyn-market sends a "market-updated" repository_dispatch).
+# Market's catalog changes (aequalyn-market sends a "market-updated" repository_dispatch, which needs
+# its SITE_DISPATCH_TOKEN secret; without it the Market's changes arrive with the daily build).
 #
 # Repository settings (Settings, Secrets and variables, Actions):
 #   secrets   DEPLOY_KEY   the deploy_key in the host's api/config.php (signed HTTPS upload)
