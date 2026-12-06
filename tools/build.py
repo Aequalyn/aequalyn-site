@@ -283,31 +283,91 @@ def team_html(team):
 
 def news_posts(news):
     """the news, newest first, each with its own page: /news/<slug>/ (its "slug", or one made
-    from its title) and its full text from src/news/<slug>.md when there is one"""
+    from its title) and its full text from src/news/<slug>.md when there is one. Every tag must
+    be one of news.json's "tags", so the tag pages and the footer stay a short, tidy list."""
+    known = news.get("tags", {})
     posts, seen = [], set()
     for it in sorted(news.get("items", []), key=lambda x: x.get("date", ""), reverse=True):
         slug = docs.slugify(it.get("slug") or it["title"])
         if slug in seen:
             slug = f'{slug}-{it.get("date", "")}'.rstrip("-")
         seen.add(slug)
+        tags = it.get("tags", [])
+        bad = [t for t in tags if t not in known]
+        if bad:
+            sys.exit(f'news.json: "{it["title"]}" has tags that are not in "tags": {", ".join(bad)}')
         md = SRC / "news" / f"{slug}.md"
         html_body = docs.render(md.read_text(), lambda href, image: href)[0] if md.is_file() else ""
-        posts.append({**it, "slug": slug, "url": f"/news/{slug}/", "html": html_body})
+        posts.append({**it, "slug": slug, "url": f"/news/{slug}/", "html": html_body, "tags": tags,
+                      "author": it.get("author") or news.get("author", "")})
     return posts
 
 
-def news_html(news, n=None):
+def news_tag_counts(news):
+    """every tag of news.json that a post uses, in its listed order, with how many posts have it"""
+    posts = news_posts(news)
+    return [(t, label, sum(t in p["tags"] for p in posts)) for t, label in news.get("tags", {}).items()
+            if any(t in p["tags"] for p in posts)]
+
+
+def news_chips(news, tags, current=None):
+    labels = news.get("tags", {})
+    return "".join(f'<a class="chip tag" href="/news/tag/{e(t)}/" data-tag="{e(t)}"'
+                   f'{" aria-current=page" if t == current else ""}>{e(labels.get(t, t))}</a>' for t in tags)
+
+
+def news_html(news, n=None, tag=None):
     items = news_posts(news)
+    if tag:
+        items = [it for it in items if tag in it["tags"]]
     if n:
         items = items[:n]
+    labels = news.get("tags", {})
     out = []
     for it in items:
         title = f'<a href="{e(it["url"])}">{e(it["title"])}</a>'
-        out.append(f'<article class="card reveal"><time datetime="{e(it["date"])}">{e(it["date"])}</time><div><h3>{title}</h3><p>{e(it["body"])}</p></div></article>')
+        text = " ".join([it["title"], it["body"]] + [labels.get(t, t) for t in it["tags"]]).lower()
+        chips = f'<div class="tags">{news_chips(news, it["tags"])}</div>' if it["tags"] else ""
+        out.append(f'<article class="card reveal" data-tags="{e(" ".join(it["tags"]))}" data-text="{e(text)}">'
+                   f'<time datetime="{e(it["date"])}">{e(it["date"])}</time><div><h3>{title}</h3><p>{e(it["body"])}</p>{chips}</div></article>')
     return "".join(out) or '<p class="muted">No news yet.</p>'
 
 
-def news_page(posts, n):
+def news_tools(news, current=None):
+    """the search box and the tag chips above the list; without scripts the chips are links to
+    the tag pages, with them they filter the list in place"""
+    chips = news_chips(news, [t for t, _, _ in news_tag_counts(news)], current)
+    every = f'<a class="chip tag" href="/news/" data-tag=""{"" if current else " aria-current=page"}>Everything</a>'
+    return f"""<form class="news-tools" action="/news/" method="get" role="search">
+    <label class="sr-only" for="news-q">Search the news</label>
+    <input id="news-q" name="q" type="search" placeholder="Search the news" autocomplete="off">
+    <div class="tags" aria-label="Tags">{every}{chips}</div>
+  </form>
+  <p class="muted news-none" hidden>No post matches. Try another word or tag.</p>"""
+
+
+def news_footer(news):
+    rows = "".join(f'<a class="chip tag" href="/news/tag/{e(t)}/">{e(label)} <span class="muted">{n}</span></a>'
+                   for t, label, n in news_tag_counts(news))
+    return f"""<form class="foot-search" action="/news/" method="get" role="search">
+          <label class="sr-only" for="foot-q">Search the news</label>
+          <input id="foot-q" name="q" type="search" placeholder="Search the news">
+        </form>
+        <div class="tags foot-tags">{rows}</div>"""
+
+
+def news_tag_page(news, tag):
+    label = e(news["tags"][tag])
+    return f"""<div class="wrap prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/news/">News</a></nav>
+  <span class="eyebrow">Tag</span>
+  <h1>{label}</h1>
+  {news_tools(news, tag)}
+  <div class="news" style="margin-top:24px">{news_html(news, tag=tag)}</div>
+</div>"""
+
+
+def news_page(posts, n, news):
     it = posts[n]
     newer = posts[n - 1] if n > 0 else None
     older = posts[n + 1] if n + 1 < len(posts) else None
@@ -319,16 +379,27 @@ def news_page(posts, n):
         more = f'<p><a class="btn" href="{e(link)}"{rel}>{label}</a></p>'
     pn = (f'<a class="card" href="{older["url"]}"><small>Older</small>{e(older["title"])}</a>' if older else "<span></span>") + \
          (f'<a class="card next" href="{newer["url"]}"><small>Newer</small>{e(newer["title"])}</a>' if newer else "")
+    # posts that share a tag, the most shared tags first, then the newest
+    rel_posts = sorted((p for p in posts if p is not it and set(p["tags"]) & set(it["tags"])),
+                       key=lambda p: (len(set(p["tags"]) & set(it["tags"])), p["date"]), reverse=True)[:3]
+    related = ""
+    if rel_posts:
+        cards = "".join(f'<a class="card" href="{p["url"]}"><small>{e(p["date"])}</small>{e(p["title"])}</a>' for p in rel_posts)
+        related = f'<section class="news-related"><h2>More like this</h2><div class="grid-3">{cards}</div></section>'
+    chips = f'<div class="tags">{news_chips(news, it["tags"])}</div>' if it["tags"] else ""
+    byline = f' · {e(it["author"])}' if it.get("author") else ""
     body = it["html"].replace("{", "&#123;").replace("}", "&#125;")
     lead = e(it["body"]).replace("{", "&#123;").replace("}", "&#125;")
     title = e(it["title"]).replace("{", "&#123;").replace("}", "&#125;")
     return f"""<article class="wrap prose post">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/news/">News</a></nav>
   <h1>{title}</h1>
-  <time datetime="{e(it["date"])}">{e(it["date"])}</time>
+  <p class="post-meta"><time datetime="{e(it["date"])}">{e(it["date"])}</time>{byline}</p>
+  {chips}
   <p class="lead">{lead}</p>
   {f'<div class="docs-body">{body}</div>' if body else ""}
   {more}
+  {related}
   <footer class="docs-pn">{pn}</footer>
 </article>"""
 
@@ -375,6 +446,8 @@ def page(body, meta, ctx, path):
             return str(ctx["counts"].get(k[6:], 0))
         if k.startswith("repo:"):
             return e(ctx["cfg"]["org"].rstrip("/") + "/" + k[5:])
+        if k == "news_tools":
+            return news_tools(ctx["news"])
         if k.startswith("news:"):
             return news_html(ctx["news"], None if k[5:] == "all" else int(k[5:]))
         if k in vals:
@@ -493,7 +566,8 @@ def main():
         "operator": e(cfg["operator"]), "updated_legal": e(cfg["updated_legal"]), "version": version,
         "contact_email_line": f' Or email <a href="mailto:{e(email)}">{e(email)}</a>.' if email else "",
         "quick_themes": quick_themes(themes), "sprite": sprite,
-        "team": team_html(cfg.get("team", [])), "default_wall": wall_style(themes.get("aequalyn"))}}
+        "team": team_html(cfg.get("team", [])), "default_wall": wall_style(themes.get("aequalyn")),
+        "news_footer": news_footer(news)}}
 
     # pages
     for src in sorted((SRC / "pages").rglob("*.html")):
@@ -508,7 +582,12 @@ def main():
     posts = news_posts(news)
     for n, it in enumerate(posts):
         write(out, f"news/{it['slug']}/index.html",
-              page(news_page(posts, n), {"title": f'{it["title"]} · News · Aequalyn', "description": it["body"][:155]}, ctx, it["url"]))
+              page(news_page(posts, n, news), {"title": f'{it["title"]} · News · Aequalyn', "description": it["body"][:155]}, ctx, it["url"]))
+    # one page per tag, so a tag is a link that works without scripts too
+    for t, label, _ in news_tag_counts(news):
+        write(out, f"news/tag/{t}/index.html",
+              page(news_tag_page(news, t), {"title": f"{label} · News · Aequalyn", "description": f"Aequalyn news about {label.lower()}.",
+                                             "scripts": ["news"]}, ctx, f"/news/tag/{t}/"))
     # one page per item
     for it in items:
         related = [r for r in items if r["kind"] == it["kind"] and r["key"] != it["key"] and r.get("preview")]
@@ -541,7 +620,8 @@ def main():
     write(out, "assets/img/favicon.svg", mark)
     base = cfg["url"].rstrip("/")
     urls = (["/", "/market/", "/docs/", "/news/", "/team/", "/community/", "/contact/", "/privacy/", "/terms/"]
-            + [f"/docs/{p['slug']}/" for p in dpages] + [p["url"] for p in posts] + [i["url"] for i in items])
+            + [f"/docs/{p['slug']}/" for p in dpages] + [p["url"] for p in posts]
+            + [f"/news/tag/{t}/" for t, _, _ in news_tag_counts(news)] + [i["url"] for i in items])
     write(out, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(base + u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     write(out, "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {base}/sitemap.xml\n")

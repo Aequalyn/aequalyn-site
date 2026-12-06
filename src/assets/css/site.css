@@ -560,6 +560,19 @@ select { appearance: none; padding-right: 32px; cursor: pointer;
 .post .lead { font-size: 1.15rem; color: var(--ae-textPrimary); }
 .post .docs-pn { margin-top: 40px; }
 @media (max-width: 640px) { .news article { grid-template-columns: 1fr; gap: 4px; } }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip.tag { color: var(--ae-accentPrimary); text-decoration: none; }
+.chip.tag:hover, .chip.tag[aria-current] { background: var(--tint); border-color: transparent; }
+.news-tools { display: grid; gap: 10px; margin-top: 24px; }
+.news-tools input { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--ae-bgHover); color: var(--ae-textPrimary); font: inherit; }
+.news-none { margin-top: 18px; }
+.post-meta { color: var(--ae-textMuted); font-size: 12.5px; font-family: var(--mono); margin: -4px 0 14px; }
+.post .post-meta time { display: inline; margin: 0; }
+.news-related { margin-top: 36px; }
+.news-related h2 { font-size: 1.15rem; }
+.news-related .card { display: grid; gap: 4px; color: var(--ae-textPrimary); }
+.news-related small { color: var(--ae-textMuted); font-family: var(--mono); }
 .form { display: grid; gap: 14px; max-width: 560px; }
 .form label { display: grid; gap: 6px; font-size: 14px; color: var(--ae-textSecondary); }
 
@@ -652,7 +665,10 @@ kbd { font-family: var(--mono); font-size: 11.5px; padding: 1px 6px; border-radi
 
 /* --------------------------------------------------------------------- footer */
 .foot { border-top: 1px solid var(--line); padding: 40px 0 28px; margin-top: 40px; background: color-mix(in srgb, var(--ae-bgSurface) 50%, transparent); }
-.foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px; }
+.foot .cols { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 28px; }
+.foot-search input { width: 100%; margin-bottom: 12px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--ae-bgHover); color: var(--ae-textPrimary); font: inherit; font-size: 13px; }
+.foot-tags { margin-top: 0; } .foot .foot-tags .chip.tag { color: var(--ae-accentPrimary); } .foot-tags .muted { font-size: 11px; }
 .foot h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ae-textMuted); margin: 0 0 12px; font-weight: 600; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .foot a { color: var(--ae-textSecondary); } .foot a:hover { color: var(--ae-textPrimary); }
