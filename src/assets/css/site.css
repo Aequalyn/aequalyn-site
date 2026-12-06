@@ -546,7 +546,7 @@ select { appearance: none; padding-right: 32px; cursor: pointer;
 /* ---------------------------------------------------------------- news, prose */
 /* a page of text: as wide as every other page, so its title stands where theirs do; the
    text itself keeps a width that reads well, while grids of cards use the whole page */
-.prose { padding: 40px 0 80px; }
+.prose { padding-top: 40px; padding-bottom: 80px; }
 .prose > :not(.grid-3, .team, .card) { max-width: 760px; }
 .prose h2 { margin-top: 1.8em; font-size: 1.35rem; }
 .prose p, .prose li { color: var(--ae-textSecondary); }
