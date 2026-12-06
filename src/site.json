@@ -37,7 +37,8 @@
       "role": "Member",
       "areas": [
         "virtual machines",
-        "core desktop"
+        "core desktop",
+        "tester"
       ]
     }
   ],
