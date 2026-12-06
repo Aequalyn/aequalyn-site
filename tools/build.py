@@ -346,16 +346,6 @@ def news_tools(news, current=None):
   <p class="muted news-none" hidden>No post matches. Try another word or tag.</p>"""
 
 
-def news_footer(news):
-    rows = "".join(f'<a class="chip tag" href="/news/tag/{e(t)}/">{e(label)} <span class="muted">{n}</span></a>'
-                   for t, label, n in news_tag_counts(news))
-    return f"""<form class="foot-search" action="/news/" method="get" role="search">
-          <label class="sr-only" for="foot-q">Search the news</label>
-          <input id="foot-q" name="q" type="search" placeholder="Search the news">
-        </form>
-        <div class="tags foot-tags">{rows}</div>"""
-
-
 def news_tag_page(news, tag):
     label = e(news["tags"][tag])
     return f"""<div class="wrap prose">
@@ -566,8 +556,7 @@ def main():
         "operator": e(cfg["operator"]), "updated_legal": e(cfg["updated_legal"]), "version": version,
         "contact_email_line": f' Or email <a href="mailto:{e(email)}">{e(email)}</a>.' if email else "",
         "quick_themes": quick_themes(themes), "sprite": sprite,
-        "team": team_html(cfg.get("team", [])), "default_wall": wall_style(themes.get("aequalyn")),
-        "news_footer": news_footer(news)}}
+        "team": team_html(cfg.get("team", [])), "default_wall": wall_style(themes.get("aequalyn"))}}
 
     # pages
     for src in sorted((SRC / "pages").rglob("*.html")):
