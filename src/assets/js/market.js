@@ -138,8 +138,8 @@
     state.page = Math.min(Math.max(1, state.page), pages);
     const items = all.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
     const out = $("#results");
-    $("#count").textContent = `${all.length} ${all.length === 1 ? "item" : "items"}`;
-    $("#pageinfo").textContent = all.length ? `page ${state.page} of ${pages}` : "";
+    $("#count").textContent = T(all.length === 1 ? "%1 item" : "%1 items", all.length);
+    $("#pageinfo").textContent = all.length ? T("page %1 of %2", state.page, pages) : "";
     out.innerHTML = items.length ? VIEWS[state.view](items)
       : `<div class="empty"><p>${T("Nothing matches yet.")}</p><p><a href="https://github.com/Aequalyn/aequalyn-market#publish">${T("Publish the first one")}</a></p></div>`;
     if (items.length) { AFTER[state.view]?.($(".view", out), items); window.AE.tilt(out); }

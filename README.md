@@ -58,7 +58,7 @@ Spanish. A row holds a text as the page's HTML has it, so a paragraph with a lin
 row and can change its word order. A text with no row stays English; long pages (the docs, the
 news posts and the legal pages) are English for now. `%1`, `%2` stand for what a script puts
 in. The scripts' own texts are listed in `src/i18n/js-keys.json` and reach them as
-`window.AE_T`, with the language's folder in `window.AE_BASE`: a script that writes a link to
+`window.AE_T` (from `/assets/js/lang-<lang>.js`, a file because the site's Content-Security-Policy allows no inline script), with the language's folder in `window.AE_BASE`: a script that writes a link to
 a page puts `AE_BASE` in front of it. The build stops on a bad row (a missing language, an
 empty cell, or other `%` marks than the English).
 
