@@ -1,6 +1,7 @@
 // An item's own page: counts the view, shows its counters, keeps the heart and counts copies.
 (() => {
   "use strict";
+  const T = (s, ...a) => a.reduce((r, v, i) => r.split("%" + (i + 1)).join(v), (window.AE_T || {})[s] || s); // the page's language (tools/i18n.py)
   const { $, $$, num, stats, hearted, setHeart, burst, copy, wear } = window.AE;
   document.addEventListener("DOMContentLoaded", () => {
     const page = $("[data-item]"); if (!page) return;
@@ -13,8 +14,8 @@
         $('[data-rating="avg"]').textContent = s.n ? s.r.toFixed(1) : "–";
         const bar = $('[data-rating="stars"]');
         bar.style.setProperty("--r", s.n ? s.r : 0);
-        bar.setAttribute("aria-label", s.n ? `Rated ${s.r.toFixed(1)} of 5` : "Not rated yet");
-        $('[data-rating="count"]').textContent = s.n ? `${s.n} rating${s.n === 1 ? "" : "s"}` : "No ratings yet";
+        bar.setAttribute("aria-label", s.n ? T("Rated %1 of 5", s.r.toFixed(1)) : T("Not rated yet"));
+        $('[data-rating="count"]').textContent = s.n ? T(s.n === 1 ? "%1 rating" : "%1 ratings", s.n) : T("No ratings yet");
         const d = s.d || [0, 0, 0, 0, 0], top = Math.max(1, ...d);
         for (let i = 1; i <= 5; i++) {
           $(`[data-bar="${i}"]`).style.width = (d[i - 1] / top * 100) + "%";
@@ -30,7 +31,7 @@
     const pick = n => {
       my = n; light(n);
       picks.forEach(b => b.setAttribute("aria-checked", String(+b.dataset.stars === n)));
-      if (note) note.textContent = n ? `You gave it ${n} star${n > 1 ? "s" : ""}.` : "Click a star; click it again to take it back.";
+      if (note) note.textContent = n ? T(n > 1 ? "You gave it %1 stars." : "You gave it %1 star.", n) : T("Click a star; click it again to take it back.");
     };
     picks.forEach(b => {
       b.addEventListener("mouseenter", () => light(+b.dataset.stars));

@@ -2,6 +2,7 @@
 // "On this page" list that follows the reading, and a copy button on every code block.
 (() => {
   "use strict";
+  const T = (s, ...a) => a.reduce((r, v, i) => r.split("%" + (i + 1)).join(v), (window.AE_T || {})[s] || s); // the page's language (tools/i18n.py)
   const { $, $$, esc, copy } = window.AE;
 
   // ---------------------------------------------------------------- search
@@ -37,8 +38,8 @@
         const words = q.value.toLowerCase().split(/\s+/).filter(w => w.length > 1);
         const res = search(q.value); at = -1;
         if (!q.value.trim()) { hits.hidden = true; return; }
-        hits.innerHTML = res.length ? res.map(({ p }) => `<li><a href="/docs/${p.s}/"><b>${esc(p.t)}</b><small>${esc(p.g)}</small><span>${snippet(p, words)}</span></a></li>`).join("")
-          : `<li class="none">Nothing found for “${esc(q.value)}”.</li>`;
+        hits.innerHTML = res.length ? res.map(({ p }) => `<li><a href="${window.AE_BASE || ""}/docs/${p.s}/"><b>${esc(p.t)}</b><small>${esc(p.g)}</small><span>${snippet(p, words)}</span></a></li>`).join("")
+          : `<li class="none">${T("Nothing found for “%1”.", esc(q.value))}</li>`;
         hits.hidden = false;
       });
     };

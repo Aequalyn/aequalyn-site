@@ -2,6 +2,7 @@
    a link or a button (a Market card, a theme in the picker) is left to it: a tap on it, which
    on a phone is most taps, opens or picks that, not the picture. */
 (function () {
+  function T(s) { return (window.AE_T || {})[s] || s; } // the page's language (tools/i18n.py)
   var overlay = null, img = null, caption = null, lastFocus = null, openSrc = "";
 
   function ensure() {
@@ -10,10 +11,10 @@
     overlay.className = "lightbox";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Enlarged picture");
+    overlay.setAttribute("aria-label", T("Enlarged picture"));
     overlay.hidden = true;
     overlay.innerHTML =
-      '<button type="button" class="lightbox-close" aria-label="Close">×</button>' +
+      '<button type="button" class="lightbox-close" aria-label="' + T("Close") + '">×</button>' +
       '<figure class="lightbox-figure">' +
       '<img class="lightbox-img" alt="">' +
       '<figcaption class="lightbox-caption"></figcaption>' +

@@ -799,3 +799,11 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; }
   .docs-list { gap: 0; }
   .docs-list a { display: block; padding-block: 10px; }
 }
+
+/* the language switcher in the bar (tools/i18n.py writes it into every page) */
+.lang-switch { display: flex; align-items: center; gap: 2px; margin-right: 4px; }
+.lang-switch a { font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 5px 6px; border-radius: 7px;
+  color: var(--muted, inherit); text-decoration: none; opacity: .75; }
+.lang-switch a:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+.lang-switch a[aria-current] { opacity: 1; color: var(--accent, inherit); box-shadow: inset 0 0 0 1px currentColor; }
+@media (max-width: 900px) { .lang-switch a:not([aria-current]) { display: none; } .lang-switch:hover a, .lang-switch:focus-within a { display: inline-block; } }

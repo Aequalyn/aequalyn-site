@@ -1,0 +1,181 @@
+"""The site in English, Romanian, Dutch, French and Spanish.
+
+English is built as it always was, at /. Each other language is a copy of every page under
+its own folder (/ro/, /nl/, /fr/, /es/), made from the English page after it is built:
+
+- the texts found in src/i18n/*.tsv are put in that language: a whole element's content
+  (a heading, a paragraph with its links), a bare piece of text, or an attribute a reader
+  meets (aria-label, placeholder, title, alt, a description);
+- links to the site's pages stay in that language's folder; files (/assets/, /data/,
+  /api/) are shared;
+- <html lang>, the canonical address and the hreflang links name the language, and the
+  language switcher in the bar marks it;
+- the scripts get the language, its folder and their own texts (window.AE_LANG, AE_BASE,
+  AE_T) before they run.
+
+A text with no translation stays English, so a new page is never blank. The tables are one
+row per text: English, then ro, nl, fr, es, separated by tabs; # starts a comment; \\n is a
+new line. %1, %2 ... stand for what a script puts in, and every language keeps the same ones.
+"""
+import html as htmllib
+import json
+import re
+from pathlib import Path
+
+LANGS = ["en", "ro", "nl", "fr", "es"]
+NAMES = {"en": "English", "ro": "Română", "nl": "Nederlands", "fr": "Français", "es": "Español"}
+SHARED = ("/assets/", "/data/", "/api/", "/robots.txt", "/sitemap.xml")
+# elements whose whole content may be one text (with its inline links and emphasis)
+BLOCKS = "h1|h2|h3|h4|p|li|dt|dd|figcaption|label|button|small|span|th|td|summary|a|b|strong|em|option|title|legend|blockquote"
+ATTRS = ("aria-label", "placeholder", "title", "alt", "data-tip")
+
+
+def load(src: Path):
+    """{lang: {english: text}} from src/i18n/*.tsv, checked; exits on a bad row"""
+    rows, bad = {}, []
+    for table in sorted((src / "i18n").glob("*.tsv")):
+        for n, line in enumerate(table.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = [p.replace("\\n", "\n") for p in line.split("\t")]
+            at = f"{table.name}:{n}"
+            if len(parts) != len(LANGS):
+                bad.append(f"{at}: {len(parts)} cells, not {len(LANGS)}")
+                continue
+            en, tr = parts[0], parts[1:]
+            marks = sorted(re.findall(r"%\d", en))
+            for lang, t in zip(LANGS[1:], tr):
+                if not t.strip():
+                    bad.append(f"{at}: {lang} is empty")
+                if sorted(re.findall(r"%\d", t)) != marks:
+                    bad.append(f"{at}: {lang} keeps other %-marks than the English")
+            if en in rows and rows[en] != tr:
+                bad.append(f"{at}: {en!r} is translated otherwise in another row")
+            rows[en] = tr
+    if bad:
+        raise SystemExit("src/i18n:\n  " + "\n  ".join(bad))
+    return {lang: {en: tr[i] for en, tr in rows.items()} for i, lang in enumerate(LANGS[1:])}
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _key_of(inner):
+    """an element's content as a catalog key: its text with the inline markup kept"""
+    return _norm(inner)
+
+
+def translate(doc: str, lang: str, cat: dict, js_keys: set) -> str:
+    """the English page `doc` in `lang`"""
+    # the tables hold a text as the page's HTML has it (inline links and all)
+    norm = {_norm(k): v for k, v in cat.items()}
+    pat = re.compile(rf"<({BLOCKS})(\s[^>]*)?>((?:(?!<\1[\s>]).)*?)</\1>", re.S)
+
+    def block(m):
+        tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+        k = _key_of(inner)
+        return f"<{tag}{attrs}>{norm[k]}</{tag}>" if k and k in norm else m.group(0)
+
+    # whole contents first: a heading, a paragraph with its links, a list item
+    for _ in range(2):
+        doc = pat.sub(block, doc)
+
+    # bare pieces of text between tags, outside scripts and styles
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<pre\b.*?</pre>|<code\b.*?</code>)", doc, flags=re.S)
+    for i in range(0, len(parts), 2):
+        def text(m):
+            raw = m.group(1)
+            k = _norm(raw)
+            if k and k in norm:
+                lead = raw[:len(raw) - len(raw.lstrip())]
+                trail = raw[len(raw.rstrip()):]
+                return ">" + lead + norm[k] + trail + "<"
+            return m.group(0)
+        parts[i] = re.sub(r">([^<>]+)<", text, parts[i])
+    doc = "".join(parts)
+
+    # attributes a reader meets
+    def attr(m):
+        name, q, val = m.group(1), m.group(2), m.group(3)
+        k = _norm(htmllib.unescape(val))
+        if k in cat:
+            return f'{name}={q}{htmllib.escape(cat[k], quote=True)}{q}'
+        return m.group(0)
+    doc = re.sub(rf'\b({"|".join(ATTRS)})=(["\'])(.*?)\2', attr, doc)
+    # a description or title in <meta> (and the <title>): each " · " part on its own
+    def meta(m):
+        val = htmllib.unescape(m.group(3))
+        out = " · ".join(cat.get(p.strip(), p.strip()) for p in val.split(" · ")) if " · " in val else cat.get(_norm(val), val)
+        return f'{m.group(1)}{m.group(2)}{htmllib.escape(out, quote=True)}{m.group(2)}'
+    doc = re.sub(r'(<meta (?:name|property)="(?:description|og:title|og:description)" content=)(")(.*?)"', meta, doc)
+    doc = re.sub(r"<title>(.*?)</title>", lambda m: "<title>" + htmllib.escape(
+        " · ".join(cat.get(p.strip(), p.strip()) for p in htmllib.unescape(m.group(1)).split(" · ")), quote=False) + "</title>", doc)
+    return doc
+
+
+def relink(doc: str, lang: str, base_url: str) -> str:
+    """links to the site's pages stay in /<lang>/; shared files and other sites as they are"""
+    pre = "/" + lang
+
+    def href(m):
+        attr, q, url = m.group(1), m.group(2), m.group(3)
+        if url.startswith("/") and not url.startswith("//") and not url.startswith(SHARED) \
+                and not re.match(rf"/({'|'.join(LANGS[1:])})(/|$)", url):
+            url = pre + url
+        return f"{attr}={q}{url}{q}"
+
+    def tag(m):
+        t = m.group(0)
+        # the language switcher's links already name their language
+        return t if "data-lang=" in t else re.sub(r'\b(href|action)=(["\'])(.*?)\2', href, t)
+    doc = re.sub(r"<(?:a|form|link)\b[^>]*>", tag, doc)
+    b = base_url.rstrip("/")
+    doc = re.sub(rf'(<link rel="canonical" href="|<meta property="og:url" content="){re.escape(b)}(/[^"]*)"',
+                 lambda m: f'{m.group(1)}{b}{pre}{m.group(2)}"', doc)
+    return doc
+
+
+def switcher(path: str, lang: str) -> str:
+    """the language links for the page at `path` (its English path), `lang` marked"""
+    links = []
+    for code in LANGS:
+        url = path if code == "en" else f"/{code}{path}"
+        cur = ' aria-current="true"' if code == lang else ""
+        links.append(f'<a href="{url}" data-lang="{code}" hreflang="{code}" lang="{code}"{cur} title="{NAMES[code]}">{code.upper()}</a>')
+    return f'<div class="lang-switch" role="navigation" aria-label="Language">{"".join(links)}</div>'
+
+
+def head_bits(path: str, lang: str, base_url: str, js: dict) -> str:
+    b = base_url.rstrip("/")
+    alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{b}{path if c == "en" else "/" + c + path}">' for c in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{b}{path}">'
+    cfg = {"AE_LANG": lang, "AE_BASE": "" if lang == "en" else "/" + lang, "AE_T": js}
+    script = "<script>" + "".join(f"window.{k}={json.dumps(v, ensure_ascii=False)};" for k, v in cfg.items()) + "</script>"
+    return alts + script
+
+
+def localize(out: Path, src: Path, base_url: str):
+    """every English page in `out` also in each other language, under out/<lang>/"""
+    cats = load(src)
+    js_keys = set(json.loads((src / "i18n" / "js-keys.json").read_text())) if (src / "i18n" / "js-keys.json").exists() else set()
+    pages = [p for p in out.rglob("*.html") if p.relative_to(out).parts[0] not in LANGS[1:]]
+    for p in pages:
+        rel = p.relative_to(out)
+        path = "/" + str(rel).replace("\\", "/")
+        path = path[: -len("index.html")] if path.endswith("index.html") else path
+        en = p.read_text(encoding="utf-8")
+        for lang in LANGS:
+            doc = en.replace("<!--lang-switch-->", switcher(path, lang))
+            js = {} if lang == "en" else {k: cats[lang][k] for k in js_keys if k in cats[lang]}
+            doc = doc.replace('<script src="/assets/js/boot.js', head_bits(path, lang, base_url, js) + '<script src="/assets/js/boot.js', 1)
+            if lang == "en":
+                p.write_text(doc, encoding="utf-8")
+                continue
+            doc = translate(doc, lang, cats[lang], js_keys)
+            doc = re.sub(r'<html lang="en"', f'<html lang="{lang}"', doc, count=1)
+            doc = relink(doc, lang, base_url)
+            dst = out / lang / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(doc, encoding="utf-8")
+    return len(pages)

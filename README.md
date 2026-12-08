@@ -45,6 +45,23 @@ from its title unless the entry gives a `slug`. A longer post goes in `src/news/
 in Markdown, shown on its page under the short text. The home page and `/news/` list the
 posts and link to their pages.
 
+## Languages
+
+The site speaks English, Romanian, Dutch, French and Spanish. English is built at `/` as
+before; `tools/i18n.py` then writes every page again under `/ro/`, `/nl/`, `/fr/` and `/es/`
+from the English one: the texts found in `src/i18n/*.tsv` are put in that language, links to
+the site's pages stay in its folder, and `<html lang>`, the canonical address and the
+hreflang links name it. The language codes in the bar (EN RO NL FR ES) move between them.
+
+The tables are one row per text, separated by tabs: English, then Romanian, Dutch, French and
+Spanish. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
+row and can change its word order. A text with no row stays English; long pages (the docs, the
+news posts and the legal pages) are English for now. `%1`, `%2` stand for what a script puts
+in. The scripts' own texts are listed in `src/i18n/js-keys.json` and reach them as
+`window.AE_T`, with the language's folder in `window.AE_BASE`: a script that writes a link to
+a page puts `AE_BASE` in front of it. The build stops on a bad row (a missing language, an
+empty cell, or other `%` marks than the English).
+
 ## Build it
 
 ```bash

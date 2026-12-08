@@ -4,6 +4,8 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const T = (s, ...a) => a.reduce((r, v, i) => r.split("%" + (i + 1)).join(v), (window.AE_T || {})[s] || s); // the page's language (tools/i18n.py)
+  const B = window.AE_BASE || "";  // "" in English, "/ro" and so on: the language's pages
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
@@ -61,7 +63,7 @@
       list.innerHTML = Object.entries(all).map(([id, t]) => `
         <button class="swatch" type="button" data-id="${esc(id)}" data-variant="${t.variant}" aria-pressed="false" title="${esc(t.about || t.name)}">
           <span class="pic">${t.preview ? `<img src="${esc(t.preview)}" alt="" loading="lazy">` : ""}<span class="dot" style="background:conic-gradient(${esc(t.palette.bgBase)} 0 25%,${esc(t.palette.accentPrimary)} 0 50%,${esc(t.palette.accentCyan || t.palette.accentPrimary)} 0 75%,${esc(t.palette.textPrimary)} 0)"></span></span>
-          <span>${esc(t.name)}</span><small>${t.variant === "light" ? "Day" : "Night"}</small>
+          <span>${esc(t.name)}</span><small>${t.variant === "light" ? T("Day") : T("Night")}</small>
         </button>`).join("");
       syncPicker(); filterPicker();
     });
@@ -75,7 +77,7 @@
     const cur = document.documentElement.dataset.theme;
     $$("#picker .swatch").forEach(s => s.setAttribute("aria-pressed", String(s.dataset.id === cur)));
     const day = document.documentElement.dataset.variant === "light";
-    $$("[data-flip]").forEach(b => { b.setAttribute("aria-pressed", String(day)); b.title = day ? "Switch to night" : "Switch to day"; });
+    $$("[data-flip]").forEach(b => { b.setAttribute("aria-pressed", String(day)); b.title = day ? T("Switch to night") : T("Switch to day"); });
   }
 
   // -------------------------------------------------------------- counters
@@ -117,7 +119,7 @@
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); }
     catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
-    toast("Copied to the clipboard");
+    toast(T("Copied to the clipboard"));
   }
   // A card leans toward the pointer and catches the light.
   function tilt(root = document) {
@@ -180,9 +182,9 @@
     const here = location.pathname.replace(/index\.html$/, "");
     $$(".nav-links a").forEach(a => {
       const p = new URL(a.href, location.href).pathname;
-      if (p === here || (p !== "/" && here.startsWith(p) && !a.closest(".menu"))) a.setAttribute("aria-current", "page");
+      if (p === here || (p !== B + "/" && here.startsWith(p) && !a.closest(".menu"))) a.setAttribute("aria-current", "page");
     });
-    if (here.startsWith("/market/")) $(".nav-drop")?.classList.add("on");
+    if (here.startsWith(B + "/market/")) $(".nav-drop")?.classList.add("on");
 
     const picker = $("#picker"), pickBtn = $("[data-picker]");
     pickBtn?.addEventListener("click", e => {
@@ -256,5 +258,5 @@
     });
   }
 
-  window.AE = { $, $$, esc, num, store, stats, hearted, setHeart, toast, burst, copy, tilt, reveal, wear, loadThemes, reduced };
+  window.AE = { T, B, $, $$, esc, num, store, stats, hearted, setHeart, toast, burst, copy, tilt, reveal, wear, loadThemes, reduced };
 })();

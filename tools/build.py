@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import docs  # noqa: E402  (tools/docs.py)
+import i18n  # noqa: E402  (tools/i18n.py)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -611,10 +612,14 @@ def main():
     urls = (["/", "/market/", "/docs/", "/news/", "/team/", "/community/", "/contact/", "/privacy/", "/terms/"]
             + [f"/docs/{p['slug']}/" for p in dpages] + [p["url"] for p in posts]
             + [f"/news/tag/{t}/" for t, _, _ in news_tag_counts(news)] + [i["url"] for i in items])
+    # every page again in the other languages, under /ro/, /nl/, /fr/ and /es/ (tools/i18n.py)
+    n_pages = i18n.localize(out, SRC, cfg["url"])
+    urls = urls + [f"/{lang}{u}" for lang in i18n.LANGS[1:] for u in urls]
     write(out, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(base + u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     write(out, "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {base}/sitemap.xml\n")
-    print(f"built {len(items)} items ({counts['community']} community), {len(themes)} themes, {len(dpages)} docs pages into {out}")
+    print(f"built {len(items)} items ({counts['community']} community), {len(themes)} themes, {len(dpages)} docs pages, "
+          f"{n_pages} pages in each of {len(i18n.LANGS)} languages into {out}")
 
 
 if __name__ == "__main__":

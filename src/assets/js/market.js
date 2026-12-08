@@ -4,9 +4,12 @@
 // (the layout picker's large preview beside its list).
 (() => {
   "use strict";
+  const T = (s, ...a) => a.reduce((r, v, i) => r.split("%" + (i + 1)).join(v), (window.AE_T || {})[s] || s); // the page's language (tools/i18n.py)
+  const B = window.AE_BASE || "";
   const { $, $$, esc, num, store, stats } = window.AE;
   const PER_PAGE = 9;
-  const KINDS = { plugin: "Plugin", theme: "Theme", wallpaper: "Wallpaper", app: "App", cursor: "Cursor", look: "Look" };
+  const KINDS = { plugin: T("Plugin"), theme: T("Theme"), wallpaper: T("Wallpaper"), app: T("App"), cursor: T("Cursor"), look: T("Look") };
+  const PLURAL = { plugin: T("Plugins"), theme: T("Themes"), wallpaper: T("Wallpapers"), app: T("Apps"), cursor: T("Cursors"), look: T("Looks") };
   const SORTS = {
     featured: (a, b) => score(b) - score(a),
     newest: (a, b) => (b.approved || "").localeCompare(a.approved || "") || a.name.localeCompare(b.name),
@@ -35,7 +38,7 @@
   const thumb = it => it.preview ? `<img src="${esc(it.preview)}" alt="" loading="lazy">` : "";
 
   function media(it, big) {
-    if (!it.preview) return `<div class="media icon"><span class="muted">No preview</span></div>`;
+    if (!it.preview) return `<div class="media icon"><span class="muted">${T("No preview")}</span></div>`;
     if (it.media === "video") return `<div class="media"><video src="${esc(it.preview)}" muted loop playsinline preload="metadata" ${big ? "autoplay" : ""}></video>${chips(it)}</div>`;
     if (it.media === "icon") return `<div class="media icon"><img src="${esc(it.preview)}" alt="" loading="lazy" decoding="async"></div>`;
     return `<div class="media"><img src="${esc(it.preview)}" alt="" loading="lazy" decoding="async">${chips(it)}</div>`;
@@ -47,17 +50,17 @@
     return `<span class="dot" style="background:conic-gradient(${c[0]} 0 25%,${c[1]} 0 50%,${c[2]} 0 75%,${c[3]} 0)" aria-hidden="true"></span>`;
   };
   const metaLine = it => `<div class="meta">
-      <span class="rated" title="${it.n ? `Rated ${(+it.r).toFixed(1)} of 5 by ${it.n}` : "Not rated yet"}">${icon("star")}${it.n ? `${(+it.r).toFixed(1)} <small>(${it.n})</small>` : "–"}</span>
-      <span title="Hearts">${icon("heart")}${num(it.h)}</span>
-      <span title="Copies of the install command">${icon("copy")}${num(it.c)}</span>
-      <span title="Views">${icon("eye")}${num(it.v)}</span></div>`;
+      <span class="rated" title="${it.n ? T("Rated %1 of 5 by %2", (+it.r).toFixed(1), it.n) : T("Not rated yet")}">${icon("star")}${it.n ? `${(+it.r).toFixed(1)} <small>(${it.n})</small>` : "–"}</span>
+      <span title="${T("Hearts")}">${icon("heart")}${num(it.h)}</span>
+      <span title="${T("Copies of the install command")}">${icon("copy")}${num(it.c)}</span>
+      <span title="${T("Views")}">${icon("eye")}${num(it.v)}</span></div>`;
 
   function card(it, i = 0) {
-    return `<a class="item" href="${esc(it.url)}" data-tilt style="--i:${i}">
+    return `<a class="item" href="${esc(B + it.url)}" data-tilt style="--i:${i}">
       <span class="glare"></span>${media(it)}
       <div class="body"><div class="text">
         <h3>${esc(it.name)}</h3><p>${esc(it.about)}</p>
-        <span class="by">${esc(KINDS[it.kind] || it.kind)} · ${it.source === "built-in" ? "Built in" : "by " + esc(it.by)}${it.variant === "light" ? " · Day" : ""}</span>
+        <span class="by">${esc(KINDS[it.kind] || it.kind)} · ${it.source === "built-in" ? T("Built in") : T("by %1", esc(it.by))}${it.variant === "light" ? " · " + T("Day") : ""}</span>
       </div>${metaLine(it)}</div></a>`;
   }
 
@@ -65,15 +68,15 @@
   const VIEWS = {
     grid: items => `<div class="view grid">${items.map(card).join("")}</div>`,
     list: items => `<div class="view list">${items.map(card).join("")}</div>`,
-    filmstrip: items => `<div class="view filmstrip" tabindex="0" aria-label="Filmstrip, scroll sideways">${items.map(card).join("")}</div>`,
+    filmstrip: items => `<div class="view filmstrip" tabindex="0" aria-label="${T("Filmstrip, scroll sideways")}">${items.map(card).join("")}</div>`,
     carousel: items => `<div class="view carousel" tabindex="0" aria-roledescription="carousel">
-        <button class="icon-btn nav-arrow prev" type="button" aria-label="Previous">${icon("left")}</button>
+        <button class="icon-btn nav-arrow prev" type="button" aria-label="${T("Previous")}">${icon("left")}</button>
         ${items.map(card).join("")}
         <button class="icon-btn nav-arrow next" type="button" aria-label="Next">${icon("right")}</button></div>`,
     spotlight: items => `<div class="view spotlight">
         <div class="stage"></div>
         <div class="rail">${items.map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">
-          ${thumb(it)}<span>${esc(it.name)}<small>${esc(KINDS[it.kind])} · ${it.source === "built-in" ? "Built in" : esc(it.by)}</small></span></button>`).join("")}</div></div>`,
+          ${thumb(it)}<span>${esc(it.name)}<small>${esc(KINDS[it.kind])} · ${it.source === "built-in" ? T("Built in") : esc(it.by)}</small></span></button>`).join("")}</div></div>`,
   };
   const AFTER = {
     carousel(el) {
@@ -110,7 +113,7 @@
         const it = items[i];
         stage.innerHTML = `${media(it, true)}<div class="info"><span class="chip accent">${esc(KINDS[it.kind])}</span>
           <h2 style="margin:12px 0 6px">${esc(it.name)}</h2><p>${esc(it.about)}</p>${metaLine(it)}
-          <p style="margin-top:16px"><a class="btn primary" href="${esc(it.url)}">Open its page ${icon("right")}</a></p></div>`;
+          <p style="margin-top:16px"><a class="btn primary" href="${esc(B + it.url)}">${T("Open its page")} ${icon("right")}</a></p></div>`;
         $$(".rail button", el).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
       };
       $$(".rail button", el).forEach(b => { b.addEventListener("click", () => show(+b.dataset.i)); b.addEventListener("mouseenter", () => show(+b.dataset.i)); });
@@ -138,20 +141,20 @@
     $("#count").textContent = `${all.length} ${all.length === 1 ? "item" : "items"}`;
     $("#pageinfo").textContent = all.length ? `page ${state.page} of ${pages}` : "";
     out.innerHTML = items.length ? VIEWS[state.view](items)
-      : `<div class="empty"><p>Nothing matches yet.</p><p><a href="https://github.com/Aequalyn/aequalyn-market#publish">Publish the first one</a></p></div>`;
+      : `<div class="empty"><p>${T("Nothing matches yet.")}</p><p><a href="https://github.com/Aequalyn/aequalyn-market#publish">${T("Publish the first one")}</a></p></div>`;
     if (items.length) { AFTER[state.view]?.($(".view", out), items); window.AE.tilt(out); }
     pager(pages);
     $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     $$(".kinds a").forEach(a => a.setAttribute("aria-current", String((a.dataset.kind || "") === state.kind)));
     $("#variant-wrap").hidden = !hasVariant();
-    document.title = (state.kind ? (KINDS[state.kind] + "s") : "Market") + " · Aequalyn";
+    document.title = (state.kind ? PLURAL[state.kind] : "Market") + " · Aequalyn";
     lanes();
     sync();
   }
   function pager(pages) {
     const p = $("#pager"); if (pages < 2) { p.innerHTML = ""; return; }
     const btn = (n, label = n, dis = false, cur = false) =>
-      `<button type="button" data-page="${n}" ${dis ? "disabled" : ""} ${cur ? 'aria-current="page"' : ""} aria-label="${typeof label === "number" ? "Page " + n : label}">${typeof label === "number" ? n : icon(label === "Previous" ? "left" : "right")}</button>`;
+      `<button type="button" data-page="${n}" ${dis ? "disabled" : ""} ${cur ? 'aria-current="page"' : ""} aria-label="${typeof label === "number" ? T("Page %1", n) : T(label)}">${typeof label === "number" ? n : icon(label === "Previous" ? "left" : "right")}</button>`;
     let h = btn(state.page - 1, "Previous", state.page === 1);
     for (let n = 1; n <= pages; n++) {
       if (n === 1 || n === pages || Math.abs(n - state.page) <= 1) h += btn(n, n, false, n === state.page);
@@ -203,17 +206,17 @@
     load().then(cat => {
       const counts = {}; catalog.forEach(i => (counts[i.kind] = (counts[i.kind] || 0) + 1));
       $$(".kinds a").forEach(a => { const k = a.dataset.kind; const s = $("small", a); if (s) s.textContent = k ? counts[k] || 0 : catalog.length; });
-      $("#updated").textContent = cat.updated ? "Catalog updated " + new Date(cat.updated).toLocaleDateString() : "";
+      $("#updated").textContent = cat.updated ? T("Catalog updated %1", new Date(cat.updated).toLocaleDateString(window.AE_LANG || undefined)) : "";
       render();
-    }).catch(() => { $("#results").innerHTML = `<div class="empty"><p>The catalog could not be loaded.</p></div>`; });
+    }).catch(() => { $("#results").innerHTML = `<div class="empty"><p>${T("The catalog could not be loaded.")}</p></div>`; });
   }
 
   // The home page shows the most loved, newest community items, three of them.
   // a teaser row: thumbnail, name, what it is, its kind and maker, its rating
-  const row = it => `<a href="${esc(it.url)}">
+  const row = it => `<a href="${esc(B + it.url)}">
       <span class="thumb">${media(it)}</span>
       <span><h3>${esc(it.name)}</h3><p>${esc(it.about)}</p>
-        <span class="by">${esc(KINDS[it.kind] || it.kind)} · ${it.source === "built-in" ? "Built in" : esc(it.by)}</span></span>
+        <span class="by">${esc(KINDS[it.kind] || it.kind)} · ${it.source === "built-in" ? T("Built in") : esc(it.by)}</span></span>
       <span class="stars">${it.n ? "\u2605 " + (+it.r).toFixed(1) : ""}</span></a>`;
   // the Market's lanes, on the registry as it opens (no kind, search or page chosen)
   function lanes() {

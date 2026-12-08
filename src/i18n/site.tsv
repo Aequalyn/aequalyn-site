@@ -1,0 +1,348 @@
+# The site: navigation, footer and pages (English, ro, nl, fr, es; see tools/i18n.py)
+Home	Acasă	Start	Accueil	Inicio
+News	Noutăți	Nieuws	Actualités	Noticias
+Market	Market	Market	Market	Market
+Everything	Tot	Alles	Tout	Todo
+Plugins	Pluginuri	Plug-ins	Plugins	Complementos
+Themes	Teme	Thema's	Thèmes	Temas
+Wallpapers	Fundaluri	Achtergronden	Fonds d'écran	Fondos
+Apps	Aplicații	Apps	Applications	Aplicaciones
+Cursors	Cursoare	Cursors	Curseurs	Cursores
+Looks	Aspecte	Looks	Styles	Estilos
+Community	Comunitate	Community	Communauté	Comunidad
+Docs	Documentație	Documentatie	Docs	Documentación
+Team	Echipă	Team	Équipe	Equipo
+Contact	Contact	Contact	Contact	Contacto
+Menu	Meniu	Menu	Menu	Menú
+Day or night	Zi sau noapte	Dag of nacht	Jour ou nuit	Día o noche
+Choose a theme	Alege o temă	Kies een thema	Choisir un thème	Elegir un tema
+Aequalyn on GitHub	Aequalyn pe GitHub	Aequalyn op GitHub	Aequalyn sur GitHub	Aequalyn en GitHub
+Aequalyn on Discord	Aequalyn pe Discord	Aequalyn op Discord	Aequalyn sur Discord	Aequalyn en Discord
+Get Aequalyn	Ia Aequalyn	Aequalyn downloaden	Obtenir Aequalyn	Conseguir Aequalyn
+Find a theme	Găsește o temă	Een thema zoeken	Trouver un thème	Buscar un tema
+Aequalyn, home	Aequalyn, acasă	Aequalyn, start	Aequalyn, accueil	Aequalyn, inicio
+Skip to content	Sari la conținut	Naar de inhoud	Aller au contenu	Saltar al contenido
+Language	Limbă	Taal	Langue	Idioma
+An Arch Linux desktop built around a Quickshell shell, on Hyprland, niri or labwc, coloured by your wallpaper.	Un desktop Arch Linux construit în jurul unui shell Quickshell, pe Hyprland, niri sau labwc, colorat după fundalul tău.	Een Arch Linux-bureaublad rond een Quickshell-shell, op Hyprland, niri of labwc, gekleurd naar je achtergrond.	Un bureau Arch Linux construit autour d'un shell Quickshell, sur Hyprland, niri ou labwc, coloré d'après votre fond d'écran.	Un escritorio Arch Linux construido en torno a un shell Quickshell, sobre Hyprland, niri o labwc, coloreado a partir de tu fondo.
+Explore	Explorează	Ontdekken	Explorer	Explorar
+Documentation	Documentație	Documentatie	Documentation	Documentación
+Get the ISO	Ia ISO-ul	De ISO downloaden	Obtenir l'ISO	Conseguir la ISO
+Publish yours	Publică-l pe al tău	Publiceer het jouwe	Publiez le vôtre	Publica el tuyo
+Source	Sursă	Broncode	Source	Código fuente
+GitHub organisation	Organizația GitHub	GitHub-organisatie	Organisation GitHub	Organización de GitHub
+This site	Acest site	Deze site	Ce site	Este sitio
+Privacy policy	Politica de confidențialitate	Privacybeleid	Politique de confidentialité	Política de privacidad
+Terms and conditions	Termeni și condiții	Algemene voorwaarden	Conditions générales	Términos y condiciones
+Aequalyn contributors. Free software under each repository's licence.	Contribuitorii Aequalyn. Software liber, sub licența fiecărui depozit.	Bijdragers aan Aequalyn. Vrije software onder de licentie van elke repository.	Contributeurs d'Aequalyn. Logiciel libre sous la licence de chaque dépôt.	Colaboradores de Aequalyn. Software libre bajo la licencia de cada repositorio.
+Not affiliated with Arch Linux, Hyprland, niri or labwc.	Neafiliat cu Arch Linux, Hyprland, niri sau labwc.	Niet verbonden aan Arch Linux, Hyprland, niri of labwc.	Non affilié à Arch Linux, Hyprland, niri ou labwc.	Sin relación con Arch Linux, Hyprland, niri o labwc.
+Aequalyn · an Arch Linux desktop coloured by your wallpaper	Aequalyn · un desktop Arch Linux colorat după fundalul tău	Aequalyn · een Arch Linux-bureaublad gekleurd naar je achtergrond	Aequalyn · un bureau Arch Linux coloré d'après votre fond d'écran	Aequalyn · un escritorio Arch Linux coloreado a partir de tu fondo
+A desktop that <span>wears your wallpaper</span>.	Un desktop care <span>poartă fundalul tău</span>.	Een bureaublad dat <span>je achtergrond draagt</span>.	Un bureau qui <span>porte votre fond d'écran</span>.	Un escritorio que <span>viste tu fondo</span>.
+An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.	O distribuție Arch Linux pe un singur ISO, cu tot desktopul în ea: o bară cu formă și până la șaisprezece dock-uri, un centru de control, un Magazin, treizeci și opt de aranjamente de ferestre și o consolă pentru jocuri, pe Hyprland, niri sau labwc, toate colorate de imaginea din spatele lor.	Een Arch Linux-distributie op één ISO, met het hele bureaublad erin: een gevormde balk en tot zestien docks, een configuratiecentrum, een Store, achtendertig vensterindelingen en een console voor games, op Hyprland, niri of labwc, allemaal gekleurd door de afbeelding erachter.	Une distribution Arch Linux sur un seul ISO, avec tout le bureau dedans : une barre façonnée et jusqu'à seize docks, un centre de contrôle, une Boutique, trente-huit dispositions de fenêtres et une console de jeu, sur Hyprland, niri ou labwc, le tout coloré par l'image derrière.	Una distribución Arch Linux en una sola ISO, con todo el escritorio dentro: una barra con forma y hasta dieciséis docks, un centro de control, una Tienda, treinta y ocho disposiciones de ventanas y una consola para juegos, sobre Hyprland, niri o labwc, todo coloreado por la imagen de detrás.
+Download the ISO	Descarcă ISO-ul	De ISO downloaden	Télécharger l'ISO	Descargar la ISO
+Browse the Market	Răsfoiește Market-ul	Door de Market bladeren	Parcourir le Market	Explorar el Market
+themes, night and day	teme, de zi și de noapte	thema's, dag en nacht	thèmes, de jour et de nuit	temas, de día y de noche
+window layouts	aranjamente de ferestre	vensterindelingen	dispositions de fenêtres	disposiciones de ventanas
+from the community	de la comunitate	uit de community	de la communauté	de la comunidad
+settings kept	setări păstrate	instellingen bewaard	réglages conservés	ajustes conservados
+works offline	merge offline	werkt offline	fonctionne hors ligne	funciona sin conexión
+Every built-in theme dresses this whole site too, and stays on as you move around. <kbd>T</kbd> flips through them.	Fiecare temă integrată îmbracă și tot acest site și rămâne pe măsură ce navighezi. <kbd>T</kbd> le schimbă pe rând.	Elk ingebouwd thema kleedt ook deze hele site en blijft aan terwijl je rondkijkt. <kbd>T</kbd> bladert erdoor.	Chaque thème intégré habille aussi tout ce site et reste en place pendant la visite. <kbd>T</kbd> les fait défiler.	Cada tema integrado viste también todo este sitio y se queda mientras navegas. <kbd>T</kbd> los va cambiando.
+<kbd>T</kbd> flips through the themes on this page · <kbd>D</kbd> day or night	<kbd>T</kbd> schimbă temele de pe această pagină · <kbd>D</kbd> zi sau noapte	<kbd>T</kbd> bladert door de thema's op deze pagina · <kbd>D</kbd> dag of nacht	<kbd>T</kbd> fait défiler les thèmes de cette page · <kbd>D</kbd> jour ou nuit	<kbd>T</kbd> cambia los temas de esta página · <kbd>D</kbd> día o noche
+Try it here	Încearcă aici	Probeer het hier	Essayez ici	Pruébalo aquí
+The colours you are wearing now	Culorile pe care le porți acum	De kleuren die je nu draagt	Les couleurs que vous portez maintenant	Los colores que llevas ahora
+More themes	Mai multe teme	Meer thema's	Plus de thèmes	Más temas
+Everything a desktop needs, made to match	Tot ce îi trebuie unui desktop, făcut să se potrivească	Alles wat een bureaublad nodig heeft, op elkaar afgestemd	Tout ce qu'il faut à un bureau, assorti	Todo lo que necesita un escritorio, hecho para combinar
+Pick a theme, change everything	Alege o temă, schimbă totul	Kies een thema, verander alles	Choisissez un thème, changez tout	Elige un tema, cambia todo
+matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.	matugen citește imaginea și recolorează shell-ul, GTK, Qt, terminalele și browserele. Sau fixează o temă-dosar și păstrează-i paleta.	matugen leest de afbeelding en kleurt de shell, GTK, Qt, terminals en browsers opnieuw. Of zet een mapthema vast en houd zijn palet.	matugen lit l'image et recolore le shell, GTK, Qt, les terminaux et les navigateurs. Ou épinglez un thème-dossier et gardez sa palette.	matugen lee la imagen y vuelve a colorear el shell, GTK, Qt, las terminales y los navegadores. O fija un tema de carpeta y conserva su paleta.
+A bar shaped your way	O bară cu forma dorită	Een balk in jouw vorm	Une barre à votre façon	Una barra a tu manera
+Fifty-eight looks for the bar and thirty-two for up to sixteen docks, three regions of widgets you drag where you want them, and a quick panel under each.	Cincizeci și opt de aspecte pentru bară și treizeci și două pentru până la șaisprezece dock-uri, trei zone de widgeturi pe care le tragi unde vrei și un panou rapid sub fiecare.	Achtenvijftig looks voor de balk en tweeëndertig voor tot zestien docks, drie zones met widgets die je sleept waar je wilt, en een snelpaneel onder elk.	Cinquante-huit styles pour la barre et trente-deux pour jusqu'à seize docks, trois zones de widgets à glisser où vous voulez, et un panneau rapide sous chacun.	Cincuenta y ocho estilos para la barra y treinta y dos para hasta dieciséis docks, tres zonas de widgets que arrastras donde quieras y un panel rápido bajo cada uno.
+Thirty-eight window layouts	Treizeci și opt de aranjamente de ferestre	Achtendertig vensterindelingen	Trente-huit dispositions de fenêtres	Treinta y ocho disposiciones de ventanas
+Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them. On niri they become columns.	Portret, Piesă centrală, Bento, Galerii, Diptice și altele, un desktop plutitor cu zone de lipire și un selector pentru toate. Pe niri devin coloane.	Portret, Middelpunt, Bento, Galerijen, Tweeluiken en meer, een zwevend bureaublad met klikzones, en een kiezer voor allemaal. Op niri worden het kolommen.	Portrait, Pièce centrale, Bento, Galeries, Diptyques et d'autres, un bureau flottant avec zones d'accroche, et un sélecteur pour tous. Sur niri, ils deviennent des colonnes.	Retrato, Pieza central, Bento, Galerías, Dípticos y más, un escritorio flotante con zonas de ajuste y un selector para todos. En niri se convierten en columnas.
+A Store you can trust	Un Magazin în care poți avea încredere	Een Store die je kunt vertrouwen	Une Boutique digne de confiance	Una Tienda en la que confiar
+Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.	Fiecare element din Market e verificat de un bot și aprobat de un om la un commit fixat. Actualizările sunt revizuite la fel.	Elk item in de Market wordt door een bot gecontroleerd en door een mens goedgekeurd op één vastgezette commit. Updates worden net zo beoordeeld.	Chaque élément du Market est vérifié par un bot et approuvé par une personne à un commit épinglé. Les mises à jour sont relues de la même façon.	Cada elemento del Market lo revisa un bot y lo aprueba una persona en un commit fijado. Las actualizaciones se revisan igual.
+Updates that keep your settings	Actualizări care îți păstrează setările	Updates die je instellingen houden	Des mises à jour qui gardent vos réglages	Actualizaciones que conservan tus ajustes
+Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.	Fiecare actualizare mută ce ai setat în loc să-l înlocuiască, iar un ghid te întâmpină la prima autentificare.	Elke update neemt over wat je instelde in plaats van het te vervangen, en een gids verwelkomt je bij de eerste keer inloggen.	Chaque mise à jour migre vos réglages au lieu de les remplacer, et un guide vous accueille à la première connexion.	Cada actualización traslada lo que ajustaste en lugar de reemplazarlo, y una guía te da la bienvenida en el primer inicio de sesión.
+Lock screens and login	Ecrane de blocare și autentificare	Vergrendel- en inlogschermen	Verrouillage et connexion	Pantallas de bloqueo e inicio de sesión
+Thirty lock screen designs, face unlock on Hyprland, and SDDM themes to match, drawn in the colours you wear.	Treizeci de designuri de ecran de blocare, deblocare cu fața pe Hyprland și teme SDDM asortate, desenate în culorile pe care le porți.	Dertig vergrendelschermontwerpen, gezichtsontgrendeling op Hyprland en bijpassende SDDM-thema's, getekend in de kleuren die je draagt.	Trente designs d'écran de verrouillage, le déverrouillage par visage sur Hyprland et des thèmes SDDM assortis, dessinés aux couleurs que vous portez.	Treinta diseños de pantalla de bloqueo, desbloqueo facial en Hyprland y temas SDDM a juego, dibujados en los colores que llevas.
+Three desktops and a console	Trei desktopuri și o consolă	Drie bureaubladen en een console	Trois bureaux et une console	Tres escritorios y una consola
+One shell and one set of settings on Hyprland, niri or labwc, and Aequalyn Gaming for the controller. Pick one at the login screen, another one next time: all four are always installed.	Un singur shell și un singur set de setări pe Hyprland, niri sau labwc, plus Aequalyn Gaming pentru controller. Alege unul la ecranul de autentificare și altul data viitoare: toate patru sunt mereu instalate.	Eén shell en één set instellingen op Hyprland, niri of labwc, en Aequalyn Gaming voor de controller. Kies er een in het inlogscherm, de volgende keer een andere: alle vier zijn altijd geïnstalleerd.	Un seul shell et un seul jeu de réglages sur Hyprland, niri ou labwc, et Aequalyn Gaming pour la manette. Choisissez-en un à l'écran de connexion, un autre la fois suivante : les quatre sont toujours installés.	Un solo shell y un solo conjunto de ajustes en Hyprland, niri o labwc, y Aequalyn Gaming para el mando. Elige uno en la pantalla de inicio de sesión y otro la próxima vez: los cuatro están siempre instalados.
+How they differ	Cum diferă	Hoe ze verschillen	Leurs différences	En qué se diferencian
+On Hyprland	Pe Hyprland	Op Hyprland	Sur Hyprland	En Hyprland
+The full desktop	Desktopul complet	Het volledige bureaublad	Le bureau complet	El escritorio completo
+Thirty-eight window layouts, floating workspaces with title bars, the compositor's own blur and rounding, and thirty lock screens.	Treizeci și opt de aranjamente de ferestre, spații de lucru plutitoare cu bare de titlu, estomparea și rotunjirea proprii compozitorului și treizeci de ecrane de blocare.	Achtendertig vensterindelingen, zwevende werkruimtes met titelbalken, de eigen vervaging en afronding van de compositor, en dertig vergrendelschermen.	Trente-huit dispositions de fenêtres, des espaces de travail flottants avec barres de titre, le flou et l'arrondi du compositeur, et trente écrans de verrouillage.	Treinta y ocho disposiciones de ventanas, espacios de trabajo flotantes con barras de título, el desenfoque y el redondeo propios del compositor, y treinta pantallas de bloqueo.
+On niri	Pe niri	Op niri	Sur niri	En niri
+Windows in columns	Ferestre în coloane	Vensters in kolommen	Des fenêtres en colonnes	Ventanas en columnas
+Every window opens beside the others on a strip that scrolls sideways, never squeezed to fit. Aequalyn's layouts become columns.	Fiecare fereastră se deschide lângă celelalte pe o bandă care derulează lateral, fără să fie înghesuită. Aranjamentele Aequalyn devin coloane.	Elk venster opent naast de andere op een strook die zijwaarts scrolt, nooit platgedrukt. De indelingen van Aequalyn worden kolommen.	Chaque fenêtre s'ouvre à côté des autres sur une bande qui défile de côté, jamais tassée. Les dispositions d'Aequalyn deviennent des colonnes.	Cada ventana se abre junto a las demás en una franja que se desplaza de lado, nunca apretada. Las disposiciones de Aequalyn se vuelven columnas.
+On labwc	Pe labwc	Op labwc	Sur labwc	En labwc
+Light and stacking	Ușor și suprapus	Licht en gestapeld	Léger et empilé	Ligero y apilado
+Windows float where you put them and snap to the edges, workspaces are a three-finger swipe away. Kind to older machines.	Ferestrele plutesc unde le pui și se lipesc de margini, spațiile de lucru sunt la un gest cu trei degete. Prietenos cu calculatoarele mai vechi.	Vensters zweven waar je ze neerzet en klikken tegen de randen, werkruimtes zijn een veegbeweging met drie vingers verwijderd. Vriendelijk voor oudere computers.	Les fenêtres flottent là où vous les posez et s'accrochent aux bords, les espaces de travail sont à un glissement à trois doigts. Doux pour les machines plus anciennes.	Las ventanas flotan donde las pones y se ajustan a los bordes; los espacios de trabajo están a un gesto de tres dedos. Amable con equipos antiguos.
+The console	Consola	De console	La console	La consola
+A console for the controller	O consolă pentru controller	Een console voor de controller	Une console pour la manette	Una consola para el mando
+Five games or launchers at once, each on a slot of its own, and five apps beside them, on the other screen when you have two.	Cinci jocuri sau lansatoare deodată, fiecare pe locul lui, și cinci aplicații lângă ele, pe celălalt ecran când ai două.	Vijf games of launchers tegelijk, elk op een eigen plek, en vijf apps ernaast, op het andere scherm als je er twee hebt.	Cinq jeux ou lanceurs à la fois, chacun à sa place, et cinq applications à côté, sur l'autre écran si vous en avez deux.	Cinco juegos o lanzadores a la vez, cada uno en su hueco, y cinco aplicaciones al lado, en la otra pantalla si tienes dos.
+Aequalyn Gaming	Aequalyn Gaming	Aequalyn Gaming	Aequalyn Gaming	Aequalyn Gaming
+A console at the login screen	O consolă la ecranul de autentificare	Een console in het inlogscherm	Une console à l'écran de connexion	Una consola en la pantalla de inicio de sesión
+Pick Aequalyn Gaming when you log in: a full-screen console made for a controller, in place of the desktop.	Alege Aequalyn Gaming când te autentifici: o consolă pe tot ecranul făcută pentru controller, în locul desktopului.	Kies Aequalyn Gaming bij het inloggen: een schermvullende console gemaakt voor een controller, in plaats van het bureaublad.	Choisissez Aequalyn Gaming à la connexion : une console plein écran faite pour la manette, à la place du bureau.	Elige Aequalyn Gaming al iniciar sesión: una consola a pantalla completa hecha para el mando, en lugar del escritorio.
+Every game in one place	Toate jocurile într-un singur loc	Elke game op één plek	Tous les jeux au même endroit	Todos los juegos en un solo lugar
+Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.	Jocurile Steam, Lutris și Heroic, instanțele Minecraft și fiecare aplicație trecută ca joc, cu copertele lor. Lansatoarele, Steam printre ele, au fila lor.	Steam-, Lutris- en Heroic-games, Minecraft-instanties en elke app die als game staat, met hun hoezen. Launchers, waaronder Steam, op een eigen tabblad.	Les jeux Steam, Lutris et Heroic, les instances Minecraft et toute application classée comme jeu, avec leurs jaquettes. Les lanceurs, Steam compris, dans un onglet à part.	Los juegos de Steam, Lutris y Heroic, las instancias de Minecraft y toda aplicación clasificada como juego, con sus portadas. Los lanzadores, Steam entre ellos, en una pestaña propia.
+Five games, five apps	Cinci jocuri, cinci aplicații	Vijf games, vijf apps	Cinq jeux, cinq applications	Cinco juegos, cinco aplicaciones
+The console session runs five games or launchers and five apps side by side, drives apps with the controller as a pointer and brings up its on-screen keyboard by itself.	Sesiunea consolă rulează cinci jocuri sau lansatoare și cinci aplicații alăturate, controlează aplicațiile cu controllerul ca indicator și își aduce singură tastatura de pe ecran.	De consolesessie draait vijf games of launchers en vijf apps naast elkaar, bedient apps met de controller als aanwijzer en haalt zelf het schermtoetsenbord tevoorschijn.	La session console fait tourner cinq jeux ou lanceurs et cinq applications côte à côte, pilote les applications avec la manette comme pointeur et affiche d'elle-même son clavier à l'écran.	La sesión de consola ejecuta cinco juegos o lanzadores y cinco aplicaciones a la vez, maneja las aplicaciones con el mando como puntero y saca sola su teclado en pantalla.
+Emulators too	Și emulatoare	Ook emulators	Des émulateurs aussi	También emuladores
+PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.	PPSSPP, PCSX2, DuckStation, Dolphin și restul: un ROM într-un dosar numit după sistemul lui rulează în emulatorul pe care îl ai.	PPSSPP, PCSX2, DuckStation, Dolphin en de rest: een ROM in een map met de naam van zijn systeem speelt in de emulator die je hebt.	PPSSPP, PCSX2, DuckStation, Dolphin et les autres : une ROM dans un dossier au nom de son système se lance dans l'émulateur que vous avez.	PPSSPP, PCSX2, DuckStation, Dolphin y el resto: una ROM en una carpeta con el nombre de su sistema se juega en el emulador que tengas.
+Get it running	Pornește-l	Aan de slag	Le lancer	Ponlo en marcha
+On a new machine, on the Arch you already have, or in a window first.	Pe un calculator nou, pe Arch-ul pe care îl ai deja, sau întâi într-o fereastră.	Op een nieuwe computer, op de Arch die je al hebt, of eerst in een venster.	Sur une nouvelle machine, sur l'Arch que vous avez déjà, ou d'abord dans une fenêtre.	En un equipo nuevo, en el Arch que ya tienes, o primero en una ventana.
+From the ISO	De pe ISO	Vanaf de ISO	Depuis l'ISO	Desde la ISO
+Boot it, try the live desktop, then install with the guided installer: eight profiles, works offline, encryption if you want it.	Pornește-l, încearcă desktopul live, apoi instalează cu instalatorul ghidat: opt profiluri, merge offline, criptare dacă vrei.	Start hem op, probeer het live-bureaublad en installeer dan met de begeleide installatie: acht profielen, werkt offline, versleuteling als je wilt.	Démarrez-le, essayez le bureau live, puis installez avec l'installateur guidé : huit profils, fonctionne hors ligne, chiffrement si vous le voulez.	Arráncala, prueba el escritorio live y luego instala con el instalador guiado: ocho perfiles, funciona sin conexión, cifrado si lo quieres.
+The install guide	Ghidul de instalare	De installatiegids	Le guide d'installation	La guía de instalación
+On an existing system	Pe un sistem existent	Op een bestaand systeem	Sur un système existant	En un sistema existente
+On Arch already	Deja pe Arch	Al op Arch	Déjà sous Arch	Ya en Arch
+Put the desktop on the Arch you have, with its Hyprland, niri, labwc and gaming sessions. Your own configuration stays as it is. Best on a minimal Arch: other Arch-based distributions are not guaranteed yet.	Pune desktopul pe Arch-ul pe care îl ai, cu sesiunile lui Hyprland, niri, labwc și gaming. Configurația ta rămâne cum e. Cel mai bine pe un Arch minimal: alte distribuții bazate pe Arch nu sunt garantate încă.	Zet het bureaublad op de Arch die je hebt, met de sessies voor Hyprland, niri, labwc en gaming. Je eigen configuratie blijft zoals ze is. Het best op een minimale Arch: andere op Arch gebaseerde distributies zijn nog niet gegarandeerd.	Mettez le bureau sur l'Arch que vous avez, avec ses sessions Hyprland, niri, labwc et jeu. Votre configuration reste telle quelle. Mieux sur un Arch minimal : les autres distributions basées sur Arch ne sont pas encore garanties.	Pon el escritorio en el Arch que tienes, con sus sesiones de Hyprland, niri, labwc y juegos. Tu propia configuración se queda como está. Mejor en un Arch mínimo: otras distribuciones basadas en Arch aún no están garantizadas.
+Install from a terminal	Instalează dintr-un terminal	Installeren vanuit een terminal	Installer depuis un terminal	Instalar desde una terminal
+In a virtual machine	Într-o mașină virtuală	In een virtuele machine	Dans une machine virtuelle	En una máquina virtual
+Try it first	Încearcă-l întâi	Probeer het eerst	Essayez-le d'abord	Pruébalo primero
+Test the ISO in a virtual machine, or build your own from the sources. For daily use, install it on the disk.	Testează ISO-ul într-o mașină virtuală sau construiește-ți-l din surse. Pentru uz zilnic, instalează-l pe disc.	Test de ISO in een virtuele machine, of bouw je eigen uit de broncode. Voor dagelijks gebruik installeer je hem op de schijf.	Testez l'ISO dans une machine virtuelle, ou construisez le vôtre à partir des sources. Pour un usage quotidien, installez-le sur le disque.	Prueba la ISO en una máquina virtual o construye la tuya desde el código. Para el uso diario, instálala en el disco.
+Build the ISO	Construiește ISO-ul	De ISO bouwen	Construire l'ISO	Construir la ISO
+What is new	Ce e nou	Wat er nieuw is	Les nouveautés	Novedades
+Lately	Recent	Onlangs	Récemment	Últimamente
+All news	Toate noutățile	Al het nieuws	Toutes les actualités	Todas las noticias
+Make it yours	Fă-l al tău	Maak het van jou	Faites-le vôtre	Hazlo tuyo
+Plugins, themes and more, made by others	Pluginuri, teme și altele, făcute de alții	Plug-ins, thema's en meer, gemaakt door anderen	Plugins, thèmes et plus, faits par d'autres	Complementos, temas y más, hechos por otros
+All of the Market	Tot Market-ul	De hele Market	Tout le Market	Todo el Market
+Made something?	Ai făcut ceva?	Iets gemaakt?	Vous avez créé quelque chose ?	¿Has hecho algo?
+Publish a plugin, theme, wallpaper pack, cursor, look or app with an issue form. Once approved it gets its own page here.	Publică un plugin, o temă, un pachet de fundaluri, un cursor, un aspect sau o aplicație cu un formular de issue. Odată aprobat, primește propria pagină aici.	Publiceer een plug-in, thema, achtergrondpakket, cursor, look of app met een issueformulier. Eenmaal goedgekeurd krijgt het hier een eigen pagina.	Publiez un plugin, un thème, un pack de fonds d'écran, un curseur, un style ou une application avec un formulaire d'issue. Une fois approuvé, il a sa propre page ici.	Publica un complemento, tema, paquete de fondos, cursor, estilo o aplicación con un formulario de issue. Una vez aprobado, tiene su propia página aquí.
+Publish in the Market	Publică în Market	Publiceren in de Market	Publier dans le Market	Publicar en el Market
+Everything about Aequalyn	Totul despre Aequalyn	Alles over Aequalyn	Tout sur Aequalyn	Todo sobre Aequalyn
+How to install it, use it, make it yours, publish to the Market and build it, in 46 pages made from the repositories' own documentation. Press <kbd>/</kbd> to search.	Cum îl instalezi, îl folosești, îl faci al tău, publici în Market și îl construiești, în 46 de pagini făcute din documentația proprie a depozitelor. Apasă <kbd>/</kbd> ca să cauți.	Hoe je het installeert, gebruikt, eigen maakt, in de Market publiceert en bouwt, in 46 pagina's uit de eigen documentatie van de repositories. Druk op <kbd>/</kbd> om te zoeken.	Comment l'installer, l'utiliser, le personnaliser, publier dans le Market et le construire, en 46 pages tirées de la documentation des dépôts. Appuyez sur <kbd>/</kbd> pour chercher.	Cómo instalarlo, usarlo, hacerlo tuyo, publicar en el Market y construirlo, en 46 páginas hechas con la documentación de los repositorios. Pulsa <kbd>/</kbd> para buscar.
+Search the docs	Caută în documentație	Doorzoek de documentatie	Chercher dans la documentation	Buscar en la documentación
+Overview	Prezentare	Overzicht	Vue d'ensemble	Resumen
+Sections	Secțiuni	Secties	Sections	Secciones
+On this page	Pe această pagină	Op deze pagina	Sur cette page	En esta página
+Previous	Anterior	Vorige	Précédent	Anterior
+Next	Următor	Volgende	Suivant	Siguiente
+Edit it on GitHub	Editează-l pe GitHub	Bewerk het op GitHub	Modifiez-le sur GitHub	Edítalo en GitHub
+Breadcrumb	Fir de navigare	Kruimelpad	Fil d'Ariane	Ruta de navegación
+Getting started	Primii pași	Aan de slag	Premiers pas	Primeros pasos
+How it works	Cum funcționează	Hoe het werkt	Fonctionnement	Cómo funciona
+Sessions	Sesiuni	Sessies	Sessions	Sesiones
+Store and Market	Magazin și Market	Store en Market	Boutique et Market	Tienda y Market
+The desktop	Desktopul	Het bureaublad	Le bureau	El escritorio
+Build and contribute	Construiește și contribuie	Bouwen en bijdragen	Construire et contribuer	Construir y contribuir
+Introduction	Introducere	Inleiding	Introduction	Introducción
+Install from the ISO	Instalare de pe ISO	Installeren vanaf de ISO	Installer depuis l'ISO	Instalar desde la ISO
+On an existing Arch system	Pe un sistem Arch existent	Op een bestaand Arch-systeem	Sur un système Arch existant	En un sistema Arch existente
+Download and re-assemble the ISO	Descarcă și reasamblează ISO-ul	De ISO downloaden en weer samenvoegen	Télécharger et réassembler l'ISO	Descargar y volver a montar la ISO
+Virtual machines	Mașini virtuale	Virtuele machines	Machines virtuelles	Máquinas virtuales
+The live session	Sesiunea live	De live-sessie	La session live	La sesión live
+Updating	Actualizare	Bijwerken	Mise à jour	Actualizar
+Getting help	Cum primești ajutor	Hulp krijgen	Obtenir de l'aide	Conseguir ayuda
+Architecture	Arhitectură	Architectuur	Architecture	Arquitectura
+The repositories	Depozitele	De repositories	Les dépôts	Los repositorios
+Packages and profiles	Pachete și profiluri	Pakketten en profielen	Paquets et profils	Paquetes y perfiles
+The installer contract	Contractul instalatorului	Het installatiecontract	Le contrat de l'installateur	El contrato del instalador
+Security model	Modelul de securitate	Beveiligingsmodel	Modèle de sécurité	Modelo de seguridad
+Watchdog and plugin sandbox	Watchdog și sandbox-ul pluginurilor	Watchdog en plug-in-sandbox	Watchdog et bac à sable des plugins	Watchdog y sandbox de complementos
+The sessions	Sesiunile	De sessies	Les sessions	Las sesiones
+Floating workspaces	Spații de lucru plutitoare	Zwevende werkruimtes	Espaces de travail flottants	Espacios de trabajo flotantes
+Keybinds	Scurtături	Sneltoetsen	Raccourcis	Atajos
+Bar and docks	Bara și dock-urile	Balk en docks	Barre et docks	Barra y docks
+Control center	Centrul de control	Configuratiecentrum	Centre de contrôle	Centro de control
+Themes and wallpapers	Teme și fundaluri	Thema's en achtergronden	Thèmes et fonds d'écran	Temas y fondos
+Built-in themes	Teme integrate	Ingebouwde thema's	Thèmes intégrés	Temas integrados
+The theme format	Formatul temelor	Het themaformaat	Le format des thèmes	El formato de los temas
+Lock screen	Ecran de blocare	Vergrendelscherm	Écran de verrouillage	Pantalla de bloqueo
+The session lock	Blocarea sesiunii	De sessievergrendeling	Le verrouillage de session	El bloqueo de sesión
+Login screens	Ecrane de autentificare	Inlogschermen	Écrans de connexion	Pantallas de inicio de sesión
+Web apps	Aplicații web	Web-apps	Applications web	Aplicaciones web
+AI and development tools	Unelte AI și de dezvoltare	AI- en ontwikkelhulpmiddelen	Outils d'IA et de développement	Herramientas de IA y desarrollo
+The Store	Magazinul	De Store	La Boutique	La Tienda
+The Market	Market-ul	De Market	Le Market	El Market
+Publish a plugin	Publică un plugin	Een plug-in publiceren	Publier un plugin	Publicar un complemento
+Publish a theme	Publică o temă	Een thema publiceren	Publier un thème	Publicar un tema
+Publish a wallpaper pack	Publică un pachet de fundaluri	Een achtergrondpakket publiceren	Publier un pack de fonds d'écran	Publicar un paquete de fondos
+Publish a cursor	Publică un cursor	Een cursor publiceren	Publier un curseur	Publicar un cursor
+Publish a look	Publică un aspect	Een look publiceren	Publier un style	Publicar un estilo
+Publish an app	Publică o aplicație	Een app publiceren	Publier une application	Publicar una aplicación
+Plugins inside	Pluginurile pe dinăuntru	Plug-ins van binnen	Les plugins de l'intérieur	Los complementos por dentro
+The shell&#x27;s layout	Structura shell-ului	De opbouw van de shell	L'organisation du shell	La estructura del shell
+Run the shell from a checkout	Rulează shell-ul dintr-un checkout	De shell vanuit een checkout draaien	Lancer le shell depuis un checkout	Ejecutar el shell desde un checkout
+Contributing	Contribuții	Bijdragen	Contribuer	Contribuir
+Gaming	Gaming	Gaming	Jeu	Juegos
+Aequalyn FM	Aequalyn FM	Aequalyn FM	Aequalyn FM	Aequalyn FM
+Everything the Aequalyn Store offers. Built-in items come with every install; community items are checked by the bot and approved by a reviewer at one commit.	Tot ce oferă Magazinul Aequalyn. Elementele integrate vin cu fiecare instalare; cele ale comunității sunt verificate de bot și aprobate de un revizor la un singur commit.	Alles wat de Aequalyn Store aanbiedt. Ingebouwde items komen met elke installatie; community-items worden door de bot gecontroleerd en door een beoordelaar goedgekeurd op één commit.	Tout ce que propose la Boutique Aequalyn. Les éléments intégrés viennent avec chaque installation ; ceux de la communauté sont vérifiés par le bot et approuvés par un relecteur à un commit.	Todo lo que ofrece la Tienda de Aequalyn. Los elementos integrados vienen con cada instalación; los de la comunidad los revisa el bot y los aprueba un revisor en un commit.
+Search the Market	Caută în Market	Zoeken in de Market	Chercher dans le Market	Buscar en el Market
+Search names, descriptions, authors	Caută nume, descrieri, autori	Zoek namen, beschrijvingen, makers	Chercher noms, descriptions, auteurs	Buscar nombres, descripciones, autores
+Kind	Tip	Soort	Type	Tipo
+Kinds	Tipuri	Soorten	Types	Tipos
+Built in and community	Integrate și ale comunității	Ingebouwd en community	Intégrés et communauté	Integrados y de la comunidad
+Built in	Integrat	Ingebouwd	Intégré	Integrado
+Variant	Variantă	Variant	Variante	Variante
+Night and day	Noapte și zi	Nacht en dag	Nuit et jour	Noche y día
+Night	Noapte	Nacht	Nuit	Noche
+Day	Zi	Dag	Jour	Día
+Sort by	Sortează după	Sorteren op	Trier par	Ordenar por
+Featured	Recomandate	Uitgelicht	À la une	Destacados
+Best rated	Cele mai bine notate	Best beoordeeld	Les mieux notés	Mejor valorados
+Newest	Cele mai noi	Nieuwste	Les plus récents	Más nuevos
+Most hearts	Cele mai multe inimi	Meeste hartjes	Le plus de cœurs	Más corazones
+Most installed (copied)	Cele mai instalate (copiate)	Meest geïnstalleerd (gekopieerd)	Les plus installés (copiés)	Más instalados (copiados)
+Most viewed	Cele mai văzute	Meest bekeken	Les plus vus	Más vistos
+Name, A to Z	Nume, A la Z	Naam, A tot Z	Nom, de A à Z	Nombre, de la A a la Z
+View	Vizualizare	Weergave	Affichage	Vista
+Grid	Grilă	Raster	Grille	Cuadrícula
+List	Listă	Lijst	Liste	Lista
+Carousel	Carusel	Carrousel	Carrousel	Carrusel
+Filmstrip	Bandă	Filmstrip	Pellicule	Tira
+Spotlight	Reflector	Spotlight	Projecteur	Foco
+Carousel, like the theme picker	Carusel, ca selectorul de teme	Carrousel, zoals de themakiezer	Carrousel, comme le sélecteur de thème	Carrusel, como el selector de temas
+Filmstrip, like the wallpaper picker	Bandă, ca selectorul de fundaluri	Filmstrip, zoals de achtergrondkiezer	Pellicule, comme le sélecteur de fonds d'écran	Tira, como el selector de fondos
+Spotlight, like the layout picker	Reflector, ca selectorul de aranjamente	Spotlight, zoals de indelingskiezer	Projecteur, comme le sélecteur de disposition	Foco, como el selector de disposiciones
+Loading the Market…	Se încarcă Market-ul…	De Market wordt geladen…	Chargement du Market…	Cargando el Market…
+Pages	Pagini	Pagina's	Pages	Páginas
+Install	Instalare	Installeren	Installation	Instalación
+Copy	Copiază	Kopiëren	Copier	Copiar
+Copy the command	Copiază comanda	De opdracht kopiëren	Copier la commande	Copiar el comando
+Or open the Store on your Aequalyn desktop and find it under Themes.	Sau deschide Magazinul pe desktopul Aequalyn și găsește-l la Teme.	Of open de Store op je Aequalyn-bureaublad en zoek het onder Thema's.	Ou ouvrez la Boutique sur votre bureau Aequalyn et trouvez-le dans Thèmes.	O abre la Tienda en tu escritorio Aequalyn y búscalo en Temas.
+Or open the Store on your Aequalyn desktop and find it under Wallpapers.	Sau deschide Magazinul pe desktopul Aequalyn și găsește-l la Fundaluri.	Of open de Store op je Aequalyn-bureaublad en zoek het onder Achtergronden.	Ou ouvrez la Boutique sur votre bureau Aequalyn et trouvez-le dans Fonds d'écran.	O abre la Tienda en tu escritorio Aequalyn y búscalo en Fondos.
+Ratings	Note	Beoordelingen	Notes	Valoraciones
+Your rating	Nota ta	Jouw beoordeling	Votre note	Tu valoración
+Click a star; click it again to take it back.	Apasă pe o stea; apasă din nou ca s-o retragi.	Klik op een ster; klik nogmaals om hem terug te nemen.	Cliquez sur une étoile ; recliquez pour la retirer.	Haz clic en una estrella; vuelve a hacer clic para quitarla.
+No ratings yet	Nicio notă încă	Nog geen beoordelingen	Pas encore de notes	Aún sin valoraciones
+Not rated yet	Încă nenotat	Nog niet beoordeeld	Pas encore noté	Aún sin valorar
+Heart	Inimă	Hartje	Cœur	Corazón
+hearts	inimi	hartjes	cœurs	corazones
+copies	copieri	kopieën	copies	copias
+views	vizualizări	weergaven	vues	vistas
+More like this	Mai multe ca acesta	Meer zoals dit	Plus comme celui-ci	Más como este
+Licence	Licență	Licentie	Licence	Licencia
+By	De	Door	Par	De
+From	De la	Van	De	De
+Reviewed at	Revizuit la	Beoordeeld op	Relu à	Revisado en
+Approved	Aprobat	Goedgekeurd	Approuvé	Aprobado
+Palette	Paletă	Palet	Palette	Paleta
+Inside	Înăuntru	Inhoud	Contenu	Contenido
+Theme	Temă	Thema	Thème	Tema
+Wallpaper	Fundal	Achtergrond	Fond d'écran	Fondo
+Wallpaper pack	Pachet de fundaluri	Achtergrondpakket	Pack de fonds d'écran	Paquete de fondos
+Look	Aspect	Look	Style	Estilo
+A wallpaper that comes with Aequalyn.	Un fundal care vine cu Aequalyn.	Een achtergrond die bij Aequalyn hoort.	Un fond d'écran fourni avec Aequalyn.	Un fondo que viene con Aequalyn.
+Aequalyn (built in)	Aequalyn (integrat)	Aequalyn (ingebouwd)	Aequalyn (intégré)	Aequalyn (integrado)
+More wallpapers	Mai multe fundaluri	Meer achtergronden	Plus de fonds d'écran	Más fondos
+Themes in the Market	Teme în Market	Thema's in de Market	Thèmes dans le Market	Temas en el Market
+Come and say hello	Vino să ne saluți	Kom gedag zeggen	Venez dire bonjour	Ven a saludar
+Talk with other people who use it, share your setup, and publish what you make in the Market, where every Aequalyn Store finds it.	Vorbește cu alți oameni care îl folosesc, arată-ți configurarea și publică ce faci în Market, unde orice Magazin Aequalyn îl găsește.	Praat met andere gebruikers, deel je opstelling en publiceer wat je maakt in de Market, waar elke Aequalyn Store het vindt.	Discutez avec d'autres utilisateurs, partagez votre configuration et publiez ce que vous créez dans le Market, où chaque Boutique Aequalyn le trouve.	Habla con otras personas que lo usan, comparte tu configuración y publica lo que hagas en el Market, donde cualquier Tienda de Aequalyn lo encuentra.
+Join our Discord community	Intră în comunitatea noastră de pe Discord	Word lid van onze Discord-community	Rejoignez notre communauté Discord	Únete a nuestra comunidad de Discord
+Ask questions, share your setup and chat with other Aequalyn users.	Pune întrebări, arată-ți configurarea și vorbește cu alți utilizatori Aequalyn.	Stel vragen, deel je opstelling en chat met andere Aequalyn-gebruikers.	Posez vos questions, partagez votre configuration et discutez avec d'autres utilisateurs d'Aequalyn.	Haz preguntas, comparte tu configuración y charla con otros usuarios de Aequalyn.
+Join our Reddit community	Intră în comunitatea noastră de pe Reddit	Word lid van onze Reddit-community	Rejoignez notre communauté Reddit	Únete a nuestra comunidad de Reddit
+Discuss Aequalyn and share setups on r/Aequalyn.	Discută despre Aequalyn și arată configurări pe r/Aequalyn.	Praat over Aequalyn en deel opstellingen op r/Aequalyn.	Discutez d'Aequalyn et partagez vos configurations sur r/Aequalyn.	Habla de Aequalyn y comparte configuraciones en r/Aequalyn.
+Questions, setups and help, as it happens.	Întrebări, configurări și ajutor, pe loc.	Vragen, opstellingen en hulp, terwijl het gebeurt.	Questions, configurations et aide, en direct.	Preguntas, configuraciones y ayuda, al momento.
+Setups, ideas and longer threads on r/Aequalyn.	Configurări, idei și discuții mai lungi pe r/Aequalyn.	Opstellingen, ideeën en langere discussies op r/Aequalyn.	Configurations, idées et fils plus longs sur r/Aequalyn.	Configuraciones, ideas e hilos más largos en r/Aequalyn.
+Publish it	Publică-l	Publiceer het	Publiez-le	Publícalo
+Publish a plugin, theme, cursor, wallpaper pack, look or app with an issue form; the bot checks it and a reviewer approves it at the commit that was checked.	Publică un plugin, o temă, un cursor, un pachet de fundaluri, un aspect sau o aplicație cu un formular de issue; botul îl verifică și un revizor îl aprobă la commitul verificat.	Publiceer een plug-in, thema, cursor, achtergrondpakket, look of app met een issueformulier; de bot controleert het en een beoordelaar keurt het goed op de gecontroleerde commit.	Publiez un plugin, un thème, un curseur, un pack de fonds d'écran, un style ou une application avec un formulaire d'issue ; le bot le vérifie et un relecteur l'approuve au commit vérifié.	Publica un complemento, tema, cursor, paquete de fondos, estilo o aplicación con un formulario de issue; el bot lo revisa y un revisor lo aprueba en el commit revisado.
+Name its repository after it (below) and put it on GitHub.	Numește-i depozitul după el (mai jos) și pune-l pe GitHub.	Noem de repository ernaar (hieronder) en zet hem op GitHub.	Nommez son dépôt d'après lui (ci-dessous) et mettez-le sur GitHub.	Ponle a su repositorio su nombre (abajo) y súbelo a GitHub.
+Open an issue with the Publish form for its kind. The bot pins the commit, checks it and posts a report.	Deschide un issue cu formularul Publish pentru tipul lui. Botul fixează commitul, îl verifică și publică un raport.	Open een issue met het Publish-formulier voor zijn soort. De bot zet de commit vast, controleert hem en plaatst een rapport.	Ouvrez une issue avec le formulaire Publish de son type. Le bot épingle le commit, le vérifie et publie un rapport.	Abre un issue con el formulario Publish de su tipo. El bot fija el commit, lo revisa y publica un informe.
+A reviewer reads it. Approved, it goes into the catalog at that exact commit, and every Store offers it.	Un revizor îl citește. Aprobat, intră în catalog exact la acel commit și orice Magazin îl oferă.	Een beoordelaar leest het. Goedgekeurd gaat het op precies die commit de catalogus in, en elke Store biedt het aan.	Un relecteur le lit. Approuvé, il entre au catalogue à ce commit exact, et chaque Boutique le propose.	Un revisor lo lee. Aprobado, entra en el catálogo en ese commit exacto y todas las Tiendas lo ofrecen.
+A Store installs only the commit that was reviewed. To update, push the new version and open the Update form: until it is reviewed too, what you pushed reaches nobody.	Un Magazin instalează doar commitul revizuit. Ca să actualizezi, trimite noua versiune și deschide formularul Update: până nu e revizuită și ea, ce ai trimis nu ajunge la nimeni.	Een Store installeert alleen de beoordeelde commit. Om bij te werken push je de nieuwe versie en open je het Update-formulier: tot die ook beoordeeld is, bereikt wat je pushte niemand.	Une Boutique n'installe que le commit relu. Pour mettre à jour, poussez la nouvelle version et ouvrez le formulaire Update : tant qu'elle n'est pas relue, ce que vous avez poussé n'atteint personne.	Una Tienda solo instala el commit revisado. Para actualizar, sube la nueva versión y abre el formulario Update: hasta que también se revise, lo que subiste no llega a nadie.
+Repository names and ids	Numele depozitelor și id-urile	Namen van repositories en id's	Noms de dépôts et identifiants	Nombres de repositorios e identificadores
+The rules	Regulile	De regels	Les règles	Las normas
+The same everywhere we meet: on Discord, on Reddit, in issues and in the Market.	Aceleași oriunde ne întâlnim: pe Discord, pe Reddit, în issues și în Market.	Hetzelfde overal waar we elkaar treffen: op Discord, op Reddit, in issues en in de Market.	Les mêmes partout où nous nous croisons : sur Discord, sur Reddit, dans les issues et dans le Market.	Las mismas en todos los sitios donde nos vemos: en Discord, en Reddit, en los issues y en el Market.
+<strong>Be kind.</strong> No harassment, insults or hate, about anyone, for any reason.	<strong>Fii amabil.</strong> Fără hărțuire, insulte sau ură, la adresa nimănui, din niciun motiv.	<strong>Wees vriendelijk.</strong> Geen intimidatie, beledigingen of haat, over niemand, om geen enkele reden.	<strong>Soyez bienveillant.</strong> Ni harcèlement, ni insultes, ni haine, envers personne, pour aucune raison.	<strong>Sé amable.</strong> Nada de acoso, insultos ni odio, contra nadie, por ningún motivo.
+<strong>Help, don't gatekeep.</strong> Everybody started somewhere; answer the question that was asked.	<strong>Ajută, nu bloca.</strong> Toată lumea a început de undeva; răspunde la întrebarea pusă.	<strong>Help, sluit niet buiten.</strong> Iedereen is ergens begonnen; beantwoord de vraag die gesteld werd.	<strong>Aidez, n'excluez pas.</strong> Tout le monde a commencé quelque part ; répondez à la question posée.	<strong>Ayuda, no excluyas.</strong> Todos empezamos en algún sitio; responde a la pregunta que se hizo.
+<strong>Credit what you build on.</strong> Say where wallpapers, icons and code come from, with their license.	<strong>Menționează pe ce construiești.</strong> Spune de unde vin fundalurile, pictogramele și codul, cu licența lor.	<strong>Vermeld waarop je bouwt.</strong> Zeg waar achtergronden, pictogrammen en code vandaan komen, met hun licentie.	<strong>Créditez ce sur quoi vous construisez.</strong> Indiquez d'où viennent fonds d'écran, icônes et code, avec leur licence.	<strong>Da crédito a lo que usas.</strong> Di de dónde vienen los fondos, iconos y código, con su licencia.
+<strong>No malware, no piracy.</strong> Nothing that hides what it does, takes what is not yours, or ships fonts, pictures or code without the right to.	<strong>Fără malware, fără piraterie.</strong> Nimic care ascunde ce face, ia ce nu e al tău sau distribuie fonturi, imagini ori cod fără drept.	<strong>Geen malware, geen piraterij.</strong> Niets dat verbergt wat het doet, neemt wat niet van jou is, of lettertypen, afbeeldingen of code verspreidt zonder het recht daartoe.	<strong>Ni malware, ni piratage.</strong> Rien qui cache ce qu'il fait, prend ce qui n'est pas à vous, ou distribue polices, images ou code sans en avoir le droit.	<strong>Nada de malware ni piratería.</strong> Nada que oculte lo que hace, tome lo que no es tuyo o distribuya fuentes, imágenes o código sin derecho a ello.
+<strong>No spam.</strong> Share what you made where it fits, once; no ads, no referral links.	<strong>Fără spam.</strong> Arată ce ai făcut unde se potrivește, o singură dată; fără reclame, fără linkuri de recomandare.	<strong>Geen spam.</strong> Deel wat je maakte waar het past, één keer; geen advertenties, geen verwijzingslinks.	<strong>Pas de spam.</strong> Partagez ce que vous avez fait là où c'est pertinent, une fois ; pas de pub, pas de liens de parrainage.	<strong>Nada de spam.</strong> Comparte lo que hiciste donde encaje, una vez; sin anuncios ni enlaces de referidos.
+<strong>Security problems go privately to the maintainers</strong>, not into a public thread, so they can be fixed first.	<strong>Problemele de securitate merg în privat la mentenanți</strong>, nu într-o discuție publică, ca să poată fi reparate întâi.	<strong>Beveiligingsproblemen gaan privé naar de beheerders</strong>, niet in een openbare discussie, zodat ze eerst opgelost kunnen worden.	<strong>Les problèmes de sécurité vont en privé aux mainteneurs</strong>, pas dans un fil public, pour pouvoir être corrigés d'abord.	<strong>Los problemas de seguridad van en privado a los mantenedores</strong>, no a un hilo público, para que se puedan arreglar antes.
+Moderators may remove what breaks them, and remove whoever keeps breaking them.	Moderatorii pot elimina ce le încalcă și pe oricine le încalcă în continuare.	Moderators mogen verwijderen wat ze breekt, en wie ze blijft breken.	Les modérateurs peuvent retirer ce qui les enfreint, et quiconque continue à les enfreindre.	Los moderadores pueden quitar lo que las incumpla, y a quien siga incumpliéndolas.
+Make Aequalyn with us	Construiește Aequalyn cu noi	Maak Aequalyn met ons	Faites Aequalyn avec nous	Haz Aequalyn con nosotros
+Publish to the <a href="/market/">Market</a>, report what breaks, or send a pull request to any of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Publică în <a href="/market/">Market</a>, raportează ce se strică sau trimite un pull request oricăruia dintre <a href="https://github.com/Aequalyn" rel="noopener">depozite</a>.	Publiceer in de <a href="/market/">Market</a>, meld wat stukgaat, of stuur een pull request naar een van de <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Publiez dans le <a href="/market/">Market</a>, signalez ce qui casse, ou envoyez une pull request à l'un des <a href="https://github.com/Aequalyn" rel="noopener">dépôts</a>.	Publica en el <a href="/market/">Market</a>, informa de lo que falla o envía un pull request a cualquiera de los <a href="https://github.com/Aequalyn" rel="noopener">repositorios</a>.
+Get in touch	Ia legătura	Neem contact op	Nous contacter	Ponte en contacto
+Write to us	Scrie-ne	Schrijf ons	Écrivez-nous	Escríbenos
+For anything else, including privacy requests about this site.	Pentru orice altceva, inclusiv cereri privind confidențialitatea pe acest site.	Voor al het andere, ook privacyverzoeken over deze site.	Pour tout le reste, y compris les demandes de confidentialité concernant ce site.	Para todo lo demás, incluidas las solicitudes de privacidad sobre este sitio.
+Your name	Numele tău	Je naam	Votre nom	Tu nombre
+Your email	E-mailul tău	Je e-mailadres	Votre courriel	Tu correo
+Message	Mesaj	Bericht	Message	Mensaje
+Send	Trimite	Versturen	Envoyer	Enviar
+We use what you send only to answer you. See the <a href="/privacy/">privacy policy</a>.	Folosim ce trimiți doar ca să-ți răspundem. Vezi <a href="/privacy/">politica de confidențialitate</a>.	We gebruiken wat je stuurt alleen om je te antwoorden. Zie het <a href="/privacy/">privacybeleid</a>.	Nous n'utilisons ce que vous envoyez que pour vous répondre. Voir la <a href="/privacy/">politique de confidentialité</a>.	Solo usamos lo que envías para responderte. Consulta la <a href="/privacy/">política de privacidad</a>.
+Leave this empty	Lasă gol	Laat dit leeg	Laissez vide	Déjalo vacío
+A bug	O eroare	Een bug	Un bug	Un error
+Open an issue on the repository it belongs to; the desktop's own goes to aequalyn.	Deschide un issue în depozitul căruia îi aparține; cele ale desktopului merg la aequalyn.	Open een issue in de repository waar het bij hoort; die van het bureaublad gaan naar aequalyn.	Ouvrez une issue sur le dépôt concerné ; celles du bureau vont à aequalyn.	Abre un issue en el repositorio al que pertenece; los del escritorio van a aequalyn.
+Submission	Trimitere	Inzending	Soumission	Envío
+Publish, update or report an item through the Market's issue forms.	Publică, actualizează sau raportează un element prin formularele de issue ale Market-ului.	Publiceer, werk bij of meld een item via de issueformulieren van de Market.	Publiez, mettez à jour ou signalez un élément via les formulaires d'issue du Market.	Publica, actualiza o informa de un elemento con los formularios de issue del Market.
+Security	Securitate	Beveiliging	Sécurité	Seguridad
+Website	Site web	Website	Site web	Sitio web
+Who makes Aequalyn	Cine face Aequalyn	Wie Aequalyn maakt	Qui fait Aequalyn	Quién hace Aequalyn
+Aequalyn is made in the open by three people, with help from everyone who publishes to the Market or opens an issue.	Aequalyn e făcut la vedere de trei oameni, cu ajutorul tuturor celor care publică în Market sau deschid un issue.	Aequalyn wordt in de openheid gemaakt door drie mensen, met hulp van iedereen die in de Market publiceert of een issue opent.	Aequalyn est fait au grand jour par trois personnes, avec l'aide de tous ceux qui publient dans le Market ou ouvrent une issue.	Aequalyn lo hacen en abierto tres personas, con la ayuda de todos los que publican en el Market o abren un issue.
+Maintainer	Mentenant	Beheerder	Mainteneur	Mantenedor
+Member	Membru	Lid	Membre	Miembro
+GitHub profile	Profil GitHub	GitHub-profiel	Profil GitHub	Perfil de GitHub
+Want to help?	Vrei să ajuți?	Wil je helpen?	Envie d'aider ?	¿Quieres ayudar?
+Every part of Aequalyn is on GitHub, in the open.	Fiecare parte din Aequalyn e pe GitHub, la vedere.	Elk deel van Aequalyn staat open op GitHub.	Chaque partie d'Aequalyn est sur GitHub, au grand jour.	Cada parte de Aequalyn está en GitHub, en abierto.
+Quickshell shell	shell Quickshell	Quickshell-shell	shell Quickshell	shell Quickshell
+website	site web	website	site web	sitio web
+installer	instalator	installatie	installateur	instalador
+themes	teme	thema's	thèmes	temas
+core desktop	desktopul de bază	kernbureaublad	bureau de base	escritorio base
+ISO and live session	ISO și sesiunea live	ISO en live-sessie	ISO et session live	ISO y sesión live
+packages	pachete	pakketten	paquets	paquetes
+lock and login screens	ecrane de blocare și autentificare	vergrendel- en inlogschermen	écrans de verrouillage et de connexion	pantallas de bloqueo e inicio de sesión
+virtual machines	mașini virtuale	virtuele machines	machines virtuelles	máquinas virtuales
+tester	tester	tester	testeur	tester
+What changed in the desktop, its themes and the Market.	Ce s-a schimbat în desktop, în temele lui și în Market.	Wat er veranderde in het bureaublad, zijn thema's en de Market.	Ce qui a changé dans le bureau, ses thèmes et le Market.	Lo que cambió en el escritorio, sus temas y el Market.
+Releases, the installer, the sessions and the Market, as they happen. Search by word or pick a tag; every change is also in the commits of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Versiuni, instalatorul, sesiunile și Market-ul, pe măsură ce se întâmplă. Caută după cuvânt sau alege o etichetă; fiecare schimbare e și în commiturile <a href="https://github.com/Aequalyn" rel="noopener">depozitelor</a>.	Releases, de installatie, de sessies en de Market, terwijl het gebeurt. Zoek op woord of kies een tag; elke wijziging staat ook in de commits van de <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Les versions, l'installateur, les sessions et le Market, au fil de l'eau. Cherchez par mot ou choisissez une étiquette ; chaque changement est aussi dans les commits des <a href="https://github.com/Aequalyn" rel="noopener">dépôts</a>.	Versiones, el instalador, las sesiones y el Market, según ocurren. Busca por palabra o elige una etiqueta; cada cambio está también en los commits de los <a href="https://github.com/Aequalyn" rel="noopener">repositorios</a>.
+Search the news	Caută în noutăți	Zoek in het nieuws	Chercher dans les actualités	Buscar en las noticias
+Tags	Etichete	Tags	Étiquettes	Etiquetas
+Tag	Etichetă	Tag	Étiquette	Etiqueta
+No post matches. Try another word or tag.	Niciun articol nu se potrivește. Încearcă alt cuvânt sau altă etichetă.	Geen bericht komt overeen. Probeer een ander woord of een andere tag.	Aucun article ne correspond. Essayez un autre mot ou une autre étiquette.	Ninguna entrada coincide. Prueba otra palabra u otra etiqueta.
+Newer	Mai nou	Nieuwer	Plus récent	Más reciente
+Older	Mai vechi	Ouder	Plus ancien	Más antiguo
+Just landed	Tocmai a sosit	Net binnen	Tout juste arrivé	Recién llegado
+Nothing <span>here</span>.	Nimic <span>aici</span>.	Hier staat <span>niets</span>.	Rien <span>ici</span>.	Nada <span>aquí</span>.
+This page has moved, or it never was. Perhaps the Market has what you were after.	Această pagină s-a mutat sau n-a existat niciodată. Poate Market-ul are ce căutai.	Deze pagina is verhuisd, of heeft nooit bestaan. Misschien heeft de Market wat je zocht.	Cette page a déménagé, ou n'a jamais existé. Le Market a peut-être ce que vous cherchiez.	Esta página se ha movido o nunca existió. Quizá el Market tenga lo que buscabas.
+A faster installer: no NVIDIA compiling, one boot image	Un instalator mai rapid: fără compilarea NVIDIA, o singură imagine de pornire	Een snellere installatie: geen NVIDIA-compilatie, één opstartimage	Un installateur plus rapide : pas de compilation NVIDIA, une seule image de démarrage	Un instalador más rápido: sin compilar NVIDIA, una sola imagen de arranque
+The installer stopped compiling the NVIDIA driver, builds the boot image once instead of three times and takes no snapshots of a half-installed system.	Instalatorul nu mai compilează driverul NVIDIA, construiește imaginea de pornire o dată în loc de trei ori și nu face snapshot-uri unui sistem pe jumătate instalat.	De installatie compileert de NVIDIA-driver niet meer, bouwt de opstartimage één keer in plaats van drie keer en maakt geen snapshots van een half geïnstalleerd systeem.	L'installateur ne compile plus le pilote NVIDIA, construit l'image de démarrage une fois au lieu de trois et ne prend pas d'instantanés d'un système à moitié installé.	El instalador ya no compila el controlador de NVIDIA, construye la imagen de arranque una vez en lugar de tres y no toma instantáneas de un sistema a medio instalar.
+Legacy BIOS installs work, GNOME Boxes included	Instalările pe BIOS legacy funcționează, inclusiv GNOME Boxes	Installaties op legacy BIOS werken, GNOME Boxes inbegrepen	Les installations en BIOS legacy fonctionnent, GNOME Boxes compris	Las instalaciones en BIOS legacy funcionan, GNOME Boxes incluido
+A machine started in legacy BIOS mode now gets the small partition the Limine boot loader needs, so a whole-disk install finishes and boots.	Un calculator pornit în modul BIOS legacy primește acum mica partiție de care are nevoie bootloaderul Limine, deci o instalare pe tot discul se termină și pornește.	Een computer die in legacy BIOS-modus start krijgt nu de kleine partitie die de Limine-bootloader nodig heeft, dus een installatie op de hele schijf loopt af en start op.	Une machine démarrée en mode BIOS legacy reçoit maintenant la petite partition dont le chargeur Limine a besoin, donc une installation sur disque entier va au bout et démarre.	Un equipo arrancado en modo BIOS legacy recibe ahora la pequeña partición que necesita el gestor de arranque Limine, así que una instalación en todo el disco termina y arranca.
+Run Aequalyn in a virtual machine, for testing	Rulează Aequalyn într-o mașină virtuală, pentru teste	Draai Aequalyn in een virtuele machine, om te testen	Faites tourner Aequalyn dans une machine virtuelle, pour tester	Ejecuta Aequalyn en una máquina virtual, para probar
+GNOME Boxes, Oracle VirtualBox and VMware Workstation can now run the live ISO, the installer and the installed desktop, with each program&#x27;s guest tools set up by themselves.	GNOME Boxes, Oracle VirtualBox și VMware Workstation pot rula acum ISO-ul live, instalatorul și desktopul instalat, cu uneltele pentru oaspeți ale fiecărui program configurate singure.	GNOME Boxes, Oracle VirtualBox en VMware Workstation kunnen nu de live-ISO, de installatie en het geïnstalleerde bureaublad draaien, met de gasthulpmiddelen van elk programma vanzelf ingesteld.	GNOME Boxes, Oracle VirtualBox et VMware Workstation peuvent maintenant faire tourner l'ISO live, l'installateur et le bureau installé, avec les outils invités de chaque programme configurés d'eux-mêmes.	GNOME Boxes, Oracle VirtualBox y VMware Workstation pueden ejecutar ahora la ISO live, el instalador y el escritorio instalado, con las herramientas de invitado de cada programa configuradas solas.
+Local LLM joins the Market	Local LLM intră în Market	Local LLM komt naar de Market	Local LLM rejoint le Market	Local LLM llega al Market
+niri and labwc catch up: Alt + Tab, Screens and Plume	niri și labwc recuperează: Alt + Tab, Ecrane și Plume	niri en labwc halen in: Alt + Tab, Schermen en Plume	niri et labwc rattrapent leur retard : Alt + Tab, Écrans et Plume	niri y labwc se ponen al día: Alt + Tab, Pantallas y Plume
+The full window switcher, the Super + O screen manager and the Plume cursor effects now work in the niri and labwc sessions as they do on Hyprland.	Comutatorul complet de ferestre, managerul de ecrane Super + O și efectele de cursor Plume funcționează acum în sesiunile niri și labwc ca pe Hyprland.	De volledige vensterwisselaar, de schermbeheerder Super + O en de cursoreffecten van Plume werken nu in de niri- en labwc-sessies zoals op Hyprland.	Le sélecteur de fenêtres complet, le gestionnaire d'écrans Super + O et les effets de curseur Plume fonctionnent maintenant dans les sessions niri et labwc comme sur Hyprland.	El selector de ventanas completo, el gestor de pantallas Super + O y los efectos de cursor de Plume funcionan ahora en las sesiones de niri y labwc como en Hyprland.
+The Market opens	Market-ul se deschide	De Market gaat open	Le Market ouvre	Abre el Market
+The Market now has a home on the web: every plugin, theme, wallpaper, app, cursor and look, with a page of its own as soon as it is approved.	Market-ul are acum o casă pe web: fiecare plugin, temă, fundal, aplicație, cursor și aspect, cu propria pagină de îndată ce e aprobat.	De Market heeft nu een thuis op het web: elke plug-in, elk thema, elke achtergrond, app, cursor en look, met een eigen pagina zodra hij is goedgekeurd.	Le Market a désormais sa maison sur le web : chaque plugin, thème, fond d'écran, application, curseur et style, avec sa propre page dès qu'il est approuvé.	El Market tiene ahora su casa en la web: cada complemento, tema, fondo, aplicación, cursor y estilo, con su propia página en cuanto se aprueba.
+The website is on its way	Site-ul e pe drum	De website komt eraan	Le site arrive	El sitio web está en camino
+Thirty gradient themes, six metals and stones	Treizeci de teme în degrade, șase metale și pietre	Dertig verloopthema's, zes metalen en stenen	Trente thèmes en dégradé, six métaux et pierres	Treinta temas en degradado, seis metales y piedras
+Thirty gradient themes and gold, silver, bronze, ruby, emerald and platinum, each with a day variant, are built in and ready in the Store.	Treizeci de teme în degrade și aur, argint, bronz, rubin, smarald și platină, fiecare cu o variantă de zi, sunt integrate și gata în Magazin.	Dertig verloopthema's en goud, zilver, brons, robijn, smaragd en platina, elk met een dagvariant, zijn ingebouwd en klaar in de Store.	Trente thèmes en dégradé et or, argent, bronze, rubis, émeraude et platine, chacun avec une variante de jour, sont intégrés et prêts dans la Boutique.	Treinta temas en degradado y oro, plata, bronce, rubí, esmeralda y platino, cada uno con variante de día, vienen integrados y listos en la Tienda.
+aequalyn.com goes live, hardened	aequalyn.com e online, securizat	aequalyn.com gaat live, beveiligd	aequalyn.com est en ligne, renforcé	aequalyn.com ya está en línea, reforzado
+The website now lives at aequalyn.com, with a strict script policy, HTTPS everywhere and a deploy that only accepts signed uploads.	Site-ul stă acum la aequalyn.com, cu o politică strictă pentru scripturi, HTTPS peste tot și o publicare care acceptă doar încărcări semnate.	De website staat nu op aequalyn.com, met een strikt scriptbeleid, overal HTTPS en een uitrol die alleen ondertekende uploads aanneemt.	Le site vit maintenant sur aequalyn.com, avec une politique de scripts stricte, HTTPS partout et un déploiement qui n'accepte que des envois signés.	El sitio vive ahora en aequalyn.com, con una política de scripts estricta, HTTPS en todas partes y un despliegue que solo acepta subidas firmadas.
+The bar gets a bell with its own quick panel in every session, web apps open from the dock again, and the website moves to aequalyn.com.	Bara primește un clopoțel cu propriul panou rapid în fiecare sesiune, aplicațiile web se deschid din nou din dock, iar site-ul se mută pe aequalyn.com.	De balk krijgt een bel met een eigen snelpaneel in elke sessie, web-apps openen weer vanuit het dock, en de website verhuist naar aequalyn.com.	La barre gagne une cloche avec son propre panneau rapide dans chaque session, les applications web s'ouvrent de nouveau depuis le dock, et le site déménage sur aequalyn.com.	La barra gana una campana con su propio panel rápido en cada sesión, las aplicaciones web vuelven a abrirse desde el dock y el sitio se muda a aequalyn.com.
+The first numbered day of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.	Prima zi numerotată a Aequalyn: 33 de aranjamente de ferestre, o paletă luată din fundal pentru fiecare aplicație și selectorul de teme, fundaluri, bară și dock-uri.	De eerste genummerde dag van Aequalyn: 33 vensterindelingen, een palet uit de achtergrond voor elke app, en de kiezer voor thema's, achtergronden, de balk en de docks.	Le premier jour numéroté d'Aequalyn : 33 dispositions de fenêtres, une palette tirée du fond d'écran pour chaque application, et le sélecteur de thèmes, de fonds d'écran, de la barre et des docks.	El primer día numerado de Aequalyn: 33 disposiciones de ventanas, una paleta sacada del fondo para cada aplicación y el selector de temas, fondos, la barra y los docks.
+nightdevil00&#x27;s Local LLM plugin is in the Market: a chat window for the models you already run on your own machine with Ollama, llama.cpp or OpenCode.	Pluginul Local LLM al lui nightdevil00 e în Market: o fereastră de chat pentru modelele pe care le rulezi deja pe calculatorul tău cu Ollama, llama.cpp sau OpenCode.	De Local LLM-plug-in van nightdevil00 staat in de Market: een chatvenster voor de modellen die je al op je eigen computer draait met Ollama, llama.cpp of OpenCode.	Le plugin Local LLM de nightdevil00 est dans le Market : une fenêtre de discussion pour les modèles que vous faites déjà tourner sur votre machine avec Ollama, llama.cpp ou OpenCode.	El complemento Local LLM de nightdevil00 está en el Market: una ventana de chat para los modelos que ya ejecutas en tu equipo con Ollama, llama.cpp u OpenCode.
+Five games and five apps at once, each on a slot of its own, an on-screen keyboard and the controller as a mouse.	Cinci jocuri și cinci aplicații deodată, fiecare pe locul lui, o tastatură pe ecran și controllerul ca mouse.	Vijf games en vijf apps tegelijk, elk op een eigen plek, een schermtoetsenbord en de controller als muis.	Cinq jeux et cinq applications à la fois, chacun à sa place, un clavier à l'écran et la manette comme souris.	Cinco juegos y cinco aplicaciones a la vez, cada uno en su hueco, un teclado en pantalla y el mando como ratón.
+Switch to night	Treci pe noapte	Naar nacht	Passer en mode nuit	Cambiar a noche
+Switch to day	Treci pe zi	Naar dag	Passer en mode jour	Cambiar a día
+Copied to the clipboard	Copiat în clipboard	Gekopieerd naar het klembord	Copié dans le presse-papiers	Copiado al portapapeles
+Plugin	Plugin	Plug-in	Plugin	Complemento
+App	Aplicație	App	Application	Aplicación
+Cursor	Cursor	Cursor	Curseur	Cursor
+No preview	Fără previzualizare	Geen voorbeeld	Pas d'aperçu	Sin vista previa
+Rated %1 of 5 by %2	Notat cu %1 din 5 de %2	Beoordeeld met %1 van 5 door %2	Noté %1 sur 5 par %2	Valorado con %1 de 5 por %2
+Rated %1 of 5	Notat cu %1 din 5	Beoordeeld met %1 van 5	Noté %1 sur 5	Valorado con %1 de 5
+Hearts	Inimi	Hartjes	Cœurs	Corazones
+Copies of the install command	Copieri ale comenzii de instalare	Kopieën van de installatieopdracht	Copies de la commande d'installation	Copias del comando de instalación
+Views	Vizualizări	Weergaven	Vues	Vistas
+by %1	de %1	door %1	par %1	de %1
+Filmstrip, scroll sideways	Bandă, derulează lateral	Filmstrip, zijwaarts scrollen	Pellicule, faites défiler de côté	Tira, desplázate de lado
+Open its page	Deschide-i pagina	Open de pagina	Ouvrir sa page	Abrir su página
+Nothing matches yet.	Nimic nu se potrivește încă.	Nog niets komt overeen.	Rien ne correspond pour l'instant.	Aún no coincide nada.
+Publish the first one	Publică primul	Publiceer de eerste	Publiez le premier	Publica el primero
+Page %1	Pagina %1	Pagina %1	Page %1	Página %1
+Catalog updated %1	Catalog actualizat %1	Catalogus bijgewerkt %1	Catalogue mis à jour le %1	Catálogo actualizado el %1
+The catalog could not be loaded.	Catalogul nu s-a putut încărca.	De catalogus kon niet worden geladen.	Le catalogue n'a pas pu être chargé.	No se pudo cargar el catálogo.
+%1 rating	%1 notă	%1 beoordeling	%1 note	%1 valoración
+%1 ratings	%1 note	%1 beoordelingen	%1 notes	%1 valoraciones
+You gave it %1 star.	I-ai dat %1 stea.	Je gaf %1 ster.	Vous lui avez donné %1 étoile.	Le diste %1 estrella.
+You gave it %1 stars.	I-ai dat %1 stele.	Je gaf %1 sterren.	Vous lui avez donné %1 étoiles.	Le diste %1 estrellas.
+Nothing found for “%1”.	Nimic găsit pentru „%1”.	Niets gevonden voor “%1”.	Rien trouvé pour « %1 ».	No se encontró nada para «%1».
+Sending…	Se trimite…	Bezig met versturen…	Envoi…	Enviando…
+Thank you, your message is on its way.	Mulțumim, mesajul tău e pe drum.	Bedankt, je bericht is onderweg.	Merci, votre message est en route.	Gracias, tu mensaje va de camino.
+It could not be sent. Please try again later, or open an issue on GitHub.	Nu s-a putut trimite. Încearcă din nou mai târziu sau deschide un issue pe GitHub.	Het kon niet worden verstuurd. Probeer het later opnieuw, of open een issue op GitHub.	L'envoi a échoué. Réessayez plus tard, ou ouvrez une issue sur GitHub.	No se pudo enviar. Inténtalo más tarde o abre un issue en GitHub.
+Enlarged picture	Imagine mărită	Vergrote afbeelding	Image agrandie	Imagen ampliada
+Close	Închide	Sluiten	Fermer	Cerrar
+Colours from the wallpaper	Culori din fundal	Kleuren uit de achtergrond	Des couleurs tirées du fond d'écran	Colores del fondo
