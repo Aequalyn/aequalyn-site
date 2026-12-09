@@ -57,8 +57,10 @@ name (a `<details>`, so it works without a script).
 
 The tables are one row per text, separated by tabs: English, then Romanian, Dutch, French and
 Spanish. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
-row and can change its word order. A text with no row stays English; the news posts and the
-legal pages are English for now. The docs are in `src/i18n/docs.tsv`: every paragraph, list
+row and can change its word order. A text with no row stays English. The news posts' bodies and
+the privacy and terms pages are in `src/i18n/news.tsv`, the same way: a post or a legal text
+whose English changes shows in English until its row is updated, and the translated legal pages
+say that the English text prevails. The docs are in `src/i18n/docs.tsv`: every paragraph, list
 item, table cell and heading of the docs pages as the built page has it (links and code kept),
 plus each heading as plain text for the "On this page" list. The docs are made from the
 repositories' own files, so a paragraph whose English changes there shows in English until its
