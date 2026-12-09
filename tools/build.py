@@ -483,7 +483,7 @@ def docs_page(pg, man, pages, n):
   <button class="btn docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">{ICONS["menu"]} {e(pg["section"])}</button>
   {docs_sidebar(man, pages, pg["slug"])}
   <article class="docs-main">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / {e(pg["section"])}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> / <span>{e(pg["section"])}</span></nav>
     <h1>{e(pg["title"])}</h1>
     <div class="docs-body">{body}</div>
     <footer class="docs-foot">
