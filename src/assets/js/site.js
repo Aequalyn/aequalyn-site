@@ -176,6 +176,8 @@
     burger?.addEventListener("click", e => { e.stopPropagation(); const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o)); });
     // the phone menu closes on a tap outside it, and on a link in it (one to this page, too)
     document.addEventListener("click", e => { if (!e.target.closest(".nav")) closeMenu(); });
+    // the phone's language list closes on a tap outside it
+    document.addEventListener("click", e => { $$(".lang-menu[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); }); });
     $$(".nav-links a").forEach(a => a.addEventListener("click", closeMenu));
     $$(".nav-drop > button").forEach(b => b.addEventListener("click", () => {
       const o = b.parentElement.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); }));

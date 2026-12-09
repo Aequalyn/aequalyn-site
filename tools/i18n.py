@@ -138,13 +138,20 @@ def relink(doc: str, lang: str, base_url: str) -> str:
 
 
 def switcher(path: str, lang: str) -> str:
-    """the language links for the page at `path` (its English path), `lang` marked"""
-    links = []
-    for code in LANGS:
+    """the language links for the page at `path` (its English path), `lang` marked: a row of
+    codes in the bar, and on a phone a list that opens from the current one (a <details>:
+    it works without a script; site.js closes it on a tap outside)"""
+    def link(code, label):
         url = path if code == "en" else f"/{code}{path}"
         cur = ' aria-current="true"' if code == lang else ""
-        links.append(f'<a href="{url}" data-lang="{code}" hreflang="{code}" lang="{code}"{cur} title="{NAMES[code]}">{code.upper()}</a>')
-    return f'<div class="lang-switch" role="navigation" aria-label="Language">{"".join(links)}</div>'
+        return f'<a href="{url}" data-lang="{code}" hreflang="{code}" lang="{code}"{cur} title="{NAMES[code]}">{label}</a>'
+    row = "".join(link(c, c.upper()) for c in LANGS)
+    names = "".join(link(c, f'<b>{c.upper()}</b>{NAMES[c]}') for c in LANGS)
+    chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    return ('<div class="lang-switch" role="navigation" aria-label="Language">'
+            f'<span class="lang-row">{row}</span>'
+            f'<details class="lang-menu"><summary aria-label="Language: {NAMES[lang]}">{lang.upper()}{chevron}</summary>'
+            f'<div class="lang-list">{names}</div></details></div>')
 
 
 def head_bits(path: str, lang: str, base_url: str) -> str:

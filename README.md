@@ -51,7 +51,9 @@ The site speaks English, Romanian, Dutch, French and Spanish. English is built a
 before; `tools/i18n.py` then writes every page again under `/ro/`, `/nl/`, `/fr/` and `/es/`
 from the English one: the texts found in `src/i18n/*.tsv` are put in that language, links to
 the site's pages stay in its folder, and `<html lang>`, the canonical address and the
-hreflang links name it. The language codes in the bar (EN RO NL FR ES) move between them.
+hreflang links name it. The language codes in the bar (EN RO NL FR ES) move between them; on
+a phone they are one button with the current code that opens a list of the five languages by
+name (a `<details>`, so it works without a script).
 
 The tables are one row per text, separated by tabs: English, then Romanian, Dutch, French and
 Spanish. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
