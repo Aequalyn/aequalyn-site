@@ -1,6 +1,7 @@
-Aequalyn numbers each day of work, 0.0.1, 0.0.2 and so on, until the 0.1.0 release, with a
-changelog for every day. 0.0.1 is where that count starts, and it already had the shape of
-the desktop.
+Aequalyn's versions are A.B.C.D-N: C moves for new features, D for bug fixes and -N for small
+changes such as wording or a rebuild ([the versioning guide](https://github.com/Aequalyn/aequalyn/blob/main/VERSIONING.md)).
+The versions before 0.1.0.0, the first release, are read back from the history, one for each
+batch of work. 0.0.1.0 is where that count starts, and it already had the shape of the desktop.
 
 ## What was there on day one
 
@@ -14,4 +15,4 @@ the desktop.
   hardware detection.
 
 Since then it has grown the niri, labwc and gaming sessions, the Store and the Market, the
-installer and the ISO. `aequalyn-update` keeps every system on the newest day.
+installer and the ISO. `aequalyn-update` keeps every system on the newest version.

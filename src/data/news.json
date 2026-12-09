@@ -103,8 +103,8 @@
     {
       "date": "2026-11-12",
       "slug": "aequalyn-0-0-1",
-      "title": "0.0.1: where Aequalyn starts counting",
-      "body": "The first numbered day of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.",
+      "title": "0.0.1.0: where Aequalyn starts counting",
+      "body": "The first version of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.",
       "tags": ["release", "themes", "shell"],
       "link": "/docs/updating/"
     }
