@@ -57,8 +57,12 @@ name (a `<details>`, so it works without a script).
 
 The tables are one row per text, separated by tabs: English, then Romanian, Dutch, French and
 Spanish. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
-row and can change its word order. A text with no row stays English; long pages (the docs, the
-news posts and the legal pages) are English for now. `%1`, `%2` stand for what a script puts
+row and can change its word order. A text with no row stays English; the news posts and the
+legal pages are English for now. The docs are in `src/i18n/docs.tsv`: every paragraph, list
+item, table cell and heading of the docs pages as the built page has it (links and code kept),
+plus each heading as plain text for the "On this page" list. The docs are made from the
+repositories' own files, so a paragraph whose English changes there shows in English until its
+row is updated. `%1`, `%2` stand for what a script puts
 in. The scripts' own texts are listed in `src/i18n/js-keys.json` and reach them as
 `window.AE_T` (from `/assets/js/lang-<lang>.js`, a file because the site's Content-Security-Policy allows no inline script), with the language's folder in `window.AE_BASE`: a script that writes a link to
 a page puts `AE_BASE` in front of it. The build stops on a bad row (a missing language, an
