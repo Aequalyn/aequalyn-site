@@ -378,7 +378,7 @@ def news_page(posts, n, news):
         cards = "".join(f'<a class="card" href="{p["url"]}"><small>{e(p["date"])}</small>{e(p["title"])}</a>' for p in rel_posts)
         related = f'<section class="news-related"><h2>More like this</h2><div class="grid-3">{cards}</div></section>'
     chips = f'<div class="tags">{news_chips(news, it["tags"])}</div>' if it["tags"] else ""
-    byline = f' · {e(it["author"])}' if it.get("author") else ""
+    byline = f' · <span>{e(it["author"])}</span>' if it.get("author") else ""
     body = it["html"].replace("{", "&#123;").replace("}", "&#125;")
     lead = e(it["body"]).replace("{", "&#123;").replace("}", "&#125;")
     title = e(it["title"]).replace("{", "&#123;").replace("}", "&#125;")
