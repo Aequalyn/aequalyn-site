@@ -476,8 +476,8 @@ def docs_page(pg, man, pages, n):
     toc = "".join(f'<li class="l{lvl}"><a href="#{hid}">{e(txt)}</a></li>' for lvl, hid, txt in pg["toc"])
     srcs = " · ".join(f'<a href="{e(s["url"])}" rel="noopener">{e(s["repo"])}/{e(s["path"])}</a>' for s in pg["sources"])
     edit = pg["sources"][0]["url"].replace("/blob/", "/edit/") if pg["sources"] else ""
-    pn = (f'<a class="card" href="/docs/{prev["slug"]}/"><small>Previous</small>{e(prev["title"])}</a>' if prev else "<span></span>") + \
-         (f'<a class="card next" href="/docs/{nxt["slug"]}/"><small>Next</small>{e(nxt["title"])}</a>' if nxt else "")
+    pn = (f'<a class="card" href="/docs/{prev["slug"]}/"><small>Previous</small><span>{e(prev["title"])}</span></a>' if prev else "<span></span>") + \
+         (f'<a class="card next" href="/docs/{nxt["slug"]}/"><small>Next</small><span>{e(nxt["title"])}</span></a>' if nxt else "")
     body = pg["html"].replace("{", "&#123;").replace("}", "&#125;")
     return f"""<div class="wrap docs">
   <button class="btn docs-menu" type="button" aria-expanded="false" aria-controls="docs-side">{ICONS["menu"]} {e(pg["section"])}</button>
@@ -487,7 +487,7 @@ def docs_page(pg, man, pages, n):
     <h1>{e(pg["title"])}</h1>
     <div class="docs-body">{body}</div>
     <footer class="docs-foot">
-      {f'<p class="muted">From {srcs}. Something wrong? <a href="{e(edit)}" rel="noopener">Edit it on GitHub</a>.</p>' if srcs else ""}
+      {f'<p class="muted"><span>From</span> {srcs}. <span>Something wrong?</span> <a href="{e(edit)}" rel="noopener">Edit it on GitHub</a>.</p>' if srcs else ""}
       <div class="docs-pn">{pn}</div>
     </footer>
   </article>
