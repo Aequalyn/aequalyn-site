@@ -16,6 +16,14 @@
   },
   "items": [
     {
+      "date": "2026-12-09",
+      "slug": "five-languages",
+      "title": "Aequalyn speaks Romanian, Dutch, French and Spanish",
+      "body": "The desktop, the installer and this website are now in Romanian, Dutch, French and Spanish as well as English, and every text fits in each of them.",
+      "tags": ["shell", "installer", "website"],
+      "link": "/docs/updating/"
+    },
+    {
       "date": "2026-12-06",
       "slug": "virtual-machines",
       "title": "Run Aequalyn in a virtual machine, for testing",
