@@ -375,6 +375,13 @@
       "icon": "bug",
       "pages": [
         {
+          "slug": "faq",
+          "title": "Frequently asked questions",
+          "parts": [
+            "aequalyn-shell:FAQ.md"
+          ]
+        },
+        {
           "slug": "help",
           "title": "Getting help",
           "parts": [
