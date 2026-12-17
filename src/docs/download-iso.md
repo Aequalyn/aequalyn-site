@@ -1,9 +1,13 @@
 # Download and re-assemble the ISO
 
-The Aequalyn ISO is **~8 GiB**, and GitHub Releases cap **each file at 2 GiB**.
-So it isn't shipped as one download. On the
-[aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases)
-the ISO is **split into 5 raw parts** of 1900 MiB or less, plus a checksum:
+ISOs are published on the
+[aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases).
+**While that page lists none, build one** on any Arch system, with the newest code:
+see [Build the ISO](/docs/build-iso/).
+
+The ISO is **~8 GiB**, and GitHub Releases cap **each file at 2 GiB**, so it isn't
+shipped as one download. It is **split into raw parts** of 1900 MiB or less (5 of them
+at this size), plus a checksum:
 
 ```
 aequalyn-YYYY.MM.DD-x86_64.iso.001

@@ -64,6 +64,13 @@
           "parts": [
             "aequalyn:README.md#Updating and migrations"
           ]
+        },
+        {
+          "slug": "boot",
+          "title": "Starting fast",
+          "parts": [
+            "aequalyn:docs/boot.md"
+          ]
         }
       ]
     },
@@ -266,9 +273,7 @@
           "slug": "login-screens",
           "title": "Login screens",
           "parts": [
-            "aequalyn-lockscreens:README.md#_intro",
-            "aequalyn-lockscreens:README.md#Themes",
-            "aequalyn-lockscreens:README.md#Installation"
+            "aequalyn:docs/login-screens.md"
           ]
         }
       ]
