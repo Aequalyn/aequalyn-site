@@ -16,6 +16,14 @@
   },
   "items": [
     {
+      "date": "2026-12-17",
+      "slug": "aequalyn-0-1-0-0",
+      "title": "Aequalyn 0.1.0.0, the first release",
+      "body": "Three compositors, 34 pages of settings, 95 themes, 48 plugins, a reviewed Market, VPNs, ten login screens of its own and a faster start: everything in the first Aequalyn that stands still.",
+      "tags": ["release", "shell", "sessions", "installer", "themes", "market", "security"],
+      "link": "/docs/updating/"
+    },
+    {
       "date": "2026-12-09",
       "slug": "five-languages",
       "title": "Aequalyn speaks Romanian, Dutch, French and Spanish",
