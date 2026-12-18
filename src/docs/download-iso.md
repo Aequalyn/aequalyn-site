@@ -1,30 +1,32 @@
 # Download and re-assemble the ISO
 
-ISOs are published on the
-[aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases).
-**While that page lists none, build one** on any Arch system, with the newest code:
-see [Build the ISO](/docs/build-iso/).
+The ISO of each release is on the
+[aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases), under the
+release's own name and named after it: **v0.1.0.0**, `aequalyn-0.1.0.0-x86_64.iso`, for
+Aequalyn 0.1.0.0. An ISO you [build yourself](/docs/build-iso/) is named after the day it was
+built instead, like `aequalyn-2026.12.18-x86_64.iso`.
 
-The ISO is **~8 GiB**, and GitHub Releases cap **each file at 2 GiB**, so it isn't
-shipped as one download. It is **split into raw parts** of 1900 MiB or less (5 of them
+The ISO is **about 6.3 GiB**, and GitHub Releases cap **each file at 2 GiB**, so it isn't
+shipped as one download. It is **split into raw parts** of 1900 MiB or less (4 of them
 at this size), plus a checksum:
 
 ```
-aequalyn-YYYY.MM.DD-x86_64.iso.001
-aequalyn-YYYY.MM.DD-x86_64.iso.002
-aequalyn-YYYY.MM.DD-x86_64.iso.003
-aequalyn-YYYY.MM.DD-x86_64.iso.004
-aequalyn-YYYY.MM.DD-x86_64.iso.005
-aequalyn-YYYY.MM.DD-x86_64.iso.sha256      (SHA-256 checksum; a GPG .sig may also be attached)
+aequalyn-0.1.0.0-x86_64.iso.001
+aequalyn-0.1.0.0-x86_64.iso.002
+aequalyn-0.1.0.0-x86_64.iso.003
+aequalyn-0.1.0.0-x86_64.iso.004
+aequalyn-0.1.0.0-x86_64.iso.sha256      (SHA-256 checksum; a GPG .sig may also be attached)
 ```
 
-## What the `.001 … .005` parts are — read this first
+Download **every** `.0xx` part the release has, and the `.sha256`. The commands below join
+however many parts there are; for another release, put its version where they say `0.1.0.0`.
 
-These are **raw byte ranges** of the original `.iso`, split with 7-Zip
-*Split file* (or `split`). They are **not** five separate `.zip` files, and
-**each part cannot be extracted on its own**. You **concatenate them back in
-order** to get the original ISO byte-for-byte. Nothing is renamed or removed;
-just put all five in one folder and keep their names.
+## What the `.001`, `.002` … parts are — read this first
+
+These are **raw byte ranges** of the original `.iso`, cut with `split`. They are **not**
+separate `.zip` files, and **each part cannot be extracted on its own**. You **concatenate
+them back in order** to get the original ISO byte-for-byte. Nothing is renamed or removed;
+just put them all in one folder and keep their names.
 
 > **WinRAR / WinZip / 7-Zip — what each can do.**
 > **7-Zip** (free, Windows + Linux) can both split and re-combine raw `.001`
@@ -37,63 +39,54 @@ just put all five in one folder and keep their names.
 > You don't strictly need any archiver at all — Windows `copy /b` and
 > Linux/macOS `cat` are enough.
 
-## Windows
+## On Windows
 
-Download all five `.001 … .005` parts into the **same folder**, then in that
-folder:
+Download all the parts into the **same folder**, then in that folder:
 
-### A. No extra software (Command Prompt)
-
-```bat
-copy /b aequalyn-2026.11.26-x86_64.iso.001 + aequalyn-2026.11.26-x86_64.iso.002 + aequalyn-2026.11.26-x86_64.iso.003 + aequalyn-2026.11.26-x86_64.iso.004 + aequalyn-2026.11.26-x86_64.iso.005 aequalyn-2026.11.26-x86_64.iso
-```
-
-`/b` = binary mode; parts are joined **in order** (`.001`, `.002`, `.003`,
-`.004`, `.005`). The `.iso` is created next to the parts.
-
-### B. No extra software (PowerShell)
+### A. No extra software (PowerShell)
 
 ```powershell
-$name = "aequalyn-2026.11.26-x86_64.iso"
+$name = "aequalyn-0.1.0.0-x86_64.iso"
 $out = [System.IO.File]::Create("$PWD\$name")
-1..5 | ForEach-Object {
-  $in = [System.IO.File]::OpenRead("$PWD\$name.{0:000}" -f $_); $in.CopyTo($out); $in.Dispose()
+Get-ChildItem "$name.[0-9][0-9][0-9]" | Sort-Object Name | ForEach-Object {
+  $in = [System.IO.File]::OpenRead($_.FullName); $in.CopyTo($out); $in.Dispose()
 }
 $out.Close()
 ```
 
+The parts are joined **in order** (`.001`, `.002`, …), and the `.iso` is created next to them.
+
+### B. No extra software (Command Prompt)
+
+```bat
+copy /b aequalyn-0.1.0.0-x86_64.iso.001 + aequalyn-0.1.0.0-x86_64.iso.002 + aequalyn-0.1.0.0-x86_64.iso.003 + aequalyn-0.1.0.0-x86_64.iso.004 aequalyn-0.1.0.0-x86_64.iso
+```
+
+`/b` = binary mode. Name every part, in order: add `+ ….005` if the release has five.
+
 ### C. 7-Zip (if installed)
 
 *Tools → Combine files*, select `…iso.001`, output `aequalyn-…-x86_64.iso`.
-Or use 7-Zip to split yourself: `7z a -v1900m out.7z aequalyn.iso` makes
-`.7z.001…` archive volumes instead, which **7-Zip extracts** directly (a
-different format from these raw `.001` parts).
 
 ### Verify
 
-```bat
-CertUtil -hashfile aequalyn-2026.11.26-x86_64.iso SHA256
+```powershell
+Get-FileHash aequalyn-0.1.0.0-x86_64.iso -Algorithm SHA256
 ```
-or in PowerShell `Get-FileHash aequalyn-2026.11.26-x86_64.iso -Algorithm SHA256`,
-and compare with `aequalyn-2026.11.26-x86_64.iso.sha256`. If a GPG `.sig` is
-attached, `gpg --verify aequalyn-…-x86_64.iso.sig aequalyn-…-x86_64.iso`.
+or in Command Prompt `CertUtil -hashfile aequalyn-0.1.0.0-x86_64.iso SHA256`, and compare
+with the number in `aequalyn-0.1.0.0-x86_64.iso.sha256`. If a GPG `.sig` is attached,
+`gpg --verify aequalyn-…-x86_64.iso.sig aequalyn-…-x86_64.iso`.
 
 ## Linux / macOS
 
 ```sh
 cd ~/Downloads
-# concatenate in order; do not glob blindly past .005
-cat aequalyn-2026.11.26-x86_64.iso.001 aequalyn-2026.11.26-x86_64.iso.002 \
-    aequalyn-2026.11.26-x86_64.iso.003 aequalyn-2026.11.26-x86_64.iso.004 \
-    aequalyn-2026.11.26-x86_64.iso.005 \
-    > aequalyn-2026.11.26-x86_64.iso
-sha256sum -c aequalyn-2026.11.26-x86_64.iso.sha256      # must print "OK"
-# optional signature check
-gpg --verify aequalyn-2026.11.26-x86_64.iso.sig aequalyn-2026.11.26-x86_64.iso
+name=aequalyn-0.1.0.0-x86_64.iso
+cat "$name".[0-9][0-9][0-9] > "$name"     # the shell lists the parts in order
+sha256sum -c "$name.sha256"                # must print "OK"; on macOS: shasum -a 256 -c "$name.sha256"
+# optional signature check, when a .sig is attached
+gpg --verify "$name.sig" "$name"
 ```
-
-7-Zip on Linux can also `7z x` a 7-Zip-volume set, but for raw `.001` parts
-`cat` (above) is what reassembles the ISO.
 
 ## Then
 
