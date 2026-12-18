@@ -133,8 +133,8 @@ The desktop alone has some 4,900 translated texts.
 - **On edge and want this version:** set the channel to Stable on the same page. Your settings go
   back to how they were when you left it.
 - **On Arch Linux:** [install it on your system](/docs/existing-system/).
-- **From a USB stick:** a ready-made ISO of this version is not up yet. Until then you can
-  [build one](/docs/build-iso/).
+- **From a USB stick:** [the ISO of 0.1.0.0](https://github.com/Aequalyn/aequalyn-iso/releases/tag/v0.1.0.0),
+  `aequalyn-0.1.0.0-x86_64.iso` in four parts; [how to put it together](/docs/download-iso/).
 
 ## What we know
 
