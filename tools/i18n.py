@@ -76,14 +76,21 @@ def translate(doc: str, lang: str, cat: dict, js_keys: set) -> str:
     def block(m):
         tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
         k = _key_of(inner)
-        return f"<{tag}{attrs}>{norm[k]}</{tag}>" if k and k in norm else m.group(0)
+        if not (k and k in norm):
+            return m.group(0)
+        # a translated heading is marked, so the pass over bare text below leaves it alone: a
+        # word it keeps as in English ("Windows") is not taken for a text of the same spelling
+        # ("Windows", the group of pages). In paragraphs that second pass stays wanted: it puts
+        # a label of the desktop (<strong>Desktop</strong>) in the words the translated desktop shows.
+        mark = ("\x02", "\x03") if tag in ("h1", "h2", "h3", "h4") else ("", "")
+        return f"<{tag}{attrs}>{mark[0]}{norm[k]}{mark[1]}</{tag}>"
 
     # whole contents first: a heading, a paragraph with its links, a list item
     for _ in range(2):
         doc = pat.sub(block, doc)
 
     # bare pieces of text between tags, outside scripts and styles
-    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<pre\b.*?</pre>|<code\b.*?</code>)", doc, flags=re.S)
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<pre\b.*?</pre>|<code\b.*?</code>|\x02.*?\x03)", doc, flags=re.S)
     for i in range(0, len(parts), 2):
         def text(m):
             raw = m.group(1)
@@ -94,7 +101,7 @@ def translate(doc: str, lang: str, cat: dict, js_keys: set) -> str:
                 return ">" + lead + norm[k] + trail + "<"
             return m.group(0)
         parts[i] = re.sub(r">([^<>]+)<", text, parts[i])
-    doc = "".join(parts)
+    doc = "".join(parts).replace("\x02", "").replace("\x03", "")
 
     # attributes a reader meets
     def attr(m):
