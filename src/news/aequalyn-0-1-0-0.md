@@ -120,6 +120,7 @@ The desktop alone has some 4,900 translated texts.
 
 - JetBrains apps such as CLion and IntelliJ IDEA open at the right size.
 - Docks come back after the computer sleeps or the screens change.
+- An app picked from a dock's + button is pinned to it again.
 - Panels close when you click beside them.
 - The password window takes your typing at once.
 - Updates keep the configuration files you changed, and renew the ones you never touched.
