@@ -9,7 +9,7 @@
 # the password as plain text, is used only when FTP_ALLOW_PLAIN is "yes".
 #
 # What lives only on the host is never uploaded, overwritten or deleted: the counters' store,
-# its salt, the contact form's rate file and its config.php. Everything else in FTP_DIR is
+# its salt, the contact form's rate file, its config.php and the ISO (iso/). Everything else in FTP_DIR is
 # made the same as <dir> (files that are no longer built are removed).
 set -euo pipefail
 SRC=${1:?usage: deploy-ftp.sh <built site dir>}
@@ -58,6 +58,6 @@ lftp -c "$COMMON $SET open --env-password -u '$FTP_USERNAME' '$URL'; \
   mirror --reverse --delete --verbose=1 --parallel=4 \
     --exclude-glob .git* \
     --exclude '^api/data/stats\.json$' --exclude '^api/data/salt\.txt$' \
-    --exclude '^api/data/contact-rate\.json$' --exclude '^api/config\.php$' \
+    --exclude '^api/data/contact-rate\.json$' --exclude '^api/config\.php$' --exclude '^iso/' \
     '$SRC' '$DIR'"
 echo "done"

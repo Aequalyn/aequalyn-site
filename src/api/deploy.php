@@ -9,7 +9,7 @@
 //
 // A batch is taken only with a valid signature, signed in the last WINDOW seconds and newer than
 // the last batch taken (a recorded request can't be sent again), within the size limits. Paths
-// are checked one by one; what lives only on the host (config.php, the counters' data) is never
+// are checked one by one; what lives only on the host (config.php, the counters' data, the ISO) is never
 // written or deleted. The last batch holds .deploy-manifest.json, the list of every file of the
 // site: files an earlier deploy put here and the site no longer has are then removed; nothing
 // else is ever deleted. Without a deploy_key in config.php this answers "not found".
@@ -36,7 +36,7 @@ function valid_path(string $p): bool {
 }
 // what lives only on the host: never written or deleted by a deploy
 function host_only(string $p): bool {
-    return $p === 'api/config.php' || (bool) preg_match('#^api/data/[^/]+\.(json|txt)$#', $p)
+    return $p === 'api/config.php' || str_starts_with($p, 'iso/') || (bool) preg_match('#^api/data/[^/]+\.(json|txt)$#', $p)
         || str_starts_with(basename($p), '.deploy-');
 }
 

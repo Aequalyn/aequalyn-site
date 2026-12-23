@@ -1,0 +1,35 @@
+# Put the newest released ISO on the host as one file: https://aequalyn.com/iso/latest
+#
+# Takes the parts of aequalyn-iso's latest release, joins and checks them, and sends the ISO to
+# src/api/iso.php in signed chunks (tools/host-iso.py). The one before it is removed from the host;
+# GitHub keeps every release. When the host has the newest one already, nothing is sent.
+#
+# Runs by hand (Actions, The ISO on the host, Run workflow), and twice a day once the repository
+# variable ISO_ON_HOST is "yes". It uses the same DEPLOY_KEY secret as the site's deploy.
+#   variable ISO_URL   the receiver's address (default: site.json's url + /api/iso.php)
+name: The ISO on the host
+on:
+  schedule:
+    - cron: "43 5,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iso
+  cancel-in-progress: false
+jobs:
+  iso:
+    if: github.event_name == 'workflow_dispatch' || vars.ISO_ON_HOST == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Send it, unless the host has it
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ISO_URL: ${{ vars.ISO_URL }}
+        run: python3 -u tools/host-iso.py --work "$RUNNER_TEMP"

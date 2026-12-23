@@ -25,7 +25,7 @@ from pathlib import Path
 
 LANGS = ["en", "ro", "nl", "fr", "es"]
 NAMES = {"en": "English", "ro": "Română", "nl": "Nederlands", "fr": "Français", "es": "Español"}
-SHARED = ("/assets/", "/data/", "/api/", "/robots.txt", "/sitemap.xml")
+SHARED = ("/assets/", "/data/", "/api/", "/iso/", "/robots.txt", "/sitemap.xml")
 # elements whose whole content may be one text (with its inline links and emphasis)
 BLOCKS = "h1|h2|h3|h4|p|li|dt|dd|figcaption|label|button|small|span|th|td|summary|a|b|strong|em|option|title|legend|blockquote"
 ATTRS = ("aria-label", "placeholder", "title", "alt", "data-tip")
