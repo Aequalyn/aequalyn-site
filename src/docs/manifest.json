@@ -32,7 +32,7 @@
         },
         {
           "slug": "download-iso",
-          "title": "Download and re-assemble the ISO",
+          "title": "Download the ISO",
           "parts": [
             "local:download-iso.md"
           ]

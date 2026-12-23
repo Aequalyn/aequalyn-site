@@ -1,4 +1,32 @@
-# Download and re-assemble the ISO
+# Download the ISO
+
+**[Download the newest ISO](/iso/latest)**, about 6.3 GiB: one file, straight from aequalyn.com,
+with nothing to join. Its checksum is [here](/iso/latest.sha256).
+
+`https://aequalyn.com/iso/latest` always leads to the newest release. If aequalyn.com doesn't
+have it at the moment, it leads to that release on GitHub instead. Only the newest ISO is kept
+here; every release, the newest included, is on GitHub [in parts](#from-github-in-parts).
+
+## Check the download
+
+With the ISO and its `.sha256` in the same folder, on Linux:
+
+```sh
+cd ~/Downloads
+# must print "OK"; on macOS: shasum -a 256 -c
+sha256sum -c aequalyn-*-x86_64.iso.sha256
+```
+
+On Windows, in PowerShell, compare the two numbers this prints:
+
+```powershell
+Get-FileHash aequalyn-*-x86_64.iso -Algorithm SHA256
+Get-Content aequalyn-*-x86_64.iso.sha256
+```
+
+Then write it to a USB stick, as [below](#then).
+
+## From GitHub, in parts
 
 The ISO of each release is on the
 [aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases), under the

@@ -39,6 +39,7 @@ Aequalyn · an Arch Linux desktop coloured by your wallpaper	Aequalyn · un desk
 A desktop that <span>wears your wallpaper</span>.	Un desktop care <span>poartă fundalul tău</span>.	Een bureaublad dat <span>je achtergrond draagt</span>.	Un bureau qui <span>porte votre fond d'écran</span>.	Un escritorio que <span>viste tu fondo</span>.
 An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.	O distribuție Arch Linux pe un singur ISO, cu tot desktopul în ea: o bară cu formă și până la șaisprezece dock-uri, un centru de control, un Magazin, treizeci și opt de aranjamente de ferestre și o consolă pentru jocuri, pe Hyprland, niri sau labwc, toate colorate de imaginea din spatele lor.	Een Arch Linux-distributie op één ISO, met het hele bureaublad erin: een gevormde balk en tot zestien docks, een configuratiecentrum, een Store, achtendertig vensterindelingen en een console voor games, op Hyprland, niri of labwc, allemaal gekleurd door de afbeelding erachter.	Une distribution Arch Linux sur un seul ISO, avec tout le bureau dedans : une barre façonnée et jusqu'à seize docks, un centre de contrôle, une Boutique, trente-huit dispositions de fenêtres et une console de jeu, sur Hyprland, niri ou labwc, le tout coloré par l'image derrière.	Una distribución Arch Linux en una sola ISO, con todo el escritorio dentro: una barra con forma y hasta dieciséis docks, un centro de control, una Tienda, treinta y ocho disposiciones de ventanas y una consola para juegos, sobre Hyprland, niri o labwc, todo coloreado por la imagen de detrás.
 Download the ISO	Descarcă ISO-ul	De ISO downloaden	Télécharger l'ISO	Descargar la ISO
+Check it and write it to a USB stick	Verifică-l și scrie-l pe un stick USB	Controleer hem en zet hem op een usb-stick	La vérifier et l'écrire sur une clé USB	Compruébala y grábala en una memoria USB
 Browse the Market	Răsfoiește Market-ul	Door de Market bladeren	Parcourir le Market	Explorar el Market
 themes, night and day	teme, de zi și de noapte	thema's, dag en nacht	thèmes, de jour et de nuit	temas, de día y de noche
 window layouts	aranjamente de ferestre	vensterindelingen	dispositions de fenêtres	disposiciones de ventanas
@@ -128,7 +129,6 @@ Build and contribute	Construiește și contribuie	Bouwen en bijdragen	Construire
 Introduction	Introducere	Inleiding	Introduction	Introducción
 Install from the ISO	Instalare de pe ISO	Installeren vanaf de ISO	Installer depuis l'ISO	Instalar desde la ISO
 On an existing Arch system	Pe un sistem Arch existent	Op een bestaand Arch-systeem	Sur un système Arch existant	En un sistema Arch existente
-Download and re-assemble the ISO	Descarcă și reasamblează ISO-ul	De ISO downloaden en weer samenvoegen	Télécharger et réassembler l'ISO	Descargar y volver a montar la ISO
 Virtual machines	Mașini virtuale	Virtuele machines	Machines virtuelles	Máquinas virtuales
 The live session	Sesiunea live	De live-sessie	La session live	La sesión live
 Updating	Actualizare	Bijwerken	Mise à jour	Actualizar

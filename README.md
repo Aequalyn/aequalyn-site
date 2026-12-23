@@ -17,7 +17,7 @@ aequalyn-market  ── an item is approved ──▶  db/market.json   (the cat
                                                    public/  ──▶  the web host
 ```
 
-The site is static HTML, CSS and JavaScript, plus two small PHP scripts on the host: one
+The site is static HTML, CSS and JavaScript, plus a few small PHP scripts on the host: one
 for the counters (views, hearts, copies of an install command, star ratings) and one for
 the contact form. No database.
 
@@ -116,6 +116,21 @@ unencrypted FTP unless the variable `FTP_ALLOW_PLAIN` is `yes`).
    - `https://aequalyn.com/api/data/stats.json` and `/.htaccess` are refused;
    - <https://securityheaders.com> rates the site A or A+.
 
+**The ISO.** `https://aequalyn.com/iso/latest` is the newest released ISO as one file, and
+`/iso/latest.sha256` its checksum. The workflow *The ISO on the host* (`tools/host-iso.py`) takes
+the parts of [aequalyn-iso](https://github.com/Aequalyn/aequalyn-iso/releases)'s latest release,
+joins them, checks the whole against the release's checksum and sends it to `api/iso.php` in
+signed chunks, with the same key as a deploy. A broken upload goes on where it stopped. The ISO
+goes live only once the host's copy has been read back and is the same, and only then is the one
+before it removed, so the host needs room for two (about 13 GB). GitHub keeps every release.
+
+- **By hand:** *Actions, The ISO on the host, Run workflow*.
+- **By itself:** the repository variable `ISO_ON_HOST` set to `yes` makes it look twice a day.
+- **To stop:** remove the variable, and the folder `/aequalyn/www/iso` in the File Manager. The
+  link then leads to GitHub's newest release, as it does before the first upload.
+- Deploys of the site never touch `/iso/`. `python3 tests/test_host_iso.py` tests all of it on
+  your own machine (it needs `php`).
+
 To change the key: a new one in both places, `config.php` first. Without Actions, build with
 `python3 tools/build.py --themes ../aequalyn-themes` and upload `public/` (its hidden `.htaccess`
 files too) into the site's folder with the File Manager.
@@ -132,4 +147,5 @@ files too) into the site's folder with the File Manager.
   client by its /64, limits writes per visitor and per address, and lets the contact form send
   one message a minute per address and fifty a day in all. Its data folder is never served.
 - Deploys are signed (HMAC-SHA256, a ten-minute window, never accepted twice) and go over
-  HTTPS; the key lives only in GitHub's secrets and the host's `config.php`.
+  HTTPS; the key lives only in GitHub's secrets and the host's `config.php`. The ISO comes the
+  same way, and its receiver can only write ISOs of Aequalyn's name into `/iso/`.
