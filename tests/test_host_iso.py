@@ -25,7 +25,7 @@ for d in (www / "api", gh, work):
 shutil.copy(ROOT / "src/api/iso.php", www / "api")
 (www / "api/config.php").write_text(f"<?php return ['deploy_key' => '{KEY}'];")
 
-release, lose = {}, [0]
+release, lose, refuse = {}, [0], [0, 0]
 
 
 class Quiet(http.server.BaseHTTPRequestHandler):
@@ -53,6 +53,10 @@ class Proxy(Quiet):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         if len(body) > 1024 * 1024:
             return self.answer(413, b"<html>too large</html>")
+        for i, code in enumerate((504, 403)):
+            if refuse[i] and "op=check" in self.path:
+                refuse[i] -= 1
+                return self.answer(code, b"<html><style>p{}</style><p>Refused by the server</p></html>")
         c = http.client.HTTPConnection("127.0.0.1", php_port, timeout=60)
         c.request("POST", self.path, body, {k: v for k, v in self.headers.items() if k.lower().startswith("x-") or k.lower() == "content-type"})
         r = c.getresponse()
@@ -93,7 +97,7 @@ def publish(version, mb, part_mb=20):
 
 def run(key=KEY):
     p = subprocess.run([sys.executable, str(ROOT / "tools/host-iso.py"), "--work", str(work)], capture_output=True, text=True, timeout=170,
-                       env={**os.environ, "DEPLOY_KEY": key, "GITHUB_API_URL": f"http://127.0.0.1:{gh_port}", "ISO_URL": f"http://127.0.0.1:{px_port}/api/iso.php", "no_proxy": "127.0.0.1"})
+                       env={**os.environ, "DEPLOY_KEY": key, "GITHUB_API_URL": f"http://127.0.0.1:{gh_port}", "ISO_URL": f"http://127.0.0.1:{px_port}/api/iso.php", "no_proxy": "127.0.0.1", "ISO_PAUSE": "0.2"})
     return p.returncode, p.stdout + p.stderr
 
 
@@ -136,6 +140,18 @@ try:
     rc, out = run()
     ok(rc == 0 and "going on at" in out and (iso / two).read_bytes() == data, "a broken upload goes on where it stopped")
     ok(sorted(p.name for p in iso.iterdir() if p.name != ".lock") == [two, two + ".sha256", "latest.json"], "only the newest stays")
+
+    three, data = publish("0.1.14.1", 21)
+    refuse[:] = [1, 3]
+    rc, out = run()
+    ok(rc == 0 and "Refused by the server" in out and "256 MiB at once" in out and (iso / three).read_bytes() == data, "a check the web server refuses or times out is done again")
+    refuse[:] = [0, 99]
+    four, data = publish("0.1.14.2", 21)
+    rc, out = run()
+    ok(rc != 0 and location()[1] == f"/iso/{three}", "a check that never works puts nothing live")
+    refuse[:] = [0, 0]
+    rc, out = run()
+    ok(rc == 0 and "going on at 100%" in out and (iso / four).read_bytes() == data, "and the next run only has to check, not to send")
 
     three, data = publish("0.1.15.0", 21)
     sha = hashlib.sha256(data).hexdigest()

@@ -125,6 +125,7 @@ goes live only once the host's copy has been read back and is the same, and only
 before it removed, so the host needs room for two (about 13 GB). GitHub keeps every release.
 
 - **By hand:** *Actions, The ISO on the host, Run workflow*.
+- **If it fails:** run it again. What was sent stays, so it only finishes the rest.
 - **By itself:** the repository variable `ISO_ON_HOST` set to `yes` makes it look twice a day.
 - **To stop:** remove the variable, and the folder `/aequalyn/www/iso` in the File Manager. The
   link then leads to GitHub's newest release, as it does before the first upload.

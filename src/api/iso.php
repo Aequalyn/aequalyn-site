@@ -8,7 +8,7 @@
 //                             in chunks small enough for any web server
 //     op=status  name, size, sha256           how much of it is here already; clears other leftovers
 //     op=append  name, size, sha256, offset   the body goes on at offset, which must be the end
-//     op=check   name, size, sha256, offset, len   the SHA-256 of that range as it lies on the disk
+//     op=check   name, size, sha256; body "offset length"   that range's SHA-256, as it lies on the disk
 //     op=finish  name, size, sha256           the ISO goes live and the one before it is removed
 //     op=reset   name, size, sha256           throws the unfinished upload away
 //
@@ -22,7 +22,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 const MAX_CHUNK = 8 * 1024 * 1024;
-const MAX_RANGE = 64 * 1024 * 1024;
+const MAX_RANGE = 512 * 1024 * 1024;
 const MAX_ISO = 12 * 1024 * 1024 * 1024;
 const WINDOW = 600;
 const NAME = '/^aequalyn-(\d{1,4}(?:\.\d{1,4}){3})-x86_64\.iso$/D';
@@ -104,8 +104,10 @@ case 'append':
     done(200, ['ok' => true, 'have' => $have + $len]);
 
 case 'check':
-    $offset = $num('offset');
-    $want = $num('len');
+    if (!preg_match('/^(\d{1,14}) (\d{1,14})$/D', $body, $r)) done(400, ['error' => 'range']);
+    $offset = (int) $r[1];
+    $want = (int) $r[2];
+    @set_time_limit(170);
     if ($want < 1 || $want > MAX_RANGE || $offset + $want > $have) done(400, ['error' => 'range']);
     $f = fopen($part, 'rb');
     $h = hash_init('sha256');

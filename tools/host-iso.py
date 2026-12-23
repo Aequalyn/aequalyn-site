@@ -17,7 +17,8 @@ REPO = os.environ.get("ISO_REPO", "Aequalyn/aequalyn-iso")
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 NAME = re.compile(r"^aequalyn-(\d+(?:\.\d+){3})-x86_64\.iso$")
 BIG, SMALL = 7 * 1024 * 1024, 700 * 1024   # a chunk: big first, as small as deploys use if refused
-RANGE = 64 * 1024 * 1024
+RANGE, LEAST = 512 * 1024 * 1024, 32 * 1024 * 1024   # read back at once: few requests, less if it takes too long
+PAUSE = float(os.environ.get("ISO_PAUSE", "60"))     # seconds, after the web server itself refused
 FATAL = {"signature", "time", "not found", "name", "sha256", "size", "op", "mkdir", "unlink"}
 
 
@@ -108,21 +109,27 @@ class Host:
         try:
             ans = json.loads(raw)
         except ValueError:
+            # not iso.php's answer but the web server's own: say what it says
             ans = {}
+            text = re.sub(r"\s+", " ", re.sub(r"<(style|script).*?</\1>|<[^>]*>", " ", raw.decode("utf-8", "replace"), flags=re.S)).strip()
+            print(f"{op}: {code} from the web server itself: {text[:300]}")
         if not isinstance(ans, dict):
             ans = {}
         if ans.get("error") in FATAL and not (code == 413):
             stop(f"{op}: the host answered {code}: {ans['error']}")
         return code, ans
 
-    def sure(self, op, **more):
+    def sure(self, op, body=b""):
         """a call that has to work, tried a few times"""
         for attempt in range(6):
-            code, ans = self.call(op, **more)
+            code, ans = self.call(op, body)
             if code == 200 and ans.get("ok"):
                 return ans
-            print(f"{op}: the host answered {code} {ans or ''}")
-            time.sleep(min(60, 3 * 2 ** attempt))
+            # refused by the web server (403, 429): it blocks an address for minutes, not seconds
+            wait = PAUSE * 2 ** attempt if code in (403, 429) else min(60, 3 * 2 ** attempt)
+            print(f"{op}: the host answered {code} {ans or ''}" + (f", again in {wait:.0f} s" if attempt < 5 else ""), flush=True)
+            if attempt < 5:
+                time.sleep(wait)
         stop(f"{op}: the host does not answer as it should")
 
 
@@ -156,12 +163,32 @@ def send(host, path, size):
 
 
 def same(host, path, size):
+    """whether the host's copy, read back there in ranges, is this file"""
+    at, step = 0, RANGE
     with open(path, "rb") as f:
-        for at in range(0, size, RANGE):
-            data = f.read(RANGE)
-            if host.sure("check", offset=at, len=len(data))["sha256"] != hashlib.sha256(data).hexdigest():
+        while at < size:
+            n = min(step, size - at)
+            code, ans = host.call("check", b"%d %d" % (at, n))
+            if code != 200 and code not in (403, 429) and step > LEAST:
+                step //= 2            # too much to read in one request
+                print(f"check: {code or 'no answer'}, going on with {step >> 20} MiB at once")
+                time.sleep(PAUSE / 20)
+                continue
+            if code != 200:
+                time.sleep(PAUSE)
+                ans = host.sure("check", b"%d %d" % (at, n))
+            f.seek(at)
+            h, left = hashlib.sha256(), n
+            while left:
+                data = f.read(min(left, 4 << 20))
+                h.update(data)
+                left -= len(data)
+            if ans.get("sha256") != h.hexdigest():
                 print(f"the host's copy differs at {at >> 20} MiB")
                 return False
+            at += n
+            print(f"checked {at >> 20} MiB", flush=True)
+            time.sleep(PAUSE / 30)    # no burst of requests: web servers take it for an attack
     return True
 
 
