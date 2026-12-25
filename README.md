@@ -47,16 +47,18 @@ posts and link to their pages.
 
 ## Languages
 
-The site speaks English, Romanian, Dutch, French and Spanish. English is built at `/` as
-before; `tools/i18n.py` then writes every page again under `/ro/`, `/nl/`, `/fr/` and `/es/`
-from the English one: the texts found in `src/i18n/*.tsv` are put in that language, links to
+The site speaks twelve languages: English, Romanian, Dutch, French, Spanish, German, Portuguese,
+Polish, Swedish, Norwegian, Danish and Finnish. English is built at `/`; `tools/i18n.py` then
+writes every page again under `/ro/`, `/de/` and so on from the English one: the texts found in
+the tables of `src/i18n/` are put in that language, links to
 the site's pages stay in its folder, and `<html lang>`, the canonical address and the
-hreflang links name it. The language codes in the bar (EN RO NL FR ES) move between them; on
-a phone they are one button with the current code that opens a list of the five languages by
-name (a `<details>`, so it works without a script).
+hreflang links name it (Norwegian is `no` in the address and `nb` for the browser). One button
+in the bar, with the current code, opens a list of the languages by name, on a computer as on a
+phone (a `<details>`, so it works without a script).
 
-The tables are one row per text, separated by tabs: English, then Romanian, Dutch, French and
-Spanish. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
+The tables are one row per text, separated by tabs. `src/i18n/*.tsv` hold English, then
+Romanian, Dutch, French and Spanish; every later language has a folder of its own,
+`src/i18n/<lang>/*.tsv`, with English and that language. A row holds a text as the page's HTML has it, so a paragraph with a link in it is one
 row and can change its word order. A text with no row stays English. The news posts' bodies and
 the privacy and terms pages are in `src/i18n/news.tsv`, the same way: a post or a legal text
 whose English changes shows in English until its row is updated, and the translated legal pages

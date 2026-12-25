@@ -16,6 +16,14 @@
   },
   "items": [
     {
+      "date": "2026-12-25",
+      "slug": "twelve-languages",
+      "title": "Aequalyn speaks twelve languages",
+      "body": "German, Portuguese, Polish, Swedish, Norwegian, Danish and Finnish join the desktop, the installer and this website.",
+      "tags": ["shell", "installer", "website"],
+      "link": "/docs/updating/"
+    },
+    {
       "date": "2026-12-17",
       "slug": "aequalyn-0-1-0-0",
       "title": "Aequalyn 0.1.0.0, the first release",
