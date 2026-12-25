@@ -614,6 +614,7 @@ kbd { font-family: var(--mono); font-size: 11.5px; padding: 1px 6px; border-radi
 .docs-body ul, .docs-body ol { padding-left: 1.3em; margin: 0 0 1em; }
 .docs-body li + li { margin-top: .25em; }
 .docs-body li > ul, .docs-body li > ol { margin: .3em 0 0; }
+.docs-body li > .item { margin: 0; }
 .docs-body strong { color: var(--ae-textPrimary); }
 .docs-body img { border-radius: var(--radius); border: 1px solid var(--line); margin: 8px 0; height: auto; }
 .docs-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }

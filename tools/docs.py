@@ -209,7 +209,7 @@ def render(md, link):
             elif ln.strip() and items and ind > base:
                 if re.match(r"^\s*([-*+]|\d+[.)])\s+", ln):
                     sub, j = list_block(j)
-                    items[-1].append(sub)
+                    items[-1].append((sub,))   # a tuple: html already, not text
                 else:
                     items[-1].append(ln.strip())
                     j += 1
@@ -222,11 +222,15 @@ def render(md, link):
         body = ""
         for it in items:
             texts = [x for x in it if isinstance(x, str)]
-            subs = "".join(x for x in it if not isinstance(x, str))
+            subs = "".join(x[0] for x in it if not isinstance(x, str))
             task = re.match(r"^\[([ xX])\]\s+", texts[0]) if texts else None
             first = texts[0][task.end():] if task else (texts[0] if texts else "")
             box = (f'<input type="checkbox" disabled {"checked" if task.group(1).lower() == "x" else ""}> ' if task else "")
-            body += f"<li>{box}{inline(' '.join([first] + texts[1:]), link)}{subs}</li>"
+            own = inline(' '.join([first] + texts[1:]), link)
+            # beside a nested list the item's own text is a block, so it can be translated by itself
+            if subs:
+                own = '<p class="item">' + own + "</p>"
+            body += f"<li>{box}{own}{subs}</li>"
         return f"<{tag}>{body}</{tag}>", j
 
     buf = []
