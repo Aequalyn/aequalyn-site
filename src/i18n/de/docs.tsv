@@ -1312,3 +1312,13 @@ Switching to edge saves your settings first; switching back to stable returns to
 The Hyprland files people may edit (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) are brought up to date only while they are still exactly a version Aequalyn shipped (<code>config/hypr-shipped.txt</code>); one you changed is left as it is.	Die Hyprland-Dateien, die man bearbeiten darf (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>), werden nur aktualisiert, solange sie noch genau einer von Aequalyn gelieferten Version entsprechen (<code>config/hypr-shipped.txt</code>); eine von dir geänderte bleibt, wie sie ist.
 I changed something and don&#x27;t like it. How do I reset?	Ich habe etwas geändert und mag es nicht. Wie setze ich es zurück?
 What is &quot;One look everywhere&quot;?	Was ist „Überall derselbe Look“?
+Key	Taste
+Phase	Phase
+What happens	Was passiert
+Target	Ziel
+Bar	Leiste
+Gaming console	Gaming-Konsole
+Login screen	Anmeldebildschirm
+On-screen keyboard	Bildschirmtastatur
+Screensaver	Bildschirmschoner
+Welcome	Willkommen

@@ -1380,3 +1380,13 @@ Switching to edge saves your settings first; switching back to stable returns to
 The Hyprland files people may edit (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) are brought up to date only while they are still exactly a version Aequalyn shipped (<code>config/hypr-shipped.txt</code>); one you changed is left as it is.	Fișierele Hyprland pe care le pot edita oamenii (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) sunt aduse la zi doar cât sunt încă exact o versiune livrată de Aequalyn (<code>config/hypr-shipped.txt</code>); unul schimbat de tine rămâne cum e.	De Hyprland-bestanden die mensen kunnen bewerken (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) worden alleen bijgewerkt zolang ze nog precies een versie van Aequalyn zijn (<code>config/hypr-shipped.txt</code>); een bestand dat je hebt gewijzigd blijft zoals het is.	Les fichiers Hyprland que chacun peut modifier (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) ne sont actualisés que s'ils sont encore exactement une version livrée par Aequalyn (<code>config/hypr-shipped.txt</code>) ; un fichier que vous avez changé reste tel quel.	Los archivos de Hyprland que la gente puede editar (<code>environment.lua</code>, <code>input.lua</code>, <code>keybinds.lua</code>) solo se ponen al día mientras sigan siendo exactamente una versión entregada por Aequalyn (<code>config/hypr-shipped.txt</code>); uno que hayas cambiado se queda como está.
 I changed something and don&#x27;t like it. How do I reset?	Am schimbat ceva și nu-mi place. Cum resetez?	Ik heb iets veranderd en vind het niet leuk. Hoe reset ik het?	J'ai changé quelque chose et je n'aime pas. Comment réinitialiser ?	Cambié algo y no me gusta. ¿Cómo lo restablezco?
 What is &quot;One look everywhere&quot;?	Ce este „Un singur aspect peste tot”?	Wat is "Overal één look"?	Qu'est-ce que « Un seul style partout » ?	¿Qué es «Un solo estilo en todas partes»?
+Key	Tastă	Toets	Touche	Tecla
+Phase	Fază	Fase	Phase	Fase
+What happens	Ce se întâmplă	Wat er gebeurt	Ce qui se passe	Qué ocurre
+Target	Țintă	Doel	Objectif	Objetivo
+Bar	Bară	Balk	Barre	Barra
+Gaming console	Consola de jocuri	Gameconsole	Console de jeu	Consola de juegos
+Login screen	Ecran de autentificare	Inlogscherm	Écran de connexion	Pantalla de inicio de sesión
+On-screen keyboard	Tastatura de pe ecran	Schermtoetsenbord	Clavier à l'écran	Teclado en pantalla
+Screensaver	Screensaver	Schermbeveiliging	Économiseur d'écran	Salvapantallas
+Welcome	Bun venit	Welkom	Bienvenue	Bienvenida
