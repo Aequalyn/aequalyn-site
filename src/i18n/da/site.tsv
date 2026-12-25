@@ -1,0 +1,357 @@
+# The site's pages: English, then this language.
+Home	Hjem
+News	Nyheder
+Market	Market
+Everything	Alt
+Plugins	Plugins
+Themes	Temaer
+Wallpapers	Baggrundsbilleder
+Apps	Apps
+Cursors	Markører
+Looks	Looks
+Community	Fællesskab
+Docs	Dokumentation
+Team	Team
+Contact	Kontakt
+Menu	Menu
+Day or night	Dag eller nat
+Choose a theme	Vælg et tema
+Aequalyn on GitHub	Aequalyn på GitHub
+Aequalyn on Discord	Aequalyn på Discord
+Get Aequalyn	Hent Aequalyn
+Find a theme	Find et tema
+Aequalyn, home	Aequalyn, forsiden
+Skip to content	Spring til indholdet
+Language	Sprog
+An Arch Linux desktop built around a Quickshell shell, on Hyprland, niri or labwc, coloured by your wallpaper.	Et Arch Linux-skrivebord bygget op om en Quickshell-skal, på Hyprland, niri eller labwc, farvet af dit baggrundsbillede.
+Explore	Udforsk
+Documentation	Dokumentation
+Get the ISO	Hent ISO-filen
+Publish yours	Udgiv dit
+Source	Kildekode
+GitHub organisation	GitHub-organisation
+This site	Dette websted
+Privacy policy	Privatlivspolitik
+Terms and conditions	Vilkår og betingelser
+Aequalyn contributors. Free software under each repository's licence.	Aequalyns bidragydere. Fri software under hvert repos licens.
+Not affiliated with Arch Linux, Hyprland, niri or labwc.	Ikke tilknyttet Arch Linux, Hyprland, niri eller labwc.
+Aequalyn · an Arch Linux desktop coloured by your wallpaper	Aequalyn · et Arch Linux-skrivebord farvet af dit baggrundsbillede
+A desktop that <span>wears your wallpaper</span>.	Et skrivebord, der <span>bærer dit baggrundsbillede</span>.
+An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.	En Arch Linux-distribution på én ISO med hele skrivebordet i: en formet bjælke og op til seksten docks, et kontrolcenter, en butik, otteogtredive vindueslayouts og en konsol til spil, på Hyprland, niri eller labwc, det hele farvet af billedet bagved.
+Download the ISO	Download ISO-filen
+Check it and write it to a USB stick	Tjek den, og skriv den til en USB-nøgle
+Browse the Market	Gå på opdagelse i Market
+themes, night and day	temaer, nat og dag
+window layouts	vindueslayouts
+from the community	fra fællesskabet
+settings kept	indstillinger bevares
+works offline	virker offline
+Every built-in theme dresses this whole site too, and stays on as you move around. <kbd>T</kbd> flips through them.	Hvert indbygget tema klæder også hele dette websted på og følger med, når du bevæger dig rundt. <kbd>T</kbd> bladrer gennem dem.
+<kbd>T</kbd> flips through the themes on this page · <kbd>D</kbd> day or night	<kbd>T</kbd> bladrer gennem sidens temaer · <kbd>D</kbd> dag eller nat
+Try it here	Prøv det her
+The colours you are wearing now	Farverne, du har på lige nu
+More themes	Flere temaer
+Everything a desktop needs, made to match	Alt, hvad et skrivebord har brug for, lavet til at passe sammen
+Pick a theme, change everything	Vælg et tema, skift det hele
+matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.	matugen læser billedet og farver skallen, GTK, Qt, terminaler og browsere om. Eller fastgør et mappetema, og behold dets palet.
+A bar shaped your way	En bjælke formet på din måde
+Fifty-eight looks for the bar and thirty-two for up to sixteen docks, three regions of widgets you drag where you want them, and a quick panel under each.	Otteoghalvtreds looks til bjælken og toogtredive til op til seksten docks, tre områder med widgets, du trækker derhen, hvor du vil have dem, og et hurtigpanel under hvert.
+Thirty-eight window layouts	Otteogtredive vindueslayouts
+Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them. On niri they become columns.	Portrait, Centerpiece, Bento, Galleries, Diptychs og flere, et flydende skrivebord med fastgørelseszoner og en vælger til dem alle. På niri bliver de til kolonner.
+A Store you can trust	En butik, du kan stole på
+Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.	Alt i Market tjekkes af en bot og godkendes af et menneske ved ét fastlåst commit. Opdateringer gennemgås på samme måde.
+Updates that keep your settings	Opdateringer, der bevarer dine indstillinger
+Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.	Hver opdatering tager dine indstillinger med i stedet for at erstatte dem, og en guide byder dig velkommen ved første login.
+Lock screens and login	Låseskærme og login
+Thirty lock screen designs, face unlock on Hyprland, and ten login screens of Aequalyn's own, drawn in the colours you wear.	Tredive låseskærme, ansigtsoplåsning på Hyprland og ti af Aequalyns egne loginskærme, tegnet i de farver, du har på.
+Three desktops and a console	Tre skriveborde og en konsol
+One shell and one set of settings on Hyprland, niri or labwc, and Aequalyn Gaming for the controller. Each system installs the chosen compositor(s) standalone — picked in the installer, booting into the first picked (Hyprland, then niri, then labwc) — with Gaming as an optional extra; any of the others can be added later with aequalyn install compositor.	Én skal og ét sæt indstillinger på Hyprland, niri eller labwc, og Aequalyn Gaming til controlleren. Hvert system installerer de valgte compositorer selvstændigt — valgt i installationsprogrammet, med start i den første af dem (Hyprland, så niri, så labwc) — med Gaming som valgfrit ekstra; de andre kan tilføjes senere med aequalyn install compositor.
+How they differ	Sådan adskiller de sig
+On Hyprland	På Hyprland
+The full desktop	Det fulde skrivebord
+Thirty-eight window layouts, floating workspaces with title bars, the compositor's own blur and rounding, and thirty lock screens.	Otteogtredive vindueslayouts, flydende arbejdsområder med titellinjer, compositorens egen sløring og afrunding og tredive låseskærme.
+On niri	På niri
+Windows in columns	Vinduer i kolonner
+Every window opens beside the others on a strip that scrolls sideways, never squeezed to fit. Aequalyn's layouts become columns.	Hvert vindue åbner ved siden af de andre på en strimmel, der ruller sidelæns, aldrig klemt sammen. Aequalyns layouts bliver til kolonner.
+On labwc	På labwc
+Light and stacking	Let og stablende
+Windows float where you put them and snap to the edges, workspaces are a three-finger swipe away. Kind to older machines.	Vinduer flyder, hvor du lægger dem, og fæstner sig til kanterne, og arbejdsområderne er et strøg med tre fingre væk. Skånsomt mod ældre maskiner.
+The console	Konsollen
+A console for the controller	En konsol til controlleren
+Five games or launchers at once, each on a slot of its own, and five apps beside them, on the other screen when you have two.	Fem spil eller launchere på én gang, hvert på sin egen plads, og fem apps ved siden af, på den anden skærm, hvis du har to.
+Aequalyn Gaming	Aequalyn Gaming
+A console at the login screen	En konsol på loginskærmen
+When it is installed, pick Aequalyn Gaming at the login screen: a full-screen console made for a controller, in place of the desktop.	Når det er installeret, vælger du Aequalyn Gaming på loginskærmen: en konsol i fuld skærm lavet til controller i stedet for skrivebordet.
+Every game in one place	Alle spil på ét sted
+Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.	Spil fra Steam, Lutris og Heroic, Minecraft-instanser og hver app, der er opført som spil, med deres covere. Launchere, heriblandt Steam, på deres egen fane.
+Five games, five apps	Fem spil, fem apps
+The console session runs five games or launchers and five apps side by side, drives apps with the controller as a pointer and brings up its on-screen keyboard by itself.	Konsolsessionen kører fem spil eller launchere og fem apps side om side, styrer apps med controlleren som markør og henter selv skærmtastaturet frem.
+Emulators too	Også emulatorer
+PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.	PPSSPP, PCSX2, DuckStation, Dolphin og resten: en ROM i en mappe med systemets navn spilles i den emulator, du har.
+Get it running	Få det i gang
+On a new machine, on the Arch you already have, or in a window first.	På en ny maskine, på den Arch, du allerede har, eller i et vindue først.
+From the ISO	Fra ISO-filen
+Boot it, try the live desktop, then install with the guided installer: eight profiles, works offline, encryption if you want it.	Start fra den, prøv live-skrivebordet, og installér så med det guidede installationsprogram: otte profiler, virker offline, kryptering, hvis du vil.
+The install guide	Installationsguiden
+On an existing system	På et eksisterende system
+On Arch already	Allerede på Arch
+Put the desktop on the Arch you have, with its Hyprland, niri, labwc and gaming sessions. Your own configuration stays as it is. Best on a minimal Arch: other Arch-based distributions are not guaranteed yet.	Læg skrivebordet på den Arch, du har, med sessionerne til Hyprland, niri, labwc og spil. Din egen konfiguration forbliver, som den er. Bedst på en minimal Arch: andre Arch-baserede distributioner garanteres ikke endnu.
+Install from a terminal	Installér fra en terminal
+In a virtual machine	I en virtuel maskine
+Try it first	Prøv det først
+Test the ISO in a virtual machine, or build your own from the sources. For daily use, install it on the disk.	Test ISO-filen i en virtuel maskine, eller byg din egen fra kildekoden. Til daglig brug installerer du den på disken.
+Build the ISO	Byg ISO-filen
+What is new	Hvad er nyt
+Lately	På det seneste
+All news	Alle nyheder
+Make it yours	Gør det til dit
+Plugins, themes and more, made by others	Plugins, temaer og mere, lavet af andre
+All of the Market	Hele Market
+Made something?	Har du lavet noget?
+Publish a plugin, theme, wallpaper pack, cursor, look or app with an issue form. Once approved it gets its own page here.	Udgiv et plugin, tema, en pakke baggrundsbilleder, en markør, et look eller en app med en issue-formular. Når det er godkendt, får det sin egen side her.
+Publish in the Market	Udgiv i Market
+Everything about Aequalyn	Alt om Aequalyn
+How to install it, use it, make it yours, publish to the Market and build it, in 46 pages made from the repositories' own documentation. Press <kbd>/</kbd> to search.	Sådan installerer du det, bruger det, gør det til dit, udgiver i Market og bygger det, på 46 sider lavet af repoernes egen dokumentation. Tryk på <kbd>/</kbd> for at søge.
+Search the docs	Søg i dokumentationen
+Overview	Oversigt
+Sections	Afsnit
+On this page	På denne side
+Previous	Forrige
+Next	Næste
+Edit it on GitHub	Redigér på GitHub
+Breadcrumb	Brødkrummesti
+Getting started	Kom i gang
+How it works	Sådan virker det
+Sessions	Sessioner
+Store and Market	Butikken og Market
+The desktop	Skrivebordet
+Build and contribute	Byg og bidrag
+Introduction	Introduktion
+Install from the ISO	Installér fra ISO-filen
+On an existing Arch system	På et eksisterende Arch-system
+Virtual machines	Virtuelle maskiner
+The live session	Live-sessionen
+Updating	Opdatering
+Getting help	Få hjælp
+Architecture	Arkitektur
+The repositories	Repoerne
+Packages and profiles	Pakker og profiler
+The installer contract	Installationskontrakten
+Security model	Sikkerhedsmodel
+Watchdog and plugin sandbox	Watchdog og plugin-sandkasse
+The sessions	Sessionerne
+Floating workspaces	Flydende arbejdsområder
+Keybinds	Tastebindinger
+Bar and docks	Bjælke og docks
+Control center	Kontrolcenter
+Themes and wallpapers	Temaer og baggrundsbilleder
+Built-in themes	Indbyggede temaer
+The theme format	Temaformatet
+Lock screen	Låseskærm
+The session lock	Sessionslåsen
+Login screens	Loginskærme
+Web apps	Webapps
+AI and development tools	AI- og udviklingsværktøjer
+The Store	Butikken
+The Market	Market
+Publish a plugin	Udgiv et plugin
+Publish a theme	Udgiv et tema
+Publish a wallpaper pack	Udgiv en pakke baggrundsbilleder
+Publish a cursor	Udgiv en markør
+Publish a look	Udgiv et look
+Publish an app	Udgiv en app
+Plugins inside	Plugins indefra
+The shell&#x27;s layout	Skallens opbygning
+Run the shell from a checkout	Kør skallen fra et checkout
+Contributing	Bidrag
+Gaming	Gaming
+Aequalyn FM	Aequalyn FM
+Everything the Aequalyn Store offers. Built-in items come with every install; community items are checked by the bot and approved by a reviewer at one commit.	Alt, hvad Aequalyn-butikken tilbyder. Det indbyggede følger med hver installation; bidrag fra fællesskabet tjekkes af botten og godkendes af en reviewer ved ét commit.
+Search the Market	Søg i Market
+Search names, descriptions, authors	Søg i navne, beskrivelser, skabere
+Kind	Type
+Kinds	Typer
+Built in and community	Indbygget og fra fællesskabet
+Built in	Indbygget
+Variant	Variant
+Night and day	Nat og dag
+Night	Nat
+Day	Dag
+Sort by	Sortér efter
+Featured	Udvalgt
+Best rated	Bedst bedømt
+Newest	Nyeste
+Most hearts	Flest hjerter
+Most installed (copied)	Mest installeret (kopieret)
+Most viewed	Mest vist
+Name, A to Z	Navn, A til Å
+View	Visning
+Grid	Gitter
+List	Liste
+Carousel	Karrusel
+Filmstrip	Filmstrimmel
+Spotlight	Projektør
+Carousel, like the theme picker	Karrusel, som temavælgeren
+Filmstrip, like the wallpaper picker	Filmstrimmel, som vælgeren til baggrundsbilleder
+Spotlight, like the layout picker	Projektør, som layoutvælgeren
+Loading the Market…	Indlæser Market…
+Pages	Sider
+Install	Installér
+Copy	Kopiér
+Copy the command	Kopiér kommandoen
+Or open the Store on your Aequalyn desktop and find it under Themes.	Eller åbn Butikken på dit Aequalyn-skrivebord, og find det under Temaer.
+Or open the Store on your Aequalyn desktop and find it under Wallpapers.	Eller åbn Butikken på dit Aequalyn-skrivebord, og find det under Baggrundsbilleder.
+Ratings	Bedømmelser
+Your rating	Din bedømmelse
+Click a star; click it again to take it back.	Klik på en stjerne; klik igen for at tage den tilbage.
+No ratings yet	Ingen bedømmelser endnu
+Not rated yet	Ikke bedømt endnu
+Heart	Hjerte
+hearts	hjerter
+copies	kopier
+views	visninger
+More like this	Mere som dette
+Licence	Licens
+By	Af
+From	Fra
+Reviewed at	Gennemgået ved
+Approved	Godkendt
+Palette	Palet
+Inside	Indhold
+Theme	Tema
+Wallpaper	Baggrundsbillede
+Wallpaper pack	Pakke med baggrundsbilleder
+Look	Look
+A wallpaper that comes with Aequalyn.	Et baggrundsbillede, der følger med Aequalyn.
+Aequalyn (built in)	Aequalyn (indbygget)
+More wallpapers	Flere baggrundsbilleder
+Themes in the Market	Temaer i Market
+Come and say hello	Kom og sig hej
+Talk with other people who use it, share your setup, and publish what you make in the Market, where every Aequalyn Store finds it.	Tal med andre, der bruger det, del dit setup, og udgiv det, du laver, i Market, hvor hver Aequalyn-butik finder det.
+Join our Discord community	Vær med i vores fællesskab på Discord
+Ask questions, share your setup and chat with other Aequalyn users.	Stil spørgsmål, del dit setup, og snak med andre Aequalyn-brugere.
+Join our Reddit community	Vær med i vores fællesskab på Reddit
+Discuss Aequalyn and share setups on r/Aequalyn.	Diskutér Aequalyn, og del setups på r/Aequalyn.
+Questions, setups and help, as it happens.	Spørgsmål, setups og hjælp, mens det sker.
+Setups, ideas and longer threads on r/Aequalyn.	Setups, idéer og længere tråde på r/Aequalyn.
+Publish it	Udgiv det
+Publish a plugin, theme, cursor, wallpaper pack, look or app with an issue form; the bot checks it and a reviewer approves it at the commit that was checked.	Udgiv et plugin, tema, en markør, en pakke baggrundsbilleder, et look eller en app med en issue-formular; botten tjekker det, og en reviewer godkender det ved det commit, der blev tjekket.
+Name its repository after it (below) and put it on GitHub.	Navngiv dets repo efter det (nedenfor), og læg det på GitHub.
+Open an issue with the Publish form for its kind. The bot pins the commit, checks it and posts a report.	Åbn et issue med Publish-formularen til dets type. Botten fastlåser committet, tjekker det og skriver en rapport.
+A reviewer reads it. Approved, it goes into the catalog at that exact commit, and every Store offers it.	En reviewer læser den. Når det er godkendt, kommer det i kataloget ved præcis det commit, og hver butik tilbyder det.
+A Store installs only the commit that was reviewed. To update, push the new version and open the Update form: until it is reviewed too, what you pushed reaches nobody.	En butik installerer kun det commit, der blev gennemgået. For at opdatere pusher du den nye version og åbner Update-formularen: indtil den også er gennemgået, når det, du har pushet, ingen.
+Repository names and ids	Reponavne og id'er
+The rules	Reglerne
+The same everywhere we meet: on Discord, on Reddit, in issues and in the Market.	De samme overalt, hvor vi mødes: på Discord, på Reddit, i issues og i Market.
+<strong>Be kind.</strong> No harassment, insults or hate, about anyone, for any reason.	<strong>Vær venlig.</strong> Ingen chikane, fornærmelser eller had, mod nogen, af nogen grund.
+<strong>Help, don't gatekeep.</strong> Everybody started somewhere; answer the question that was asked.	<strong>Hjælp, luk ikke andre ude.</strong> Alle er startet et sted; svar på det spørgsmål, der blev stillet.
+<strong>Credit what you build on.</strong> Say where wallpapers, icons and code come from, with their license.	<strong>Kreditér det, du bygger på.</strong> Skriv, hvor baggrundsbilleder, ikoner og kode kommer fra, med deres licens.
+<strong>No malware, no piracy.</strong> Nothing that hides what it does, takes what is not yours, or ships fonts, pictures or code without the right to.	<strong>Ingen malware, ingen piratkopier.</strong> Intet, der skjuler, hvad det gør, tager det, der ikke er dit, eller medbringer skrifttyper, billeder eller kode uden ret til det.
+<strong>No spam.</strong> Share what you made where it fits, once; no ads, no referral links.	<strong>Ingen spam.</strong> Del det, du har lavet, hvor det passer, én gang; ingen reklamer, ingen henvisningslinks.
+<strong>Security problems go privately to the maintainers</strong>, not into a public thread, so they can be fixed first.	<strong>Sikkerhedsproblemer går privat til vedligeholderne</strong>, ikke i en offentlig tråd, så de kan rettes først.
+Moderators may remove what breaks them, and remove whoever keeps breaking them.	Moderatorer kan fjerne det, der bryder dem, og den, der bliver ved med at bryde dem.
+Make Aequalyn with us	Lav Aequalyn sammen med os
+Publish to the <a href="/market/">Market</a>, report what breaks, or send a pull request to any of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Udgiv i <a href="/market/">Market</a>, meld det, der går i stykker, eller send en pull request til et af <a href="https://github.com/Aequalyn" rel="noopener">repoerne</a>.
+Get in touch	Kontakt os
+Write to us	Skriv til os
+For anything else, including privacy requests about this site.	Til alt andet, også henvendelser om privatliv på dette websted.
+Your name	Dit navn
+Your email	Din e-mail
+Message	Besked
+Send	Send
+We use what you send only to answer you. See the <a href="/privacy/">privacy policy</a>.	Vi bruger kun det, du sender, til at svare dig. Se <a href="/privacy/">privatlivspolitikken</a>.
+Leave this empty	Lad dette stå tomt
+A bug	En fejl
+Open an issue on the repository it belongs to; the desktop's own goes to aequalyn.	Åbn et issue i det repo, det hører til; skrivebordets egne går til aequalyn.
+Submission	Indsendelse
+Publish, update or report an item through the Market's issue forms.	Udgiv, opdatér eller anmeld noget gennem Markets issue-formularer.
+Security	Sikkerhed
+Website	Websted
+Who makes Aequalyn	Hvem laver Aequalyn
+Aequalyn is made in the open by three people, with help from everyone who publishes to the Market or opens an issue.	Aequalyn laves åbent af tre personer med hjælp fra alle, der udgiver i Market eller åbner et issue.
+Maintainer	Vedligeholder
+Member	Medlem
+GitHub profile	GitHub-profil
+Want to help?	Vil du hjælpe?
+Every part of Aequalyn is on GitHub, in the open.	Hver del af Aequalyn ligger åbent på GitHub.
+Quickshell shell	Quickshell-skal
+website	websted
+installer	installationsprogram
+themes	temaer
+core desktop	skrivebordets kerne
+ISO and live session	ISO og live-session
+packages	pakker
+lock and login screens	låse- og loginskærme
+virtual machines	virtuelle maskiner
+tester	tester
+What changed in the desktop, its themes and the Market.	Hvad der er ændret i skrivebordet, dets temaer og Market.
+Releases, the installer, the sessions and the Market, as they happen. Search by word or pick a tag; every change is also in the commits of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Udgivelser, installationsprogrammet, sessionerne og Market, efterhånden som det sker. Søg på et ord, eller vælg et tag; hver ændring står også i commits i <a href="https://github.com/Aequalyn" rel="noopener">repoerne</a>.
+Search the news	Søg i nyhederne
+Tags	Tags
+Tag	Tag
+No post matches. Try another word or tag.	Ingen indlæg matcher. Prøv et andet ord eller tag.
+Newer	Nyere
+Older	Ældre
+Just landed	Lige landet
+Nothing <span>here</span>.	Intet <span>her</span>.
+This page has moved, or it never was. Perhaps the Market has what you were after.	Denne side er flyttet, eller den har aldrig været der. Måske har Market det, du ledte efter.
+A faster installer: no NVIDIA compiling, one boot image	Et hurtigere installationsprogram: ingen NVIDIA-kompilering, ét opstartsbillede
+The installer stopped compiling the NVIDIA driver, builds the boot image once instead of three times and takes no snapshots of a half-installed system.	Installationsprogrammet kompilerer ikke længere NVIDIA-driveren, bygger opstartsbilledet én gang i stedet for tre og tager ingen øjebliksbilleder af et halvt installeret system.
+Legacy BIOS installs work, GNOME Boxes included	Installationer i ældre BIOS-tilstand virker, også i GNOME Boxes
+A machine started in legacy BIOS mode now gets the small partition the Limine boot loader needs, so a whole-disk install finishes and boots.	En maskine startet i ældre BIOS-tilstand får nu den lille partition, som opstartsindlæseren Limine har brug for, så en installation på hele disken bliver færdig og starter.
+Run Aequalyn in a virtual machine, for testing	Kør Aequalyn i en virtuel maskine, til test
+GNOME Boxes, Oracle VirtualBox and VMware Workstation can now run the live ISO, the installer and the installed desktop, with each program&#x27;s guest tools set up by themselves.	GNOME Boxes, Oracle VirtualBox og VMware Workstation kan nu køre live-ISO'en, installationsprogrammet og det installerede skrivebord, med hvert programs gæsteværktøjer sat op af sig selv.
+Local LLM joins the Market	Local LLM kommer til Market
+niri and labwc catch up: Alt + Tab, Screens and Plume	niri og labwc indhenter: Alt + Tab, Skærme og Plume
+The full window switcher, the Super + O screen manager and the Plume cursor effects now work in the niri and labwc sessions as they do on Hyprland.	Den fulde vinduesskifter, skærmstyringen på Super + O og Plumes markøreffekter virker nu i niri- og labwc-sessionerne som på Hyprland.
+The Market opens	Market åbner
+The Market now has a home on the web: every plugin, theme, wallpaper, app, cursor and look, with a page of its own as soon as it is approved.	Market har nu et hjem på nettet: hvert plugin, tema, baggrundsbillede, app, markør og look med sin egen side, så snart det er godkendt.
+The website is on its way	Webstedet er på vej
+Thirty gradient themes, six metals and stones	Tredive forløbstemaer, seks metaller og sten
+Thirty gradient themes and gold, silver, bronze, ruby, emerald and platinum, each with a day variant, are built in and ready in the Store.	Tredive forløbstemaer samt guld, sølv, bronze, rubin, smaragd og platin, hvert med en dagvariant, er indbygget og klar i Butikken.
+aequalyn.com goes live, hardened	aequalyn.com går live, hærdet
+The website now lives at aequalyn.com, with a strict script policy, HTTPS everywhere and a deploy that only accepts signed uploads.	Webstedet bor nu på aequalyn.com med en streng scriptpolitik, HTTPS overalt og en udrulning, der kun accepterer signerede uploads.
+The bar gets a bell with its own quick panel in every session, web apps open from the dock again, and the website moves to aequalyn.com.	Bjælken får en klokke med sit eget hurtigpanel i hver session, webapps åbner fra docken igen, og webstedet flytter til aequalyn.com.
+The first version of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.	Den første version af Aequalyn: 33 vindueslayouts, en palet fra baggrundsbilledet til hver app og vælgeren til temaer, baggrundsbilleder, bjælken og docks.
+nightdevil00&#x27;s Local LLM plugin is in the Market: a chat window for the models you already run on your own machine with Ollama, llama.cpp or OpenCode.	nightdevil00's plugin Local LLM er i Market: et chatvindue til de modeller, du allerede kører på din egen maskine med Ollama, llama.cpp eller OpenCode.
+Five games and five apps at once, each on a slot of its own, an on-screen keyboard and the controller as a mouse.	Fem spil og fem apps på én gang, hvert på sin egen plads, et skærmtastatur og controlleren som mus.
+Switch to night	Skift til nat
+Switch to day	Skift til dag
+Copied to the clipboard	Kopieret til udklipsholderen
+Plugin	Plugin
+App	App
+Cursor	Markør
+No preview	Ingen forhåndsvisning
+Rated %1 of 5 by %2	Bedømt til %1 ud af 5 af %2
+Rated %1 of 5	Bedømt til %1 ud af 5
+Hearts	Hjerter
+Copies of the install command	Kopier af installationskommandoen
+Views	Visninger
+by %1	af %1
+Filmstrip, scroll sideways	Filmstrimmel, rul sidelæns
+Open its page	Åbn siden
+Nothing matches yet.	Intet matcher endnu.
+Publish the first one	Udgiv det første
+Page %1	Side %1
+Catalog updated %1	Kataloget opdateret %1
+The catalog could not be loaded.	Kataloget kunne ikke indlæses.
+%1 rating	%1 bedømmelse
+%1 ratings	%1 bedømmelser
+You gave it %1 star.	Du gav det %1 stjerne.
+You gave it %1 stars.	Du gav det %1 stjerner.
+Nothing found for “%1”.	Intet fundet for »%1«.
+Sending…	Sender…
+Thank you, your message is on its way.	Tak, dit besked er på vej.
+It could not be sent. Please try again later, or open an issue on GitHub.	Det kunne ikke sendes. Prøv igen senere, eller åbn et issue på GitHub.
+Enlarged picture	Forstørret billede
+Close	Luk
+Colours from the wallpaper	Farver fra baggrundsbilledet
+Most loved	Mest elskede
+Registry · browse everything	Register · gennemse alt
+%1 item	%1 element
+%1 items	%1 elementer
+page %1 of %2	side %1 af %2
+Something wrong?	Er noget galt?
+The shell's layout	Skallens opbygning
+Themes and login	Temaer og login
+Help	Hjælp

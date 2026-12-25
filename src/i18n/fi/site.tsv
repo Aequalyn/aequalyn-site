@@ -1,0 +1,357 @@
+# The site's pages: English, then this language.
+Home	Etusivu
+News	Uutiset
+Market	Market
+Everything	Kaikki
+Plugins	Liitännäiset
+Themes	Teemat
+Wallpapers	Taustakuvat
+Apps	Sovellukset
+Cursors	Osoittimet
+Looks	Ulkoasut
+Community	Yhteisö
+Docs	Ohjeet
+Team	Tiimi
+Contact	Yhteystiedot
+Menu	Valikko
+Day or night	Päivä tai yö
+Choose a theme	Valitse teema
+Aequalyn on GitHub	Aequalyn GitHubissa
+Aequalyn on Discord	Aequalyn Discordissa
+Get Aequalyn	Hanki Aequalyn
+Find a theme	Etsi teema
+Aequalyn, home	Aequalyn, etusivu
+Skip to content	Siirry sisältöön
+Language	Kieli
+An Arch Linux desktop built around a Quickshell shell, on Hyprland, niri or labwc, coloured by your wallpaper.	Arch Linux -työpöytä, joka rakentuu Quickshell-käyttöliittymän ympärille, Hyprlandissa, nirissä tai labwc:ssä, taustakuvasi väreissä.
+Explore	Tutustu
+Documentation	Ohjeet
+Get the ISO	Hanki ISO
+Publish yours	Julkaise omasi
+Source	Lähdekoodi
+GitHub organisation	GitHub-organisaatio
+This site	Tämä sivusto
+Privacy policy	Tietosuojakäytäntö
+Terms and conditions	Käyttöehdot
+Aequalyn contributors. Free software under each repository's licence.	Aequalynin tekijät. Vapaa ohjelmisto kunkin repositorion lisenssillä.
+Not affiliated with Arch Linux, Hyprland, niri or labwc.	Ei yhteydessä Arch Linuxiin, Hyprlandiin, niriin tai labwc:hen.
+Aequalyn · an Arch Linux desktop coloured by your wallpaper	Aequalyn · Arch Linux -työpöytä taustakuvasi väreissä
+A desktop that <span>wears your wallpaper</span>.	Työpöytä, joka <span>pukeutuu taustakuvaasi</span>.
+An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.	Arch Linux -jakelu yhdellä ISOlla, koko työpöytä mukana: muotoiltu palkki ja jopa kuusitoista telakkaa, ohjauskeskus, Kauppa, kolmekymmentäkahdeksan ikkuna-asettelua ja konsoli peleille, Hyprlandissa, nirissä tai labwc:ssä, kaikki taustalla olevan kuvan väreissä.
+Download the ISO	Lataa ISO
+Check it and write it to a USB stick	Tarkista se ja kirjoita USB-tikulle
+Browse the Market	Selaa Marketia
+themes, night and day	teemaa, yö ja päivä
+window layouts	ikkuna-asettelua
+from the community	yhteisöltä
+settings kept	asetukset säilyvät
+works offline	toimii ilman verkkoa
+Every built-in theme dresses this whole site too, and stays on as you move around. <kbd>T</kbd> flips through them.	Jokainen sisäänrakennettu teema pukee myös koko tämän sivuston ja pysyy mukana, kun liikut. <kbd>T</kbd> selaa niitä.
+<kbd>T</kbd> flips through the themes on this page · <kbd>D</kbd> day or night	<kbd>T</kbd> selaa sivun teemoja · <kbd>D</kbd> päivä tai yö
+Try it here	Kokeile tässä
+The colours you are wearing now	Värit, jotka sinulla on nyt yllä
+More themes	Lisää teemoja
+Everything a desktop needs, made to match	Kaikki mitä työpöytä tarvitsee, yhteen sovitettuna
+Pick a theme, change everything	Valitse teema, muuta kaikki
+matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.	matugen lukee kuvan ja värittää käyttöliittymän, GTK:n, Qt:n, päätteet ja selaimet uudelleen. Tai kiinnitä kansioteema ja pidä sen paletti.
+A bar shaped your way	Palkki haluamassasi muodossa
+Fifty-eight looks for the bar and thirty-two for up to sixteen docks, three regions of widgets you drag where you want them, and a quick panel under each.	Viisikymmentäkahdeksan ulkoasua palkille ja kolmekymmentäkaksi jopa kuudelletoista telakalle, kolme aluetta pienoisohjelmia, jotka vedät haluamaasi paikkaan, ja pikapaneeli jokaisen alla.
+Thirty-eight window layouts	Kolmekymmentäkahdeksan ikkuna-asettelua
+Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them. On niri they become columns.	Portrait, Centerpiece, Bento, Galleries, Diptychs ja muita, kelluva työpöytä kiinnitysalueineen ja yksi valitsin kaikille. Nirissä niistä tulee sarakkeita.
+A Store you can trust	Kauppa, johon voit luottaa
+Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.	Botti tarkistaa jokaisen Marketin kohteen ja ihminen hyväksyy sen yhteen kiinnitettyyn committiin. Päivitykset tarkistetaan samalla tavalla.
+Updates that keep your settings	Päivitykset, jotka säilyttävät asetuksesi
+Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.	Jokainen päivitys siirtää asetuksesi mukanaan eikä korvaa niitä, ja opas toivottaa sinut tervetulleeksi ensimmäisellä kirjautumisella.
+Lock screens and login	Lukitusnäytöt ja kirjautuminen
+Thirty lock screen designs, face unlock on Hyprland, and ten login screens of Aequalyn's own, drawn in the colours you wear.	Kolmekymmentä lukitusnäyttöä, kasvoavaus Hyprlandissa ja kymmenen Aequalynin omaa kirjautumisnäyttöä, piirrettynä teemasi väreillä.
+Three desktops and a console	Kolme työpöytää ja konsoli
+One shell and one set of settings on Hyprland, niri or labwc, and Aequalyn Gaming for the controller. Each system installs the chosen compositor(s) standalone — picked in the installer, booting into the first picked (Hyprland, then niri, then labwc) — with Gaming as an optional extra; any of the others can be added later with aequalyn install compositor.	Yksi käyttöliittymä ja yhdet asetukset Hyprlandissa, nirissä tai labwc:ssä, ja Aequalyn Gaming ohjaimelle. Jokainen järjestelmä asentaa valitut koostimet itsenäisinä — ne valitaan asentimessa, ja kone käynnistyy ensimmäiseen niistä (Hyprland, sitten niri, sitten labwc) — ja Gaming on valinnainen lisä; muut voi lisätä myöhemmin komennolla aequalyn install compositor.
+How they differ	Miten ne eroavat
+On Hyprland	Hyprlandissa
+The full desktop	Täysi työpöytä
+Thirty-eight window layouts, floating workspaces with title bars, the compositor's own blur and rounding, and thirty lock screens.	Kolmekymmentäkahdeksan ikkuna-asettelua, kelluvat työtilat otsikkopalkkeineen, koostimen oma sumennus ja pyöristys sekä kolmekymmentä lukitusnäyttöä.
+On niri	Nirissä
+Windows in columns	Ikkunat sarakkeissa
+Every window opens beside the others on a strip that scrolls sideways, never squeezed to fit. Aequalyn's layouts become columns.	Jokainen ikkuna avautuu muiden viereen sivusuunnassa vierivälle nauhalle, eikä mitään puristeta mahtumaan. Aequalynin asetteluista tulee sarakkeita.
+On labwc	Labwc:ssä
+Light and stacking	Kevyt ja pinoava
+Windows float where you put them and snap to the edges, workspaces are a three-finger swipe away. Kind to older machines.	Ikkunat kelluvat siinä mihin ne jätät ja kiinnittyvät reunoihin, ja työtilat ovat kolmen sormen pyyhkäisyn päässä. Lempeä vanhoille koneille.
+The console	Konsoli
+A console for the controller	Konsoli ohjaimelle
+Five games or launchers at once, each on a slot of its own, and five apps beside them, on the other screen when you have two.	Viisi peliä tai pelikäynnistintä yhtä aikaa, kukin omalla paikallaan, ja viisi sovellusta rinnalla, toisella näytöllä jos sinulla on kaksi.
+Aequalyn Gaming	Aequalyn Gaming
+A console at the login screen	Konsoli kirjautumisnäytöltä
+When it is installed, pick Aequalyn Gaming at the login screen: a full-screen console made for a controller, in place of the desktop.	Kun se on asennettu, valitse kirjautumisnäytöllä Aequalyn Gaming: koko näytön konsoli, joka on tehty ohjaimelle, työpöydän sijaan.
+Every game in one place	Kaikki pelit yhdessä paikassa
+Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.	Steamin, Lutrisin ja Heroicin pelit, Minecraft-instanssit ja jokainen peliksi luokiteltu sovellus kansikuvineen. Pelikäynnistimet, Steam mukaan lukien, omalla välilehdellään.
+Five games, five apps	Viisi peliä, viisi sovellusta
+The console session runs five games or launchers and five apps side by side, drives apps with the controller as a pointer and brings up its on-screen keyboard by itself.	Konsoli-istunnossa on rinnakkain viisi peliä tai pelikäynnistintä ja viisi sovellusta, sovelluksia ohjataan ohjaimella osoittimena, ja näyttönäppäimistö tulee esiin itsestään.
+Emulators too	Myös emulaattorit
+PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.	PPSSPP, PCSX2, DuckStation, Dolphin ja muut: järjestelmänsä mukaan nimetyssä kansiossa oleva ROM käynnistyy siinä emulaattorissa, joka sinulla on.
+Get it running	Näin pääset alkuun
+On a new machine, on the Arch you already have, or in a window first.	Uuteen koneeseen, nykyiseen Archiisi tai ensin ikkunassa.
+From the ISO	ISOlta
+Boot it, try the live desktop, then install with the guided installer: eight profiles, works offline, encryption if you want it.	Käynnistä siltä, kokeile live-työpöytää ja asenna sitten ohjatulla asentimella: kahdeksan profiilia, toimii ilman verkkoa, salaus halutessasi.
+The install guide	Asennusopas
+On an existing system	Olemassa olevaan järjestelmään
+On Arch already	Jo Archissa
+Put the desktop on the Arch you have, with its Hyprland, niri, labwc and gaming sessions. Your own configuration stays as it is. Best on a minimal Arch: other Arch-based distributions are not guaranteed yet.	Asenna työpöytä nykyiseen Archiisi, mukana Hyprland-, niri-, labwc- ja peli-istunnot. Omat asetustiedostosi pysyvät ennallaan. Parhaiten pelkistetyssä Archissa: muita Arch-pohjaisia jakeluja ei vielä taata.
+Install from a terminal	Asenna päätteestä
+In a virtual machine	Virtuaalikoneessa
+Try it first	Kokeile ensin
+Test the ISO in a virtual machine, or build your own from the sources. For daily use, install it on the disk.	Testaa ISOa virtuaalikoneessa tai koosta omasi lähdekoodista. Päivittäiseen käyttöön asenna se levylle.
+Build the ISO	Koosta ISO
+What is new	Mitä uutta
+Lately	Viime aikoina
+All news	Kaikki uutiset
+Make it yours	Tee siitä omasi
+Plugins, themes and more, made by others	Muiden tekemiä liitännäisiä, teemoja ja muuta
+All of the Market	Koko Market
+Made something?	Teitkö jotain?
+Publish a plugin, theme, wallpaper pack, cursor, look or app with an issue form. Once approved it gets its own page here.	Julkaise liitännäinen, teema, taustakuvapaketti, osoitin, ulkoasu tai sovellus issue-lomakkeella. Hyväksynnän jälkeen se saa tänne oman sivunsa.
+Publish in the Market	Julkaise Marketissa
+Everything about Aequalyn	Kaikki Aequalynista
+How to install it, use it, make it yours, publish to the Market and build it, in 46 pages made from the repositories' own documentation. Press <kbd>/</kbd> to search.	Miten sen asentaa, miten sitä käyttää, miten siitä tekee omansa, miten Marketissa julkaistaan ja miten se koostetaan, 46 sivulla, jotka on tehty repositorioiden omista ohjeista. Hae painamalla <kbd>/</kbd>.
+Search the docs	Hae ohjeista
+Overview	Yleiskatsaus
+Sections	Osiot
+On this page	Tällä sivulla
+Previous	Edellinen
+Next	Seuraava
+Edit it on GitHub	Muokkaa GitHubissa
+Breadcrumb	Murupolku
+Getting started	Alkuun pääseminen
+How it works	Miten se toimii
+Sessions	Istunnot
+Store and Market	Kauppa ja Market
+The desktop	Työpöytä
+Build and contribute	Koostaminen ja osallistuminen
+Introduction	Johdanto
+Install from the ISO	Asennus ISOlta
+On an existing Arch system	Olemassa olevaan Arch-järjestelmään
+Virtual machines	Virtuaalikoneet
+The live session	Live-istunto
+Updating	Päivittäminen
+Getting help	Avun saaminen
+Architecture	Arkkitehtuuri
+The repositories	Repositoriot
+Packages and profiles	Paketit ja profiilit
+The installer contract	Asentimen sopimus
+Security model	Turvallisuusmalli
+Watchdog and plugin sandbox	Watchdog ja liitännäisten hiekkalaatikko
+The sessions	Istunnot
+Floating workspaces	Kelluvat työtilat
+Keybinds	Näppäinyhdistelmät
+Bar and docks	Palkki ja telakat
+Control center	Ohjauskeskus
+Themes and wallpapers	Teemat ja taustakuvat
+Built-in themes	Sisäänrakennetut teemat
+The theme format	Teeman muoto
+Lock screen	Lukitusnäyttö
+The session lock	Istunnon lukitus
+Login screens	Kirjautumisnäytöt
+Web apps	Verkkosovellukset
+AI and development tools	Tekoäly- ja kehitystyökalut
+The Store	Kauppa
+The Market	Market
+Publish a plugin	Julkaise liitännäinen
+Publish a theme	Julkaise teema
+Publish a wallpaper pack	Julkaise taustakuvapaketti
+Publish a cursor	Julkaise osoitin
+Publish a look	Julkaise ulkoasu
+Publish an app	Julkaise sovellus
+Plugins inside	Liitännäiset sisältä
+The shell&#x27;s layout	Käyttöliittymän rakenne
+Run the shell from a checkout	Käyttöliittymän ajaminen checkoutista
+Contributing	Osallistuminen
+Gaming	Pelaaminen
+Aequalyn FM	Aequalyn FM
+Everything the Aequalyn Store offers. Built-in items come with every install; community items are checked by the bot and approved by a reviewer at one commit.	Kaikki, mitä Aequalynin Kauppa tarjoaa. Sisäänrakennetut tulevat jokaisen asennuksen mukana; yhteisön kohteet tarkistaa botti ja hyväksyy tarkastaja yhteen committiin.
+Search the Market	Hae Marketista
+Search names, descriptions, authors	Hae nimiä, kuvauksia, tekijöitä
+Kind	Tyyppi
+Kinds	Tyypit
+Built in and community	Sisäänrakennetut ja yhteisön
+Built in	Sisäänrakennettu
+Variant	Muunnelma
+Night and day	Yö ja päivä
+Night	Yö
+Day	Päivä
+Sort by	Järjestä
+Featured	Nostot
+Best rated	Parhaiten arvioidut
+Newest	Uusimmat
+Most hearts	Eniten sydämiä
+Most installed (copied)	Eniten asennettu (kopioitu)
+Most viewed	Katsotuimmat
+Name, A to Z	Nimi, A–Ö
+View	Näkymä
+Grid	Ruudukko
+List	Luettelo
+Carousel	Karuselli
+Filmstrip	Filminauha
+Spotlight	Valokeila
+Carousel, like the theme picker	Karuselli, kuten teemavalitsin
+Filmstrip, like the wallpaper picker	Filminauha, kuten taustakuvavalitsin
+Spotlight, like the layout picker	Valokeila, kuten asetteluvalitsin
+Loading the Market…	Ladataan Marketia…
+Pages	Sivut
+Install	Asenna
+Copy	Kopioi
+Copy the command	Kopioi komento
+Or open the Store on your Aequalyn desktop and find it under Themes.	Tai avaa Kauppa Aequalyn-työpöydälläsi ja etsi se kohdasta Teemat.
+Or open the Store on your Aequalyn desktop and find it under Wallpapers.	Tai avaa Kauppa Aequalyn-työpöydälläsi ja etsi se kohdasta Taustakuvat.
+Ratings	Arviot
+Your rating	Oma arviosi
+Click a star; click it again to take it back.	Napsauta tähteä; peru napsauttamalla uudelleen.
+No ratings yet	Ei vielä arvioita
+Not rated yet	Ei vielä arvioitu
+Heart	Sydän
+hearts	sydäntä
+copies	kopiota
+views	katselua
+More like this	Lisää samanlaisia
+Licence	Lisenssi
+By	Tekijä
+From	Lähde
+Reviewed at	Tarkistettu
+Approved	Hyväksytty
+Palette	Paletti
+Inside	Sisältö
+Theme	Teema
+Wallpaper	Taustakuva
+Wallpaper pack	Taustakuvapaketti
+Look	Ulkoasu
+A wallpaper that comes with Aequalyn.	Aequalynin mukana tuleva taustakuva.
+Aequalyn (built in)	Aequalyn (sisäänrakennettu)
+More wallpapers	Lisää taustakuvia
+Themes in the Market	Teemat Marketissa
+Come and say hello	Tule moikkaamaan
+Talk with other people who use it, share your setup, and publish what you make in the Market, where every Aequalyn Store finds it.	Juttele muiden käyttäjien kanssa, jaa oma työpöytäsi ja julkaise tekemäsi Marketissa, josta jokainen Aequalynin Kauppa löytää sen.
+Join our Discord community	Liity Discord-yhteisöömme
+Ask questions, share your setup and chat with other Aequalyn users.	Kysy, jaa oma työpöytäsi ja juttele muiden Aequalynin käyttäjien kanssa.
+Join our Reddit community	Liity Reddit-yhteisöömme
+Discuss Aequalyn and share setups on r/Aequalyn.	Keskustele Aequalynista ja jaa työpöytiä r/Aequalynissa.
+Questions, setups and help, as it happens.	Kysymyksiä, työpöytiä ja apua heti.
+Setups, ideas and longer threads on r/Aequalyn.	Työpöytiä, ideoita ja pidempiä ketjuja r/Aequalynissa.
+Publish it	Julkaise se
+Publish a plugin, theme, cursor, wallpaper pack, look or app with an issue form; the bot checks it and a reviewer approves it at the commit that was checked.	Julkaise liitännäinen, teema, osoitin, taustakuvapaketti, ulkoasu tai sovellus issue-lomakkeella; botti tarkistaa sen, ja tarkastaja hyväksyy sen tarkistettuun committiin.
+Name its repository after it (below) and put it on GitHub.	Nimeä repositorio sen mukaan (alla) ja vie se GitHubiin.
+Open an issue with the Publish form for its kind. The bot pins the commit, checks it and posts a report.	Avaa issue tyypin Publish-lomakkeella. Botti kiinnittää commitin, tarkistaa sen ja kirjoittaa raportin.
+A reviewer reads it. Approved, it goes into the catalog at that exact commit, and every Store offers it.	Tarkastaja lukee sen. Hyväksyttynä se menee luetteloon juuri siinä commitissa, ja jokainen Kauppa tarjoaa sitä.
+A Store installs only the commit that was reviewed. To update, push the new version and open the Update form: until it is reviewed too, what you pushed reaches nobody.	Kauppa asentaa vain tarkistetun commitin. Päivittääksesi puske uusi versio ja avaa Update-lomake: ennen kuin sekin on tarkistettu, puskemasi ei päädy kenellekään.
+Repository names and ids	Repositorioiden nimet ja tunnisteet
+The rules	Säännöt
+The same everywhere we meet: on Discord, on Reddit, in issues and in the Market.	Samat kaikkialla missä tapaamme: Discordissa, Redditissä, issueissa ja Marketissa.
+<strong>Be kind.</strong> No harassment, insults or hate, about anyone, for any reason.	<strong>Ole ystävällinen.</strong> Ei häirintää, solvauksia tai vihaa ketään kohtaan, mistään syystä.
+<strong>Help, don't gatekeep.</strong> Everybody started somewhere; answer the question that was asked.	<strong>Auta, älä sulje ulos.</strong> Kaikki ovat aloittaneet jostain; vastaa siihen, mitä kysyttiin.
+<strong>Credit what you build on.</strong> Say where wallpapers, icons and code come from, with their license.	<strong>Mainitse, minkä päälle rakennat.</strong> Kerro, mistä taustakuvat, kuvakkeet ja koodi ovat, lisensseineen.
+<strong>No malware, no piracy.</strong> Nothing that hides what it does, takes what is not yours, or ships fonts, pictures or code without the right to.	<strong>Ei haittaohjelmia, ei piratismia.</strong> Ei mitään, mikä peittelee mitä tekee, ottaa sellaista mikä ei ole sinun tai sisältää fontteja, kuvia tai koodia ilman oikeutta.
+<strong>No spam.</strong> Share what you made where it fits, once; no ads, no referral links.	<strong>Ei roskapostia.</strong> Jaa tekemäsi siellä minne se sopii, kerran; ei mainoksia eikä suosituslinkkejä.
+<strong>Security problems go privately to the maintainers</strong>, not into a public thread, so they can be fixed first.	<strong>Tietoturvaongelmat kerrotaan yksityisesti ylläpitäjille</strong>, ei julkisessa ketjussa, jotta ne voidaan korjata ensin.
+Moderators may remove what breaks them, and remove whoever keeps breaking them.	Moderaattorit voivat poistaa sääntöjä rikkovan sisällön ja sen, joka rikkoo niitä jatkuvasti.
+Make Aequalyn with us	Tee Aequalynia kanssamme
+Publish to the <a href="/market/">Market</a>, report what breaks, or send a pull request to any of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Julkaise <a href="/market/">Marketissa</a>, ilmoita mikä hajoaa tai lähetä pull request mihin tahansa <a href="https://github.com/Aequalyn" rel="noopener">repositorioista</a>.
+Get in touch	Ota yhteyttä
+Write to us	Kirjoita meille
+For anything else, including privacy requests about this site.	Kaikkeen muuhun, myös tätä sivustoa koskeviin tietosuojapyyntöihin.
+Your name	Nimesi
+Your email	Sähköpostisi
+Message	Viesti
+Send	Lähetä
+We use what you send only to answer you. See the <a href="/privacy/">privacy policy</a>.	Käytämme lähettämääsi vain vastataksemme sinulle. Katso <a href="/privacy/">tietosuojakäytäntö</a>.
+Leave this empty	Jätä tämä tyhjäksi
+A bug	Virhe
+Open an issue on the repository it belongs to; the desktop's own goes to aequalyn.	Avaa issue siihen repositorioon, johon se kuuluu; työpöydän omat menevät aequalyniin.
+Submission	Lähetys
+Publish, update or report an item through the Market's issue forms.	Julkaise, päivitä tai ilmianna kohde Marketin issue-lomakkeilla.
+Security	Turvallisuus
+Website	Verkkosivusto
+Who makes Aequalyn	Ketkä tekevät Aequalynia
+Aequalyn is made in the open by three people, with help from everyone who publishes to the Market or opens an issue.	Aequalynia tekee avoimesti kolme ihmistä, apunaan kaikki, jotka julkaisevat Marketissa tai avaavat issuen.
+Maintainer	Ylläpitäjä
+Member	Jäsen
+GitHub profile	GitHub-profiili
+Want to help?	Haluatko auttaa?
+Every part of Aequalyn is on GitHub, in the open.	Aequalynin jokainen osa on avoimesti GitHubissa.
+Quickshell shell	Quickshell-käyttöliittymä
+website	verkkosivusto
+installer	asennin
+themes	teemat
+core desktop	työpöydän ydin
+ISO and live session	ISO ja live-istunto
+packages	paketit
+lock and login screens	lukitus- ja kirjautumisnäytöt
+virtual machines	virtuaalikoneet
+tester	testaus
+What changed in the desktop, its themes and the Market.	Mikä on muuttunut työpöydässä, sen teemoissa ja Marketissa.
+Releases, the installer, the sessions and the Market, as they happen. Search by word or pick a tag; every change is also in the commits of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Julkaisut, asennin, istunnot ja Market, sitä mukaa kun tapahtuu. Hae sanalla tai valitse tunniste; jokainen muutos on myös <a href="https://github.com/Aequalyn" rel="noopener">repositorioiden</a> commiteissa.
+Search the news	Hae uutisista
+Tags	Tunnisteet
+Tag	Tunniste
+No post matches. Try another word or tag.	Mikään julkaisu ei täsmää. Kokeile toista sanaa tai tunnistetta.
+Newer	Uudemmat
+Older	Vanhemmat
+Just landed	Juuri julkaistu
+Nothing <span>here</span>.	<span>Täällä</span> ei ole mitään.
+This page has moved, or it never was. Perhaps the Market has what you were after.	Tämä sivu on siirtynyt, tai sitä ei koskaan ollut. Ehkä Marketissa on se, mitä etsit.
+A faster installer: no NVIDIA compiling, one boot image	Nopeampi asennin: ei NVIDIAn kääntämistä, yksi käynnistyskuva
+The installer stopped compiling the NVIDIA driver, builds the boot image once instead of three times and takes no snapshots of a half-installed system.	Asennin ei enää käännä NVIDIA-ajuria, koostaa käynnistyskuvan kerran kolmen sijaan eikä ota tilannevedoksia puoliksi asennetusta järjestelmästä.
+Legacy BIOS installs work, GNOME Boxes included	Asennus vanhassa BIOS-tilassa toimii, myös GNOME Boxesissa
+A machine started in legacy BIOS mode now gets the small partition the Limine boot loader needs, so a whole-disk install finishes and boots.	Vanhassa BIOS-tilassa käynnistetty kone saa nyt pienen osion, jonka Limine-käynnistyslataaja tarvitsee, joten koko levyn asennus valmistuu ja käynnistyy.
+Run Aequalyn in a virtual machine, for testing	Aja Aequalynia virtuaalikoneessa testausta varten
+GNOME Boxes, Oracle VirtualBox and VMware Workstation can now run the live ISO, the installer and the installed desktop, with each program&#x27;s guest tools set up by themselves.	GNOME Boxes, Oracle VirtualBox ja VMware Workstation pystyvät nyt ajamaan live-ISOa, asenninta ja asennettua työpöytää, ja kunkin ohjelman vierastyökalut asettuvat itsestään.
+Local LLM joins the Market	Local LLM tulee Marketiin
+niri and labwc catch up: Alt + Tab, Screens and Plume	niri ja labwc saavat kiinni: Alt + Tab, Näytöt ja Plume
+The full window switcher, the Super + O screen manager and the Plume cursor effects now work in the niri and labwc sessions as they do on Hyprland.	Täysi ikkunanvaihtaja, Super + O -näyttöjen hallinta ja Plumen osoitintehosteet toimivat nyt niri- ja labwc-istunnoissa kuten Hyprlandissa.
+The Market opens	Market avautuu
+The Market now has a home on the web: every plugin, theme, wallpaper, app, cursor and look, with a page of its own as soon as it is approved.	Marketilla on nyt koti verkossa: jokainen liitännäinen, teema, taustakuva, sovellus, osoitin ja ulkoasu saa oman sivun heti, kun se on hyväksytty.
+The website is on its way	Verkkosivusto on tulossa
+Thirty gradient themes, six metals and stones	Kolmekymmentä liukuväriteemaa, kuusi metallia ja kiveä
+Thirty gradient themes and gold, silver, bronze, ruby, emerald and platinum, each with a day variant, are built in and ready in the Store.	Kolmekymmentä liukuväriteemaa sekä kulta, hopea, pronssi, rubiini, smaragdi ja platina, kukin päivämuunnelmineen, ovat sisäänrakennettuina ja valmiina Kaupassa.
+aequalyn.com goes live, hardened	aequalyn.com avautuu, kovennettuna
+The website now lives at aequalyn.com, with a strict script policy, HTTPS everywhere and a deploy that only accepts signed uploads.	Sivusto on nyt osoitteessa aequalyn.com: tiukka skriptikäytäntö, HTTPS kaikkialla ja julkaisu, joka hyväksyy vain allekirjoitetut lähetykset.
+The bar gets a bell with its own quick panel in every session, web apps open from the dock again, and the website moves to aequalyn.com.	Palkki saa jokaisessa istunnossa kellon omalla pikapaneelillaan, verkkosovellukset avautuvat taas telakasta ja sivusto muuttaa osoitteeseen aequalyn.com.
+The first version of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.	Aequalynin ensimmäinen versio: 33 ikkuna-asettelua, taustakuvasta otettu paletti jokaiselle sovellukselle ja valitsin teemoille, taustakuville, palkille ja telakoille.
+nightdevil00&#x27;s Local LLM plugin is in the Market: a chat window for the models you already run on your own machine with Ollama, llama.cpp or OpenCode.	Käyttäjän nightdevil00 Local LLM -liitännäinen on Marketissa: keskusteluikkuna malleille, joita jo ajat omalla koneellasi Ollamalla, llama.cpp:llä tai OpenCodella.
+Five games and five apps at once, each on a slot of its own, an on-screen keyboard and the controller as a mouse.	Viisi peliä ja viisi sovellusta yhtä aikaa, kukin omalla paikallaan, näyttönäppäimistö ja ohjain hiirenä.
+Switch to night	Vaihda yöhön
+Switch to day	Vaihda päivään
+Copied to the clipboard	Kopioitu leikepöydälle
+Plugin	Liitännäinen
+App	Sovellus
+Cursor	Osoitin
+No preview	Ei esikatselua
+Rated %1 of 5 by %2	Arvio %1/5, arvioijia %2
+Rated %1 of 5	Arvio %1/5
+Hearts	Sydämet
+Copies of the install command	Asennuskomennon kopioinnit
+Views	Katselut
+by %1	tekijä %1
+Filmstrip, scroll sideways	Filminauha, vieritä sivulle
+Open its page	Avaa sen sivu
+Nothing matches yet.	Mikään ei vielä täsmää.
+Publish the first one	Julkaise ensimmäinen
+Page %1	Sivu %1
+Catalog updated %1	Luettelo päivitetty %1
+The catalog could not be loaded.	Luetteloa ei voitu ladata.
+%1 rating	%1 arvio
+%1 ratings	%1 arviota
+You gave it %1 star.	Annoit %1 tähden.
+You gave it %1 stars.	Annoit %1 tähteä.
+Nothing found for “%1”.	Haulla ”%1” ei löytynyt mitään.
+Sending…	Lähetetään…
+Thank you, your message is on its way.	Kiitos, viestisi on matkalla.
+It could not be sent. Please try again later, or open an issue on GitHub.	Lähetys ei onnistunut. Yritä myöhemmin uudelleen tai avaa issue GitHubissa.
+Enlarged picture	Suurennettu kuva
+Close	Sulje
+Colours from the wallpaper	Värit taustakuvasta
+Most loved	Pidetyimmät
+Registry · browse everything	Rekisteri · selaa kaikkea
+%1 item	%1 kohde
+%1 items	%1 kohdetta
+page %1 of %2	sivu %1/%2
+Something wrong?	Onko jokin pielessä?
+The shell's layout	Käyttöliittymän rakenne
+Themes and login	Teemat ja kirjautuminen
+Help	Apua

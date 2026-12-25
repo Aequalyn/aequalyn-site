@@ -1,0 +1,357 @@
+# The site's pages: English, then this language.
+Home	Strona główna
+News	Aktualności
+Market	Market
+Everything	Wszystko
+Plugins	Wtyczki
+Themes	Motywy
+Wallpapers	Tapety
+Apps	Aplikacje
+Cursors	Kursory
+Looks	Wyglądy
+Community	Społeczność
+Docs	Dokumentacja
+Team	Zespół
+Contact	Kontakt
+Menu	Menu
+Day or night	Dzień lub noc
+Choose a theme	Wybierz motyw
+Aequalyn on GitHub	Aequalyn na GitHubie
+Aequalyn on Discord	Aequalyn na Discordzie
+Get Aequalyn	Pobierz Aequalyn
+Find a theme	Znajdź motyw
+Aequalyn, home	Aequalyn, strona główna
+Skip to content	Przejdź do treści
+Language	Język
+An Arch Linux desktop built around a Quickshell shell, on Hyprland, niri or labwc, coloured by your wallpaper.	Pulpit na Arch Linuksie zbudowany wokół powłoki Quickshell, na Hyprlandzie, niri lub labwc, w kolorach twojej tapety.
+Explore	Odkrywaj
+Documentation	Dokumentacja
+Get the ISO	Pobierz ISO
+Publish yours	Opublikuj swoje
+Source	Kod źródłowy
+GitHub organisation	Organizacja na GitHubie
+This site	Ta strona
+Privacy policy	Polityka prywatności
+Terms and conditions	Regulamin
+Aequalyn contributors. Free software under each repository's licence.	Współtwórcy Aequalyn. Wolne oprogramowanie na licencji danego repozytorium.
+Not affiliated with Arch Linux, Hyprland, niri or labwc.	Bez powiązań z Arch Linux, Hyprland, niri ani labwc.
+Aequalyn · an Arch Linux desktop coloured by your wallpaper	Aequalyn · pulpit na Arch Linuksie w kolorach twojej tapety
+A desktop that <span>wears your wallpaper</span>.	Pulpit, który <span>nosi twoją tapetę</span>.
+An Arch Linux distribution on one ISO, with the whole desktop in it: a shaped bar and up to sixteen docks, a control center, a Store, thirty-eight window layouts and a console for games, on Hyprland, niri or labwc, all coloured by the picture behind them.	Dystrybucja Arch Linux na jednym ISO, z całym pulpitem w środku: pasek o wybranym kształcie i do szesnastu doków, centrum sterowania, Sklep, trzydzieści osiem układów okien i konsola do gier, na Hyprlandzie, niri lub labwc, a wszystko w kolorach obrazu w tle.
+Download the ISO	Pobierz ISO
+Check it and write it to a USB stick	Sprawdź je i zapisz na pendrivie
+Browse the Market	Przeglądaj Market
+themes, night and day	motywy, noc i dzień
+window layouts	układy okien
+from the community	od społeczności
+settings kept	ustawienia zostają
+works offline	działa bez internetu
+Every built-in theme dresses this whole site too, and stays on as you move around. <kbd>T</kbd> flips through them.	Każdy wbudowany motyw ubiera też całą tę stronę i zostaje, gdy po niej chodzisz. <kbd>T</kbd> przełącza je po kolei.
+<kbd>T</kbd> flips through the themes on this page · <kbd>D</kbd> day or night	<kbd>T</kbd> przełącza motywy na tej stronie · <kbd>D</kbd> dzień lub noc
+Try it here	Wypróbuj tutaj
+The colours you are wearing now	Kolory, które teraz nosisz
+More themes	Więcej motywów
+Everything a desktop needs, made to match	Wszystko, czego potrzebuje pulpit, dopasowane do siebie
+Pick a theme, change everything	Wybierz motyw, zmień wszystko
+matugen reads the picture and recolours the shell, GTK, Qt, terminals and browsers. Or pin a folder theme and keep its palette.	matugen odczytuje obraz i przebarwia powłokę, GTK, Qt, terminale i przeglądarki. Możesz też przypiąć motyw z folderu i zachować jego paletę.
+A bar shaped your way	Pasek o twoim kształcie
+Fifty-eight looks for the bar and thirty-two for up to sixteen docks, three regions of widgets you drag where you want them, and a quick panel under each.	Pięćdziesiąt osiem wyglądów paska i trzydzieści dwa dla maksymalnie szesnastu doków, trzy strefy widżetów, które przeciągasz tam, gdzie chcesz, i szybki panel pod każdą.
+Thirty-eight window layouts	Trzydzieści osiem układów okien
+Portrait, Centerpiece, Bento, Galleries, Diptychs and more, a floating desktop with snap zones, and a picker for all of them. On niri they become columns.	Portrait, Centerpiece, Bento, Galleries, Diptychs i inne, pływający pulpit ze strefami przyciągania i jeden wybór dla nich wszystkich. Na niri stają się kolumnami.
+A Store you can trust	Sklep, któremu można zaufać
+Every Market item is checked by a bot and approved by a person at one pinned commit. Updates are reviewed the same way.	Każdy element Marketu sprawdza bot, a zatwierdza człowiek przy jednym, przypiętym commicie. Aktualizacje są sprawdzane tak samo.
+Updates that keep your settings	Aktualizacje, które zachowują ustawienia
+Each update migrates what you set instead of replacing it, and a guide welcomes you at the first login.	Każda aktualizacja przenosi twoje ustawienia, zamiast je zastępować, a przy pierwszym logowaniu wita cię przewodnik.
+Lock screens and login	Ekrany blokady i logowanie
+Thirty lock screen designs, face unlock on Hyprland, and ten login screens of Aequalyn's own, drawn in the colours you wear.	Trzydzieści ekranów blokady, odblokowywanie twarzą na Hyprlandzie i dziesięć własnych ekranów logowania Aequalyn, rysowanych w kolorach, które nosisz.
+Three desktops and a console	Trzy pulpity i konsola
+One shell and one set of settings on Hyprland, niri or labwc, and Aequalyn Gaming for the controller. Each system installs the chosen compositor(s) standalone — picked in the installer, booting into the first picked (Hyprland, then niri, then labwc) — with Gaming as an optional extra; any of the others can be added later with aequalyn install compositor.	Jedna powłoka i jeden zestaw ustawień na Hyprlandzie, niri lub labwc oraz Aequalyn Gaming dla kontrolera. Każdy system instaluje wybrane kompozytory samodzielnie — wybierasz je w instalatorze, a uruchamia się pierwszy z nich (Hyprland, potem niri, potem labwc) — z Gaming jako opcjonalnym dodatkiem; pozostałe można dodać później przez aequalyn install compositor.
+How they differ	Czym się różnią
+On Hyprland	Na Hyprlandzie
+The full desktop	Pełny pulpit
+Thirty-eight window layouts, floating workspaces with title bars, the compositor's own blur and rounding, and thirty lock screens.	Trzydzieści osiem układów okien, pływające obszary robocze z paskami tytułu, rozmycie i zaokrąglenia samego kompozytora oraz trzydzieści ekranów blokady.
+On niri	Na niri
+Windows in columns	Okna w kolumnach
+Every window opens beside the others on a strip that scrolls sideways, never squeezed to fit. Aequalyn's layouts become columns.	Każde okno otwiera się obok innych na wstędze przewijanej w bok, nigdy nie jest ściskane. Układy Aequalyn stają się kolumnami.
+On labwc	Na labwc
+Light and stacking	Lekko i warstwami
+Windows float where you put them and snap to the edges, workspaces are a three-finger swipe away. Kind to older machines.	Okna pływają tam, gdzie je położysz, i przyciągają się do krawędzi; obszary robocze zmieniasz gestem trzech palców. Łaskawe dla starszych komputerów.
+The console	Konsola
+A console for the controller	Konsola dla kontrolera
+Five games or launchers at once, each on a slot of its own, and five apps beside them, on the other screen when you have two.	Pięć gier lub launcherów naraz, każda na własnym miejscu, a obok pięć aplikacji, na drugim ekranie, jeśli go masz.
+Aequalyn Gaming	Aequalyn Gaming
+A console at the login screen	Konsola na ekranie logowania
+When it is installed, pick Aequalyn Gaming at the login screen: a full-screen console made for a controller, in place of the desktop.	Gdy jest zainstalowane, wybierz Aequalyn Gaming na ekranie logowania: pełnoekranowa konsola stworzona dla kontrolera, zamiast pulpitu.
+Every game in one place	Wszystkie gry w jednym miejscu
+Steam, Lutris and Heroic games, Minecraft instances and every app filed as a game, with their covers. Launchers, Steam among them, on a tab of their own.	Gry ze Steama, Lutrisa i Heroic, instancje Minecrafta i każda aplikacja oznaczona jako gra, z okładkami. Launchery, w tym Steam, na osobnej karcie.
+Five games, five apps	Pięć gier, pięć aplikacji
+The console session runs five games or launchers and five apps side by side, drives apps with the controller as a pointer and brings up its on-screen keyboard by itself.	Sesja konsoli uruchamia obok siebie pięć gier lub launcherów i pięć aplikacji, steruje aplikacjami kontrolerem jako wskaźnikiem i sama wywołuje klawiaturę ekranową.
+Emulators too	Emulatory też
+PPSSPP, PCSX2, DuckStation, Dolphin and the rest: a ROM in a folder named after its system plays in the emulator you have.	PPSSPP, PCSX2, DuckStation, Dolphin i reszta: ROM w folderze nazwanym jak jego system uruchamia się w emulatorze, który masz.
+Get it running	Uruchom to
+On a new machine, on the Arch you already have, or in a window first.	Na nowym komputerze, na Archu, który już masz, albo najpierw w oknie.
+From the ISO	Z ISO
+Boot it, try the live desktop, then install with the guided installer: eight profiles, works offline, encryption if you want it.	Uruchom z niego komputer, wypróbuj pulpit na żywo, a potem zainstaluj z pomocą instalatora: osiem profili, działa bez internetu, szyfrowanie na życzenie.
+The install guide	Przewodnik instalacji
+On an existing system	Na istniejącym systemie
+On Arch already	Już na Archu
+Put the desktop on the Arch you have, with its Hyprland, niri, labwc and gaming sessions. Your own configuration stays as it is. Best on a minimal Arch: other Arch-based distributions are not guaranteed yet.	Zainstaluj pulpit na swoim Archu, z sesjami Hyprland, niri, labwc i Gaming. Twoja konfiguracja zostaje taka, jaka jest. Najlepiej na minimalnym Archu: inne dystrybucje oparte na Archu nie są jeszcze gwarantowane.
+Install from a terminal	Zainstaluj z terminala
+In a virtual machine	W maszynie wirtualnej
+Try it first	Najpierw wypróbuj
+Test the ISO in a virtual machine, or build your own from the sources. For daily use, install it on the disk.	Przetestuj ISO w maszynie wirtualnej albo zbuduj własne ze źródeł. Do codziennej pracy zainstaluj na dysku.
+Build the ISO	Zbuduj ISO
+What is new	Co nowego
+Lately	Ostatnio
+All news	Wszystkie aktualności
+Make it yours	Zrób to po swojemu
+Plugins, themes and more, made by others	Wtyczki, motywy i inne, stworzone przez innych
+All of the Market	Cały Market
+Made something?	Masz coś swojego?
+Publish a plugin, theme, wallpaper pack, cursor, look or app with an issue form. Once approved it gets its own page here.	Opublikuj wtyczkę, motyw, zestaw tapet, kursor, wygląd lub aplikację przez formularz zgłoszenia. Po zatwierdzeniu dostaje tu własną stronę.
+Publish in the Market	Opublikuj w Markecie
+Everything about Aequalyn	Wszystko o Aequalyn
+How to install it, use it, make it yours, publish to the Market and build it, in 46 pages made from the repositories' own documentation. Press <kbd>/</kbd> to search.	Jak zainstalować, używać, dostosować, publikować w Markecie i budować, na 46 stronach z dokumentacji samych repozytoriów. Naciśnij <kbd>/</kbd>, aby szukać.
+Search the docs	Szukaj w dokumentacji
+Overview	Przegląd
+Sections	Sekcje
+On this page	Na tej stronie
+Previous	Poprzednia
+Next	Następna
+Edit it on GitHub	Edytuj na GitHubie
+Breadcrumb	Ścieżka nawigacji
+Getting started	Pierwsze kroki
+How it works	Jak to działa
+Sessions	Sesje
+Store and Market	Sklep i Market
+The desktop	Pulpit
+Build and contribute	Budowanie i współpraca
+Introduction	Wprowadzenie
+Install from the ISO	Instalacja z ISO
+On an existing Arch system	Na istniejącym systemie Arch
+Virtual machines	Maszyny wirtualne
+The live session	Sesja live
+Updating	Aktualizowanie
+Getting help	Pomoc
+Architecture	Architektura
+The repositories	Repozytoria
+Packages and profiles	Pakiety i profile
+The installer contract	Kontrakt instalatora
+Security model	Model bezpieczeństwa
+Watchdog and plugin sandbox	Watchdog i piaskownica wtyczek
+The sessions	Sesje
+Floating workspaces	Pływające obszary robocze
+Keybinds	Skróty klawiszowe
+Bar and docks	Pasek i doki
+Control center	Centrum sterowania
+Themes and wallpapers	Motywy i tapety
+Built-in themes	Wbudowane motywy
+The theme format	Format motywu
+Lock screen	Ekran blokady
+The session lock	Blokada sesji
+Login screens	Ekrany logowania
+Web apps	Aplikacje webowe
+AI and development tools	Narzędzia AI i programistyczne
+The Store	Sklep
+The Market	Market
+Publish a plugin	Publikowanie wtyczki
+Publish a theme	Publikowanie motywu
+Publish a wallpaper pack	Publikowanie zestawu tapet
+Publish a cursor	Publikowanie kursora
+Publish a look	Publikowanie wyglądu
+Publish an app	Publikowanie aplikacji
+Plugins inside	Wtyczki od środka
+The shell&#x27;s layout	Budowa powłoki
+Run the shell from a checkout	Uruchamianie powłoki z checkoutu
+Contributing	Współpraca
+Gaming	Gry
+Aequalyn FM	Aequalyn FM
+Everything the Aequalyn Store offers. Built-in items come with every install; community items are checked by the bot and approved by a reviewer at one commit.	Wszystko, co oferuje Sklep Aequalyn. Elementy wbudowane są w każdej instalacji; te od społeczności sprawdza bot, a zatwierdza recenzent przy jednym commicie.
+Search the Market	Szukaj w Markecie
+Search names, descriptions, authors	Szukaj nazw, opisów, autorów
+Kind	Rodzaj
+Kinds	Rodzaje
+Built in and community	Wbudowane i od społeczności
+Built in	Wbudowane
+Variant	Wariant
+Night and day	Noc i dzień
+Night	Noc
+Day	Dzień
+Sort by	Sortuj według
+Featured	Polecane
+Best rated	Najwyżej oceniane
+Newest	Najnowsze
+Most hearts	Najwięcej serc
+Most installed (copied)	Najczęściej instalowane (kopiowane)
+Most viewed	Najczęściej oglądane
+Name, A to Z	Nazwa, A do Z
+View	Widok
+Grid	Siatka
+List	Lista
+Carousel	Karuzela
+Filmstrip	Taśma filmowa
+Spotlight	Reflektor
+Carousel, like the theme picker	Karuzela, jak w wyborze motywów
+Filmstrip, like the wallpaper picker	Taśma filmowa, jak w wyborze tapet
+Spotlight, like the layout picker	Reflektor, jak w wyborze układów
+Loading the Market…	Wczytywanie Marketu…
+Pages	Strony
+Install	Zainstaluj
+Copy	Kopiuj
+Copy the command	Kopiuj polecenie
+Or open the Store on your Aequalyn desktop and find it under Themes.	Albo otwórz Sklep na pulpicie Aequalyn i znajdź to w Motywach.
+Or open the Store on your Aequalyn desktop and find it under Wallpapers.	Albo otwórz Sklep na pulpicie Aequalyn i znajdź to w Tapetach.
+Ratings	Oceny
+Your rating	Twoja ocena
+Click a star; click it again to take it back.	Kliknij gwiazdkę; kliknij ponownie, aby ją cofnąć.
+No ratings yet	Brak ocen
+Not rated yet	Jeszcze bez oceny
+Heart	Serce
+hearts	serca
+copies	kopie
+views	wyświetlenia
+More like this	Więcej podobnych
+Licence	Licencja
+By	Autor
+From	Źródło
+Reviewed at	Sprawdzono przy
+Approved	Zatwierdzono
+Palette	Paleta
+Inside	Zawartość
+Theme	Motyw
+Wallpaper	Tapeta
+Wallpaper pack	Zestaw tapet
+Look	Wygląd
+A wallpaper that comes with Aequalyn.	Tapeta dołączona do Aequalyn.
+Aequalyn (built in)	Aequalyn (wbudowane)
+More wallpapers	Więcej tapet
+Themes in the Market	Motywy w Markecie
+Come and say hello	Wpadnij się przywitać
+Talk with other people who use it, share your setup, and publish what you make in the Market, where every Aequalyn Store finds it.	Porozmawiaj z innymi użytkownikami, pokaż swój pulpit i publikuj swoje prace w Markecie, gdzie znajdzie je każdy Sklep Aequalyn.
+Join our Discord community	Dołącz do nas na Discordzie
+Ask questions, share your setup and chat with other Aequalyn users.	Zadawaj pytania, pokaż swój pulpit i rozmawiaj z innymi użytkownikami Aequalyn.
+Join our Reddit community	Dołącz do nas na Reddicie
+Discuss Aequalyn and share setups on r/Aequalyn.	Rozmawiaj o Aequalyn i pokazuj pulpity na r/Aequalyn.
+Questions, setups and help, as it happens.	Pytania, pulpity i pomoc na bieżąco.
+Setups, ideas and longer threads on r/Aequalyn.	Pulpity, pomysły i dłuższe wątki na r/Aequalyn.
+Publish it	Opublikuj to
+Publish a plugin, theme, cursor, wallpaper pack, look or app with an issue form; the bot checks it and a reviewer approves it at the commit that was checked.	Opublikuj wtyczkę, motyw, kursor, zestaw tapet, wygląd lub aplikację przez formularz zgłoszenia; bot to sprawdza, a recenzent zatwierdza przy sprawdzonym commicie.
+Name its repository after it (below) and put it on GitHub.	Nazwij jego repozytorium odpowiednio (niżej) i umieść je na GitHubie.
+Open an issue with the Publish form for its kind. The bot pins the commit, checks it and posts a report.	Otwórz zgłoszenie z formularzem Publish dla swojego rodzaju. Bot przypina commit, sprawdza go i zamieszcza raport.
+A reviewer reads it. Approved, it goes into the catalog at that exact commit, and every Store offers it.	Recenzent go czyta. Po zatwierdzeniu trafia do katalogu dokładnie przy tym commicie i oferuje to każdy Sklep.
+A Store installs only the commit that was reviewed. To update, push the new version and open the Update form: until it is reviewed too, what you pushed reaches nobody.	Sklep instaluje tylko sprawdzony commit. Aby zaktualizować, wypchnij nową wersję i otwórz formularz Update: dopóki ona też nie zostanie sprawdzona, twoje zmiany nie trafią do nikogo.
+Repository names and ids	Nazwy repozytoriów i identyfikatory
+The rules	Zasady
+The same everywhere we meet: on Discord, on Reddit, in issues and in the Market.	Te same wszędzie, gdzie się spotykamy: na Discordzie, na Reddicie, w zgłoszeniach i w Markecie.
+<strong>Be kind.</strong> No harassment, insults or hate, about anyone, for any reason.	<strong>Życzliwość przede wszystkim.</strong> Żadnego nękania, obelg ani nienawiści, wobec nikogo i z żadnego powodu.
+<strong>Help, don't gatekeep.</strong> Everybody started somewhere; answer the question that was asked.	<strong>Pomagaj, nie odtrącaj.</strong> Każdy kiedyś zaczynał; odpowiedz na zadane pytanie.
+<strong>Credit what you build on.</strong> Say where wallpapers, icons and code come from, with their license.	<strong>Podawaj, na czym się opierasz.</strong> Napisz, skąd są tapety, ikony i kod, wraz z licencją.
+<strong>No malware, no piracy.</strong> Nothing that hides what it does, takes what is not yours, or ships fonts, pictures or code without the right to.	<strong>Bez złośliwego oprogramowania i piractwa.</strong> Nic, co ukrywa swoje działanie, zabiera cudze albo rozprowadza czcionki, obrazy lub kod bez prawa do nich.
+<strong>No spam.</strong> Share what you made where it fits, once; no ads, no referral links.	<strong>Bez spamu.</strong> Podziel się swoją pracą tam, gdzie pasuje, raz; bez reklam i linków polecających.
+<strong>Security problems go privately to the maintainers</strong>, not into a public thread, so they can be fixed first.	<strong>Problemy z bezpieczeństwem zgłaszaj prywatnie opiekunom</strong>, nie w publicznym wątku, by dało się je najpierw naprawić.
+Moderators may remove what breaks them, and remove whoever keeps breaking them.	Moderatorzy mogą usunąć to, co je łamie, oraz tych, którzy łamią je wciąż na nowo.
+Make Aequalyn with us	Twórz Aequalyn z nami
+Publish to the <a href="/market/">Market</a>, report what breaks, or send a pull request to any of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Publikuj w <a href="/market/">Markecie</a>, zgłaszaj, co się psuje, albo wyślij pull request do dowolnego z <a href="https://github.com/Aequalyn" rel="noopener">repozytoriów</a>.
+Get in touch	Skontaktuj się
+Write to us	Napisz do nas
+For anything else, including privacy requests about this site.	We wszystkich innych sprawach, także dotyczących prywatności na tej stronie.
+Your name	Twoje imię
+Your email	Twój e-mail
+Message	Wiadomość
+Send	Wyślij
+We use what you send only to answer you. See the <a href="/privacy/">privacy policy</a>.	To, co wyślesz, wykorzystamy tylko, by ci odpowiedzieć. Zobacz <a href="/privacy/">politykę prywatności</a>.
+Leave this empty	Zostaw to puste
+A bug	Błąd
+Open an issue on the repository it belongs to; the desktop's own goes to aequalyn.	Otwórz zgłoszenie w repozytorium, którego dotyczy; sprawy samego pulpitu trafiają do aequalyn.
+Submission	Zgłoszenie do Marketu
+Publish, update or report an item through the Market's issue forms.	Opublikuj, zaktualizuj lub zgłoś element przez formularze zgłoszeń Marketu.
+Security	Bezpieczeństwo
+Website	Strona internetowa
+Who makes Aequalyn	Kto tworzy Aequalyn
+Aequalyn is made in the open by three people, with help from everyone who publishes to the Market or opens an issue.	Aequalyn tworzą otwarcie trzy osoby, z pomocą wszystkich, którzy publikują w Markecie lub otwierają zgłoszenia.
+Maintainer	Opiekun
+Member	Członek
+GitHub profile	Profil na GitHubie
+Want to help?	Chcesz pomóc?
+Every part of Aequalyn is on GitHub, in the open.	Każda część Aequalyn jest otwarcie dostępna na GitHubie.
+Quickshell shell	powłoka Quickshell
+website	strona internetowa
+installer	instalator
+themes	motywy
+core desktop	rdzeń pulpitu
+ISO and live session	ISO i sesja live
+packages	pakiety
+lock and login screens	ekrany blokady i logowania
+virtual machines	maszyny wirtualne
+tester	testy
+What changed in the desktop, its themes and the Market.	Co zmieniło się w pulpicie, jego motywach i Markecie.
+Releases, the installer, the sessions and the Market, as they happen. Search by word or pick a tag; every change is also in the commits of the <a href="https://github.com/Aequalyn" rel="noopener">repositories</a>.	Wydania, instalator, sesje i Market, na bieżąco. Szukaj słowa lub wybierz tag; każda zmiana jest też w commitach <a href="https://github.com/Aequalyn" rel="noopener">repozytoriów</a>.
+Search the news	Szukaj w aktualnościach
+Tags	Tagi
+Tag	Tag
+No post matches. Try another word or tag.	Żaden wpis nie pasuje. Spróbuj innego słowa lub tagu.
+Newer	Nowsze
+Older	Starsze
+Just landed	Świeżo dodane
+Nothing <span>here</span>.	Nic <span>tu nie ma</span>.
+This page has moved, or it never was. Perhaps the Market has what you were after.	Ta strona została przeniesiona albo nigdy nie istniała. Może Market ma to, czego szukasz.
+A faster installer: no NVIDIA compiling, one boot image	Szybszy instalator: bez kompilacji NVIDII, jeden obraz startowy
+The installer stopped compiling the NVIDIA driver, builds the boot image once instead of three times and takes no snapshots of a half-installed system.	Instalator nie kompiluje już sterownika NVIDII, buduje obraz startowy raz zamiast trzy razy i nie robi migawek na wpół zainstalowanego systemu.
+Legacy BIOS installs work, GNOME Boxes included	Instalacje w starym trybie BIOS działają, także w GNOME Boxes
+A machine started in legacy BIOS mode now gets the small partition the Limine boot loader needs, so a whole-disk install finishes and boots.	Komputer uruchomiony w starym trybie BIOS dostaje teraz małą partycję, której potrzebuje program rozruchowy Limine, więc instalacja na cały dysk kończy się i uruchamia.
+Run Aequalyn in a virtual machine, for testing	Uruchom Aequalyn w maszynie wirtualnej, na próbę
+GNOME Boxes, Oracle VirtualBox and VMware Workstation can now run the live ISO, the installer and the installed desktop, with each program&#x27;s guest tools set up by themselves.	GNOME Boxes, Oracle VirtualBox i VMware Workstation uruchamiają teraz ISO live, instalator i zainstalowany pulpit, a narzędzia gościa danego programu konfigurują się same.
+Local LLM joins the Market	Local LLM dołącza do Marketu
+niri and labwc catch up: Alt + Tab, Screens and Plume	niri i labwc nadrabiają: Alt + Tab, Ekrany i Plume
+The full window switcher, the Super + O screen manager and the Plume cursor effects now work in the niri and labwc sessions as they do on Hyprland.	Pełny przełącznik okien, menedżer ekranów pod Super + O i efekty kursora Plume działają teraz w sesjach niri i labwc tak jak na Hyprlandzie.
+The Market opens	Market rusza
+The Market now has a home on the web: every plugin, theme, wallpaper, app, cursor and look, with a page of its own as soon as it is approved.	Market ma teraz swój dom w sieci: każda wtyczka, motyw, tapeta, aplikacja, kursor i wygląd, z własną stroną zaraz po zatwierdzeniu.
+The website is on its way	Strona jest w drodze
+Thirty gradient themes, six metals and stones	Trzydzieści motywów gradientowych, sześć metali i kamieni
+Thirty gradient themes and gold, silver, bronze, ruby, emerald and platinum, each with a day variant, are built in and ready in the Store.	Trzydzieści motywów gradientowych oraz złoto, srebro, brąz, rubin, szmaragd i platyna, każdy z wariantem dziennym, są wbudowane i czekają w Sklepie.
+aequalyn.com goes live, hardened	aequalyn.com rusza, zabezpieczone
+The website now lives at aequalyn.com, with a strict script policy, HTTPS everywhere and a deploy that only accepts signed uploads.	Strona działa teraz pod aequalyn.com, ze ścisłą polityką skryptów, wszędzie HTTPS i wdrażaniem, które przyjmuje tylko podpisane pliki.
+The bar gets a bell with its own quick panel in every session, web apps open from the dock again, and the website moves to aequalyn.com.	Pasek dostaje w każdej sesji dzwonek z własnym szybkim panelem, aplikacje webowe znów otwierają się z doku, a strona przenosi się na aequalyn.com.
+The first version of Aequalyn: 33 window layouts, a palette taken from the wallpaper for every app, and the picker for themes, wallpapers, the bar and the docks.	Pierwsza wersja Aequalyn: 33 układy okien, paleta z tapety dla każdej aplikacji oraz wybór motywów, tapet, paska i doków.
+nightdevil00&#x27;s Local LLM plugin is in the Market: a chat window for the models you already run on your own machine with Ollama, llama.cpp or OpenCode.	Wtyczka Local LLM od nightdevil00 jest w Markecie: okno czatu dla modeli, które już działają na twoim komputerze z Ollama, llama.cpp lub OpenCode.
+Five games and five apps at once, each on a slot of its own, an on-screen keyboard and the controller as a mouse.	Pięć gier i pięć aplikacji naraz, każda na własnym miejscu, klawiatura ekranowa i kontroler jako mysz.
+Switch to night	Przełącz na noc
+Switch to day	Przełącz na dzień
+Copied to the clipboard	Skopiowano do schowka
+Plugin	Wtyczka
+App	Aplikacja
+Cursor	Kursor
+No preview	Brak podglądu
+Rated %1 of 5 by %2	Ocena %1 na 5, głosów: %2
+Rated %1 of 5	Ocena %1 na 5
+Hearts	Serca
+Copies of the install command	Skopiowania polecenia instalacji
+Views	Wyświetlenia
+by %1	autor: %1
+Filmstrip, scroll sideways	Taśma filmowa, przewijaj w bok
+Open its page	Otwórz stronę
+Nothing matches yet.	Na razie nic nie pasuje.
+Publish the first one	Opublikuj pierwsze
+Page %1	Strona %1
+Catalog updated %1	Katalog zaktualizowany: %1
+The catalog could not be loaded.	Nie udało się wczytać katalogu.
+%1 rating	Oceny: %1
+%1 ratings	Oceny: %1
+You gave it %1 star.	Twoja ocena w gwiazdkach: %1.
+You gave it %1 stars.	Twoja ocena w gwiazdkach: %1.
+Nothing found for “%1”.	Nic nie znaleziono dla „%1”.
+Sending…	Wysyłanie…
+Thank you, your message is on its way.	Dziękujemy, wiadomość jest w drodze.
+It could not be sent. Please try again later, or open an issue on GitHub.	Nie udało się wysłać. Spróbuj później albo otwórz zgłoszenie na GitHubie.
+Enlarged picture	Powiększony obraz
+Close	Zamknij
+Colours from the wallpaper	Kolory z tapety
+Most loved	Najbardziej lubiane
+Registry · browse everything	Rejestr · przeglądaj wszystko
+%1 item	Elementy: %1
+%1 items	Elementy: %1
+page %1 of %2	strona %1 z %2
+Something wrong?	Coś nie tak?
+The shell's layout	Budowa powłoki
+Themes and login	Motywy i logowanie
+Help	Pomoc
