@@ -6,6 +6,11 @@ repository; [The repositories](/docs/repositories/) says which does what.
 
 ## Report a problem
 
+On your computer, open **Control Center → System → Report a problem**: say what happened, read
+the report it gathered without your personal details, and send both on GitHub or Discord. If the
+desktop does not start, run `aequalyn-report save` in a text console (`Ctrl + Alt + F3`) and
+attach the file it names. You can also write the issue yourself:
+
 Open an issue on the repository the problem belongs to: the desktop's commands and
 Hyprland setup in `aequalyn`, the bar, docks, control center and Store in
 `aequalyn-shell`, the installer in `aequalyn-installer`, the live ISO in `aequalyn-iso`, the
