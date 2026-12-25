@@ -1,7 +1,7 @@
-"""The site in English, Romanian, Dutch, French and Spanish.
+"""The site in English and every language of LANGS.
 
 English is built as it always was, at /. Each other language is a copy of every page under
-its own folder (/ro/, /nl/, /fr/, /es/), made from the English page after it is built:
+its own folder (/ro/, /de/ and so on), made from the English page after it is built:
 
 - the texts found in src/i18n/*.tsv are put in that language: a whole element's content
   (a heading, a paragraph with its links), a bare piece of text, or an attribute a reader
@@ -14,17 +14,32 @@ its own folder (/ro/, /nl/, /fr/, /es/), made from the English page after it is 
   AE_T) from /assets/js/lang-<lang>.js, loaded before them (a file, as the site's
   Content-Security-Policy allows no inline script).
 
-A text with no translation stays English, so a new page is never blank. The tables are one
-row per text: English, then ro, nl, fr, es, separated by tabs; # starts a comment; \\n is a
-new line. %1, %2 ... stand for what a script puts in, and every language keeps the same ones.
+A text with no translation stays English, so a new page is never blank. The tables hold one
+row per text, separated by tabs: src/i18n/*.tsv has English, then ro, nl, fr, es; every later
+language has a folder of its own, src/i18n/<lang>/*.tsv, with English and that language. A
+language is on the site once its folder is there. # starts a comment; \\n is a new line.
+%1, %2 ... stand for what a script puts in, and every language keeps the same ones.
 """
 import html as htmllib
 import json
 import re
 from pathlib import Path
 
-LANGS = ["en", "ro", "nl", "fr", "es"]
-NAMES = {"en": "English", "ro": "Română", "nl": "Nederlands", "fr": "Français", "es": "Español"}
+FIRST = ["ro", "nl", "fr", "es"]        # the columns of src/i18n/*.tsv
+# every language by its own name, in the order the list shows them
+NAMES = {"en": "English", "ro": "Română", "nl": "Nederlands", "fr": "Français", "es": "Español",
+         "de": "Deutsch", "pt": "Português", "pl": "Polski", "sv": "Svenska", "no": "Norsk",
+         "da": "Dansk", "fi": "Suomi"}
+# what <html lang> and hreflang call it, where that is not the folder's name
+TAGS = {"no": "nb"}
+_I18N = Path(__file__).resolve().parent.parent / "src" / "i18n"
+LANGS = ["en"] + [c for c in NAMES if c in FIRST or (_I18N / c).is_dir()]
+
+
+def tag_of(code):
+    return TAGS.get(code, code)
+
+
 SHARED = ("/assets/", "/data/", "/api/", "/iso/", "/robots.txt", "/sitemap.xml")
 # elements whose whole content may be one text (with its inline links and emphasis)
 BLOCKS = "h1|h2|h3|h4|p|li|dt|dd|figcaption|label|button|small|span|th|td|summary|a|b|strong|em|option|title|legend|blockquote"
@@ -32,30 +47,37 @@ ATTRS = ("aria-label", "placeholder", "title", "alt", "data-tip")
 
 
 def load(src: Path):
-    """{lang: {english: text}} from src/i18n/*.tsv, checked; exits on a bad row"""
-    rows, bad = {}, []
-    for table in sorted((src / "i18n").glob("*.tsv")):
+    """{lang: {english: text}} from src/i18n/, checked; exits on a bad row"""
+    cats, bad = {lang: {} for lang in LANGS[1:]}, []
+
+    def read(table, langs):
         for n, line in enumerate(table.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip() or line.startswith("#"):
                 continue
             parts = [p.replace("\\n", "\n") for p in line.split("\t")]
-            at = f"{table.name}:{n}"
-            if len(parts) != len(LANGS):
-                bad.append(f"{at}: {len(parts)} cells, not {len(LANGS)}")
+            at = f"{table.relative_to(src / 'i18n')}:{n}"
+            if len(parts) != len(langs) + 1:
+                bad.append(f"{at}: {len(parts)} cells, not {len(langs) + 1}")
                 continue
             en, tr = parts[0], parts[1:]
             marks = sorted(re.findall(r"%\d", en))
-            for lang, t in zip(LANGS[1:], tr):
+            for lang, t in zip(langs, tr):
                 if not t.strip():
                     bad.append(f"{at}: {lang} is empty")
                 if sorted(re.findall(r"%\d", t)) != marks:
                     bad.append(f"{at}: {lang} keeps other %-marks than the English")
-            if en in rows and rows[en] != tr:
-                bad.append(f"{at}: {en!r} is translated otherwise in another row")
-            rows[en] = tr
+                if cats[lang].get(en, t) != t:
+                    bad.append(f"{at}: {en!r} is translated otherwise in another row")
+                cats[lang][en] = t
+
+    for table in sorted((src / "i18n").glob("*.tsv")):
+        read(table, FIRST)
+    for lang in LANGS[1:]:
+        for table in sorted((src / "i18n" / lang).glob("*.tsv")):
+            read(table, [lang])
     if bad:
         raise SystemExit("src/i18n:\n  " + "\n  ".join(bad))
-    return {lang: {en: tr[i] for en, tr in rows.items()} for i, lang in enumerate(LANGS[1:])}
+    return cats
 
 
 def _norm(s):
@@ -145,18 +167,16 @@ def relink(doc: str, lang: str, base_url: str) -> str:
 
 
 def switcher(path: str, lang: str) -> str:
-    """the language links for the page at `path` (its English path), `lang` marked: a row of
-    codes in the bar, and on a phone a list that opens from the current one (a <details>:
-    it works without a script; site.js closes it on a tap outside)"""
-    def link(code, label):
+    """the language list for the page at `path` (its English path), `lang` marked: one button
+    with the current code that opens the languages by name, on every screen (a <details>: it
+    works without a script; site.js closes it on a tap outside and on Escape)"""
+    def link(code):
         url = path if code == "en" else f"/{code}{path}"
         cur = ' aria-current="true"' if code == lang else ""
-        return f'<a href="{url}" data-lang="{code}" hreflang="{code}" lang="{code}"{cur} title="{NAMES[code]}">{label}</a>'
-    row = "".join(link(c, c.upper()) for c in LANGS)
-    names = "".join(link(c, f'<b>{c.upper()}</b>{NAMES[c]}') for c in LANGS)
+        return f'<a href="{url}" data-lang="{code}" hreflang="{tag_of(code)}" lang="{tag_of(code)}"{cur}><b>{code.upper()}</b>{NAMES[code]}</a>'
+    names = "".join(link(c) for c in LANGS)
     chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
     return ('<div class="lang-switch" role="navigation" aria-label="Language">'
-            f'<span class="lang-row">{row}</span>'
             f'<details class="lang-menu"><summary aria-label="Language: {NAMES[lang]}">{lang.upper()}{chevron}</summary>'
             f'<div class="lang-list">{names}</div></details></div>')
 
@@ -165,7 +185,7 @@ def head_bits(path: str, lang: str, base_url: str) -> str:
     """the hreflang links, and the script that tells the others the language (a file: the
     site's Content-Security-Policy allows no inline script)"""
     b = base_url.rstrip("/")
-    alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{b}{path if c == "en" else "/" + c + path}">' for c in LANGS)
+    alts = "".join(f'<link rel="alternate" hreflang="{tag_of(c)}" href="{b}{path if c == "en" else "/" + c + path}">' for c in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{b}{path}">'
     return alts + f'<script src="/assets/js/lang-{lang}.js"></script>'
 
@@ -197,7 +217,7 @@ def localize(out: Path, src: Path, base_url: str):
                 p.write_text(doc, encoding="utf-8")
                 continue
             doc = translate(doc, lang, cats[lang], js_keys)
-            doc = re.sub(r'<html lang="en"', f'<html lang="{lang}"', doc, count=1)
+            doc = re.sub(r'<html lang="en"', f'<html lang="{tag_of(lang)}"', doc, count=1)
             doc = relink(doc, lang, base_url)
             dst = out / lang / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
