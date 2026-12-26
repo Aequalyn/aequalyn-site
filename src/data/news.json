@@ -16,6 +16,14 @@
   },
   "items": [
     {
+      "date": "2026-12-26",
+      "slug": "aequalyn-0-2-0-0",
+      "title": "Aequalyn 0.2.0.0, the second release",
+      "body": "Twelve languages, looks and window borders that move, an equaliser, a screenshot editor, printers, firmware updates and a file manager made your way.",
+      "tags": ["release", "shell", "sessions", "installer", "iso", "gaming"],
+      "link": "/docs/updating/"
+    },
+    {
       "date": "2026-12-25",
       "slug": "twelve-languages",
       "title": "Aequalyn speaks twelve languages",
