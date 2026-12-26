@@ -17,6 +17,13 @@
   "items": [
     {
       "date": "2026-12-26",
+      "slug": "merry-christmas",
+      "title": "Merry Christmas and a Happy New Year",
+      "body": "Our warmest wishes to everyone who uses Aequalyn, and a big thank you for this year.",
+      "tags": ["community"]
+    },
+    {
+      "date": "2026-12-26",
       "slug": "aequalyn-0-2-0-0",
       "title": "Aequalyn 0.2.0.0, the second release",
       "body": "Twelve languages, looks and window borders that move, an equaliser, a screenshot editor, printers, firmware updates and a file manager made your way.",
