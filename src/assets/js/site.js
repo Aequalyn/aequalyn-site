@@ -27,15 +27,17 @@
     root.style.setProperty("--ae-edgeB", edge[1] || edge[0]);
     root.dataset.variant = t.variant === "light" ? "light" : "dark";
     root.dataset.theme = t.id;
+    t.effect ? root.dataset.effect = t.effect : delete root.dataset.effect; // season.js draws it
     const c = t.circles || [];
     for (let i = 0; i < 3; i++) c[i] ? root.style.setProperty(`--ae-c${i + 1}`, c[i]) : root.style.removeProperty(`--ae-c${i + 1}`);
-    t.preview ? root.style.setProperty("--ae-wall", `url(${JSON.stringify(t.preview)})`) : root.style.removeProperty("--ae-wall");
+    const wall = t.scene || t.preview; // a season's theme has a picture of its own for the page
+    wall ? root.style.setProperty("--ae-wall", `url(${JSON.stringify(wall)})`) : root.style.removeProperty("--ae-wall");
     const meta = $('meta[name="theme-color"]'); if (meta) meta.content = t.palette.bgBase;
   }
   function wear(id, from) {
     loadThemes().then(all => {
       const t = all[id]; if (!t) return;
-      store.set("ae-theme", { id, variant: t.variant, palette: t.palette, border: t.border, circles: t.circles, preview: t.preview });
+      store.set("ae-theme", { id, variant: t.variant, palette: t.palette, border: t.border, circles: t.circles, preview: t.preview, effect: t.effect, scene: t.scene });
       const go = () => { paint({ id, ...t }); syncPicker(); document.dispatchEvent(new CustomEvent("ae:theme", { detail: id })); };
       if (document.startViewTransition && !reduced) {
         if (from) { const r = from.getBoundingClientRect(); const s = document.documentElement.style;

@@ -85,6 +85,19 @@ code, kbd, pre { font-family: var(--mono); font-size: .9em; }
     color-mix(in srgb, var(--ae-bgBase) 30%, transparent);
 }
 :root[data-variant="light"] .backdrop::before, :root[data-variant="light"] .backdrop::after, :root[data-variant="light"] .backdrop .orb { opacity: .3; }
+/* the season's themes: their scene stays a scene, just out of focus, with the snow or the
+   fireworks of season.js in front of it and a veil only where the words are */
+:root[data-effect] .backdrop .wall { inset: -12px; background-position: center bottom; filter: blur(2.5px); }
+:root[data-effect] .backdrop .wall::after {
+  background: radial-gradient(ellipse 52% 60% at 50% 48%, color-mix(in srgb, var(--ae-bgBase) 48%, transparent), transparent),
+    color-mix(in srgb, var(--ae-bgBase) 34%, transparent);
+}
+:root[data-effect][data-variant="light"] .backdrop .wall::after {
+  background: radial-gradient(ellipse 52% 60% at 50% 48%, color-mix(in srgb, var(--ae-bgBase) 62%, transparent), transparent),
+    color-mix(in srgb, var(--ae-bgBase) 40%, transparent);
+}
+:root[data-effect] .backdrop::before, :root[data-effect] .backdrop::after, :root[data-effect] .backdrop .orb { opacity: .05; }
+.backdrop .season { position: absolute; inset: 0; width: 100%; height: 100%; }
 @keyframes drift { to { transform: translate(12vmax, 8vmax) scale(1.15); } }
 
 /* ------------------------------------------------------------------ nav bar */

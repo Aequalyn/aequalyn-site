@@ -1,0 +1,138 @@
+{
+  "christmas": {
+    "name": "Christmas",
+    "family": "Christmas",
+    "variant": "dark",
+    "about": "Red, fir green and gold, with snow that never stops falling.",
+    "effect": "snow",
+    "palette": {
+      "bgBase": "#0c1613",
+      "bgSurface": "#12201b",
+      "bgHover": "#1a2c25",
+      "bgSelected": "#254335",
+      "bgBorder": "#294036",
+      "textPrimary": "#f1f5f0",
+      "textSecondary": "#bccbc2",
+      "textMuted": "#84968c",
+      "accentPrimary": "#f4777a",
+      "accentCyan": "#6fd3a0",
+      "accentGreen": "#8fce7a",
+      "accentOrange": "#ecc06a",
+      "accentRed": "#f4777a"
+    },
+    "border": [
+      "#d8434e",
+      "#2f9e69"
+    ],
+    "circles": [
+      "#d8434e",
+      "#2f9e69",
+      "#e8b955"
+    ],
+    "pair": "christmas-day",
+    "preview": "/assets/img/themes/christmas.jpg",
+    "scene": "/assets/img/themes/christmas-scene.webp"
+  },
+  "christmas-day": {
+    "name": "Christmas Day",
+    "family": "Christmas",
+    "variant": "light",
+    "about": "Fresh snow by day: red, fir green and gold, with snow that never stops falling.",
+    "effect": "snow",
+    "palette": {
+      "bgBase": "#f3f7f8",
+      "bgSurface": "#e9f0f1",
+      "bgHover": "#dde8e9",
+      "bgSelected": "#cfe0dc",
+      "bgBorder": "#c5d6d6",
+      "textPrimary": "#1b2623",
+      "textSecondary": "#46554f",
+      "textMuted": "#74847e",
+      "accentPrimary": "#b3202e",
+      "accentCyan": "#1b7350",
+      "accentGreen": "#3d7421",
+      "accentOrange": "#8a5c0c",
+      "accentRed": "#b3202e"
+    },
+    "border": [
+      "#c8323e",
+      "#2a8a5f"
+    ],
+    "circles": [
+      "#c8323e",
+      "#2a8a5f",
+      "#d9a53a"
+    ],
+    "pair": "christmas",
+    "preview": "/assets/img/themes/christmas-day.jpg",
+    "scene": "/assets/img/themes/christmas-day-scene.webp"
+  },
+  "new-year-2027": {
+    "name": "New Year 2027",
+    "family": "New Year 2027",
+    "variant": "dark",
+    "about": "Midnight blue and gold, with fireworks for 2027 that never end.",
+    "effect": "fireworks",
+    "palette": {
+      "bgBase": "#0a0d1c",
+      "bgSurface": "#111529",
+      "bgHover": "#1a2039",
+      "bgSelected": "#2a3158",
+      "bgBorder": "#2a3153",
+      "textPrimary": "#f3f2f8",
+      "textSecondary": "#bfc1d6",
+      "textMuted": "#8488a5",
+      "accentPrimary": "#f2c663",
+      "accentCyan": "#86b6ff",
+      "accentGreen": "#8fd58a",
+      "accentOrange": "#f7a35c",
+      "accentRed": "#f5748c"
+    },
+    "border": [
+      "#f2c663",
+      "#e07bd2"
+    ],
+    "circles": [
+      "#f2c663",
+      "#e07bd2",
+      "#6f9dff"
+    ],
+    "pair": "new-year-2027-day",
+    "preview": "/assets/img/themes/new-year-2027.jpg",
+    "scene": "/assets/img/themes/new-year-2027-scene.webp"
+  },
+  "new-year-2027-day": {
+    "name": "New Year 2027 Day",
+    "family": "New Year 2027",
+    "variant": "light",
+    "about": "The first morning of 2027, with fireworks in the light that never end.",
+    "effect": "fireworks",
+    "palette": {
+      "bgBase": "#f6f5fb",
+      "bgSurface": "#edebf6",
+      "bgHover": "#e2dff0",
+      "bgSelected": "#d5d0ec",
+      "bgBorder": "#cfcbe2",
+      "textPrimary": "#1f1d2e",
+      "textSecondary": "#4d4a63",
+      "textMuted": "#7f7c94",
+      "accentPrimary": "#845800",
+      "accentCyan": "#3557b7",
+      "accentGreen": "#42701f",
+      "accentOrange": "#9a4d0c",
+      "accentRed": "#b8294a"
+    },
+    "border": [
+      "#c98a12",
+      "#b0449b"
+    ],
+    "circles": [
+      "#c98a12",
+      "#b0449b",
+      "#3f66cf"
+    ],
+    "pair": "new-year-2027",
+    "preview": "/assets/img/themes/new-year-2027-day.jpg",
+    "scene": "/assets/img/themes/new-year-2027-day-scene.webp"
+  }
+}

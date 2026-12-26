@@ -407,7 +407,7 @@ def theme_dot(pal):
 
 
 def quick_themes(themes):
-    pick = [t for t in ("aequalyn", "aequalyn-day", "gold", "emerald", "ruby", "cobalt", "frost-day", "lotus-day") if t in themes]
+    pick = [t for t in ("christmas", "christmas-day", "new-year-2027", "new-year-2027-day", "aequalyn", "aequalyn-day", "gold", "emerald", "ruby", "cobalt", "frost-day", "lotus-day") if t in themes]
     return "".join(f'<button type="button" data-wear="{e(t)}" title="Try {e(themes[t]["name"])} on this site">'
                    f'<span class="pic"><img src="{e(themes[t]["preview"])}" alt="" loading="lazy">{theme_dot(themes[t]["palette"])}</span>'
                    f'<span class="name">{e(themes[t]["name"])}</span></button>' for t in pick)
@@ -547,6 +547,8 @@ def main():
               "families": sum(1 for t in themes.values() if t["variant"] == "dark" or not t.get("pair"))}
     for k in KINDS:
         counts[k] = sum(i["kind"] == k for i in items)
+    # the season's themes dress only this site: first in the picker, never in the Market or its counts
+    themes = {**json.loads((SRC / "data/season-themes.json").read_text()), **themes}
     version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     sprite = '<div hidden>' + "".join(f'<span id="i-{n}">{ICONS[n]}</span>' for n in SPRITE_ICONS) + '</div>'
     news = json.loads((SRC / "data/news.json").read_text())
