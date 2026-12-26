@@ -31,8 +31,7 @@ Then write it to a USB stick, as [below](#then).
 The ISO of each release is on the
 [aequalyn-iso releases page](https://github.com/Aequalyn/aequalyn-iso/releases), under the
 release's own name and named after it: **v0.2.0.0**, `aequalyn-0.2.0.0-x86_64.iso`, for
-Aequalyn 0.2.0.0. An ISO you [build yourself](/docs/build-iso/) is named after the day it was
-built instead, like `aequalyn-2026.12.18-x86_64.iso`.
+Aequalyn 0.2.0.0. An ISO you [build yourself](/docs/build-iso/) is named the same way.
 
 The ISO is **about 6.3 GiB**, and GitHub Releases cap **each file at 2 GiB**, so it isn't
 shipped as one download. It is **split into raw parts** of 1900 MiB or less (4 of them
