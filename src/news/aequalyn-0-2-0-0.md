@@ -70,4 +70,4 @@ this is what is new.
 - Firmware updates only appear for devices whose maker publishes them for Linux.
 - Something broken? Control Center, System, Report a problem.
 
-Thank you to [nightdevil00](https://github.com/nightdevil00), and to everyone who told us what broke.
+Thank you to everyone who told us what broke.
