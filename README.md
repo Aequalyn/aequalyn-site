@@ -5,9 +5,9 @@ wallpapers, apps, cursors and looks), each item with a page of its own. It looks
 shell's Control Center and Store, and every built-in theme, night or day, can dress the site
 from the palette button in the bar; the choice stays on from page to page.
 
-The season has themes of its own, **Christmas** (snow) and **New Year 2027** (fireworks), each with a
-Day variant: `src/data/season-themes.json` lists them and `src/assets/js/season.js` moves them. They
-dress only this site, so they are in its picker but not in the Market.
+The season's themes, **Christmas** (snow) and **New Year 2027** (fireworks), each with a Day variant,
+move on this site too: `src/data/season-themes.json` gives them their scene here and
+`src/assets/js/season.js` the movement.
 
 ## How it fits together
 

@@ -547,8 +547,9 @@ def main():
               "families": sum(1 for t in themes.values() if t["variant"] == "dark" or not t.get("pair"))}
     for k in KINDS:
         counts[k] = sum(i["kind"] == k for i in items)
-    # the season's themes dress only this site: first in the picker, never in the Market or its counts
-    themes = {**json.loads((SRC / "data/season-themes.json").read_text()), **themes}
+    # the season's themes come first in the picker, with the scene and the movement they have here
+    season = {k: {**themes.pop(k, {}), **v} for k, v in json.loads((SRC / "data/season-themes.json").read_text()).items()}
+    themes = {**season, **themes}
     version = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
     sprite = '<div hidden>' + "".join(f'<span id="i-{n}">{ICONS[n]}</span>' for n in SPRITE_ICONS) + '</div>'
     news = json.loads((SRC / "data/news.json").read_text())
