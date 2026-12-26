@@ -234,6 +234,17 @@ select { appearance: none; padding-right: 32px; cursor: pointer;
 /* every card moves as the Market's do: it leans toward the pointer (site.js: tilt), a light
    follows the pointer across it, and a ring of the theme's edge colours runs round it while
    it is pointed at; it lifts a little and casts a shadow */
+/* the home page's photos: one wide, then three to a row */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.photo { display: block; min-width: 0; color: var(--ae-textSecondary); text-decoration: none; }
+.photo.wide { grid-column: 1 / -1; }
+.photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); transition: border-color .2s; }
+.photo span { display: block; margin-top: 10px; font-size: .92rem; }
+.photo:hover, .photo:focus-visible { color: var(--ae-textPrimary); }
+.photo:hover img, .photo:focus-visible img { border-color: var(--ae-accentPrimary); }
+@media (max-width: 860px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 480px) { .photos { grid-template-columns: minmax(0, 1fr); } }
+
 .card {
   position: relative; isolation: isolate;
   background: var(--ae-bgSurface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
